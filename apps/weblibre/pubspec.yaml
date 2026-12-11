@@ -84,7 +84,7 @@ dependencies:
   riverpod_annotation: ^4.0.7
   rss_dart: ^1.0.14
   rxdart: ^0.28.0
-  saf_stream: ^4.0.3
+  saf_stream: ^4.1.0
   saf_util: ^3.1.1
   search_client:
     git:
