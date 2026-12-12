@@ -1406,6 +1406,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.0"
+  random_access_source:
+    dependency: transitive
+    description:
+      name: random_access_source
+      sha256: "10bfbf256dd4074756f5f3cbe437f99430eb71c7b19b7839410b0d2cc2b95f1b"
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.1.0"
   realtime_client:
     dependency: transitive
     description:
@@ -1482,10 +1490,10 @@ packages:
     dependency: transitive
     description:
       name: saf_stream
-      sha256: "9a1b6f70527a52f7464c161f9cb05e8d471e71d460b987adbb94b15ed2b0e8cf"
+      sha256: "7079b1e0403dc86dfe4482da526c2a2627f0449631b621b1a05206e8d26dd404"
       url: "https://pub.dev"
     source: hosted
-    version: "4.0.3"
+    version: "4.1.0"
   saf_util:
     dependency: transitive
     description:
