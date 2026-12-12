@@ -34,7 +34,7 @@
     "@types/chai": "^5.2.3",
     "@types/firefox-webext-browser": "^143.0.1",
     "@types/mocha": "^10.0.10",
-    "addons-linter": "^10.15.0",
+    "addons-linter": "^10.17.0",
     "chai": "^6.3.0",
     "copy-webpack-plugin": "^14.0.0",
     "esm": "^3.2.25",
