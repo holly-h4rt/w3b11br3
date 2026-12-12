@@ -10,9 +10,6 @@
   <a href="https://github.com/FaFre/WebLibre/releases">
     <img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/FaFre/WebLibre">
   </a>
-  <a href="https://f-droid.org/en/packages/eu.weblibre.gecko/">
-    <img alt="F-Droid version" src="https://img.shields.io/f-droid/v/eu.weblibre.gecko">
-  </a>
   <a href="COPYING">
     <img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue">
   </a>
@@ -124,38 +121,19 @@ WebLibre requires Android 8.0 or newer. Android 13 or newer is recommended. On A
   <a href="https://github.com/FaFre/WebLibre/releases">
     <img height="90" alt="Get WebLibre from GitHub" src="https://docs.weblibre.eu/_images/badges/github.png">
   </a>
-  <a href="https://f-droid.org/en/packages/eu.weblibre.gecko/">
-    <img height="90" alt="Get WebLibre on F-Droid" src="https://docs.weblibre.eu/_images/badges/fdroid.png">
-  </a>
-  <a href="https://play.google.com/store/apps/details?id=eu.weblibre.gecko">
-    <img height="90" alt="Get WebLibre on Google Play" src="https://docs.weblibre.eu/_images/badges/google_play.png">
-  </a>
 </p>
 
 - **[GitHub Releases](https://github.com/FaFre/WebLibre/releases)** - Direct downloads; [Obtainium](https://obtainium.imranr.dev/) can manage updates. Most current devices use the `arm64-v8a` APK; `armeabi-v7a` is for older 32-bit devices, and `x86_64` is for emulators, ChromeOS, and x86 tablets.
-- **[Google Play](https://play.google.com/store/apps/details?id=eu.weblibre.gecko)** - Automatic updates through Google Play.
-- **[F-Droid](https://f-droid.org/en/packages/eu.weblibre.gecko/)** - Independently built and signed by F-Droid. Build and review requirements mean updates may arrive considerably later than on GitHub or Google Play.
-
-> [!WARNING]
-> Switching between F-Droid and GitHub or Google Play builds requires uninstalling WebLibre first, because they use different signing keys. Uninstalling deletes **all profiles and their data**.
->
-> Before you uninstall, create an encrypted [backup of every profile you want to keep](https://docs.weblibre.eu/profiles.html#_back_up_a_profile). Save the backups outside WebLibre's app storage, leave **Verify backup integrity** enabled, and keep the backup passwords safe.
 
 <details>
 <summary>Verify your download</summary>
 
-Check an APK's signing certificate with `apksigner verify --print-certs path/to/weblibre.apk`. The SHA-256 certificate fingerprints are:
+Check an APK's signing certificate with `apksigner verify --print-certs path/to/weblibre.apk`. The SHA-256 certificate fingerprint is:
 
-- **GitHub Releases / Google Play:**
+- **GitHub Releases:**
 
   ```text
   8F:52:6E:1E:53:D6:BD:4D:FB:F4:F4:B9:3C:2A:91:EC:B5:CB:8D:A5:E1:4A:D9:4C:25:70:E1:E3:C7:13:52:7F
-  ```
-
-- **F-Droid** (signed by F-Droid with its own key):
-
-  ```text
-  BB:2A:97:F5:61:53:35:C9:E5:7C:86:6F:1C:30:ED:4F:D7:D7:BD:DC:BC:BC:06:68:FE:93:A5:79:17:3D:3D:2D
   ```
 
 </details>
