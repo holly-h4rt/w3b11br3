@@ -185,22 +185,6 @@ class AppUpdateSettingsBody extends HookConsumerWidget {
                 ],
               ),
             ),
-          // Beside the status, never instead of it: its actions still work
-          // (Play's descriptions are not a condition for updating).
-          if (snapshot.trustDamaged)
-            SettingsEntryDefinition(
-              title: l10n.appUpdate_detailsDataDamaged,
-              child: UpdateRecoveryEntry(
-                icon: Icons.gpp_maybe_outlined,
-                message: l10n.appUpdate_detailsDataDamaged,
-                actions: [
-                  TextButton(
-                    onPressed: controller.resetTrustAndCheck,
-                    child: Text(l10n.appUpdate_actionResetTrust),
-                  ),
-                ],
-              ),
-            ),
           SettingsEntryDefinition(
             title: l10n.appUpdate_statusSectionTitle,
             child: UpdateStatusEntry(

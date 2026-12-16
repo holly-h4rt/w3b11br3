@@ -76,11 +76,6 @@ class GithubUpdateBackend implements UpdateBackend {
   @override
   bool get canResetTrust => true;
 
-  /// Damage blocks download and installation, so it is a `stateCorrupt`
-  /// failure, never a notice beside the state.
-  @override
-  bool get trustDamaged => false;
-
   @override
   Future<void> resetTrust() => metadata.reset();
 

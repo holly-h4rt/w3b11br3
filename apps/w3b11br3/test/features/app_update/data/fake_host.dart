@@ -57,17 +57,9 @@ class FakeHost implements AppUpdateHost {
   int abandons = 0;
   bool continueResult = false;
   final continueBounds = <int>[];
-  PlayFlowResult playFlowResult = PlayFlowResult.accepted;
-  PlayUpdateInfo playInfo = PlayUpdateInfo(
-    availability: PlayAvailability.notAvailable,
-    installStatus: PlayInstallStatus.unknown,
-  );
-  int playStarts = 0;
-  int playCompletes = 0;
 
   final installerController =
       StreamController<InstallerStatusEvent>.broadcast();
-  final playController = StreamController<PlayInstallStateEvent>.broadcast();
 
   @override
   Future<InstalledBuildInfo> getInstalledBuildInfo() async => installed;
@@ -166,32 +158,7 @@ class FakeHost implements AppUpdateHost {
   Future<void> acknowledgeInstallerFailure(int sessionId, String nonce) async =>
       acknowledged.add((sessionId, nonce));
 
-  /// Answers [playCheck] before [playInfo] once each, first to last: Play's
-  /// status moving between two calls.
-  final playInfoQueue = <PlayUpdateInfo>[];
-
-  @override
-  Future<PlayUpdateInfo> playCheck() async =>
-      playInfoQueue.isNotEmpty ? playInfoQueue.removeAt(0) : playInfo;
-
-  /// Sent while the consent sheet is still open, before its answer.
-  final playEventsDuringFlow = <PlayInstallStateEvent>[];
-
-  @override
-  Future<PlayFlowResult> playStartFlexible() async {
-    playStarts++;
-    playEventsDuringFlow.forEach(playController.add);
-    await Future<void>.delayed(Duration.zero);
-    return playFlowResult;
-  }
-
-  @override
-  Future<void> playCompleteFlexible() async => playCompletes++;
-
   @override
   Stream<InstallerStatusEvent> get installerEvents =>
       installerController.stream;
-
-  @override
-  Stream<PlayInstallStateEvent> get playEvents => playController.stream;
 }

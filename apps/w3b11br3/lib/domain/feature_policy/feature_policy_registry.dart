@@ -97,8 +97,7 @@ enum FeatureId {
   /// animations
   appearanceCore('appearance.core', FeaturePolicy.locked()),
 
-  /// App updates: check, download and install new versions (GitHub builds),
-  /// or Google Play's in-app update (Play builds).
+  /// App updates: check, download and install new versions (GitHub builds).
   ///
   /// Locked: on for every preset under any circumstances and never an
   /// onboarding choice, so Feature Control can never hide it. Its one

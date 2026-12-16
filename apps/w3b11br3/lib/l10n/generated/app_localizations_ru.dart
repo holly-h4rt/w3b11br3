@@ -1381,10 +1381,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось прочитать настройки обновлений, поэтому автоматическая проверка отключена.';
 
   @override
-  String get appUpdate_detailsDataDamaged =>
-      'Данные для проверки сведений об обновлениях повреждены, поэтому сведения показать нельзя. Обновление по-прежнему работает.';
-
-  @override
   String get appUpdate_securityFixes => 'Содержит исправления безопасности';
 
   @override
@@ -1419,9 +1415,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_actionCancelInstallation => 'Отменить установку';
-
-  @override
-  String get appUpdate_actionRestart => 'Перезапустить';
 
   @override
   String get appUpdate_actionResetTrust => 'Сбросить и проверить снова';
@@ -1593,18 +1586,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get appUpdate_failureInstallUnknown =>
       'Не удалось установить обновление.';
-
-  @override
-  String get appUpdate_failurePlayNotOwned =>
-      'Google Play не управляет этой установкой для текущего аккаунта, поэтому проверить обновления здесь нельзя.';
-
-  @override
-  String get appUpdate_failurePlayUnavailable =>
-      'Google Play сейчас не может обновить W3b11br3.';
-
-  @override
-  String get appUpdate_failurePlayError =>
-      'Не удалось выполнить проверку через Google Play.';
 
   @override
   String get appUpdate_menuAvailable => 'Доступно обновление';

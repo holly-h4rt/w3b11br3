@@ -24,7 +24,6 @@ import 'package:w3b11br3/features/app_update/domain/entities/update_failure.dart
 import 'package:w3b11br3/features/app_update/domain/entities/update_preferences.dart';
 import 'package:w3b11br3/features/app_update/domain/entities/update_state.dart';
 import 'package:w3b11br3/features/app_update/domain/services/staged_file_policy.dart';
-import 'package:w3b11br3/features/app_update/domain/services/update_assessment_service.dart';
 import 'package:w3b11br3/features/app_update/domain/services/update_surface_policy.dart';
 
 import '../fixtures.dart';
@@ -34,11 +33,15 @@ void main() {
     DistributionPolicy derive(InstalledBuildInfo build, {bool keys = true}) =>
         DistributionPolicy.derive(build, trustedKeysCompiled: keys);
 
-    test('github → github, play → play', () {
+    test('github → github; other distributions have no updater', () {
       expect(derive(installedBuild()), isA<GithubUpdates>());
       expect(
-        derive(installedBuild(distribution: Distribution.play)),
-        isA<PlayUpdates>(),
+        derive(installedBuild(distribution: Distribution.fdroid)),
+        isA<NoUpdates>(),
+      );
+      expect(
+        derive(installedBuild(distribution: Distribution.unknown)),
+        isA<NoUpdates>(),
       );
     });
 
@@ -49,20 +52,10 @@ void main() {
         isA<NoUpdates>(),
       );
       expect(derive(installedBuild(signerTrusted: false)), isA<NoUpdates>());
-      expect(
-        derive(
-          installedBuild(distribution: Distribution.play, signerTrusted: false),
-        ),
-        isA<NoUpdates>(),
-      );
     });
 
     test('a GitHub build without compiled metadata keys has no updater', () {
       expect(derive(installedBuild(), keys: false), isA<NoUpdates>());
-      expect(
-        derive(installedBuild(distribution: Distribution.play), keys: false),
-        isA<PlayUpdates>(),
-      );
     });
 
     test('the installer of record is never an input', () {
@@ -174,9 +167,7 @@ void main() {
 
   group('surfaces and the switch (8.2, 8.3)', () {
     const policy = UpdateSurfacePolicy();
-    final assessment = const UpdateAssessmentService().undescribed(
-      versionCode: 43,
-    );
+    final assessment = assessmentFor(43);
     final on = UpdatePreferences.defaults;
     final off = UpdatePreferences(
       automaticChecks: false,
@@ -256,11 +247,6 @@ void main() {
         preferences: on,
       );
       expect(surface.progress, 0.25);
-    });
-
-    test('a description without metadata is still an update', () {
-      expect(assessment.target, isNull);
-      expect(assessment.componentChanges, isNull);
     });
   });
 }

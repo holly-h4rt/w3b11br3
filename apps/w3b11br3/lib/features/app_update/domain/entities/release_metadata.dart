@@ -132,7 +132,7 @@ class UpdateTarget with FastEquatable {
   @JsonKey(fromJson: _nonNegativeInt)
   final int minSdk;
 
-  /// GitHub only; Play targets have none.
+  /// Present for GitHub targets; null for a target this client can't install.
   final ArtifactRef? artifact;
 
   /// A target built from other pins than its release (5.2).

@@ -103,7 +103,6 @@ void main() {
     DistributionPolicy policy = const GithubUpdates(),
     InstalledBuildInfo? build,
     RecordingController? controller,
-    bool trustDamaged = false,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -126,7 +125,6 @@ void main() {
                 state: state,
                 preferences: preferences ?? UpdatePreferences.defaults,
                 lastSuccess: DateTime.utc(2026, 11, 12, 6),
-                trustDamaged: trustDamaged,
               ),
               policy: policy,
               installed: build ?? installed,
@@ -334,19 +332,6 @@ void main() {
     });
   });
 
-  testWidgets('Play: damaged descriptions keep Restart beside the reset', (
-    tester,
-  ) async {
-    await pump(
-      tester,
-      UpdateReadyToInstall(assessment),
-      policy: const PlayUpdates(),
-      trustDamaged: true,
-    );
-    expect(button('Restart'), findsOneWidget);
-    expect(button('Reset and check again'), findsOneWidget);
-  });
-
   testWidgets('an updater that could not be set up says so, with Retry', (
     tester,
   ) async {
@@ -407,15 +392,6 @@ void main() {
     expect(find.text('Cancel installation'), findsNothing);
   });
 
-  testWidgets('Play: ready means Restart', (tester) async {
-    await pump(
-      tester,
-      UpdateReadyToInstall(assessment),
-      policy: const PlayUpdates(),
-    );
-    expect(button('Restart'), findsOneWidget);
-  });
-
   testWidgets('security fixes and component changes are shown', (tester) async {
     await pump(tester, UpdateAvailable(assessment));
     expect(find.text('Includes security fixes'), findsOneWidget);
@@ -426,14 +402,19 @@ void main() {
   testWidgets('no verified description: details unavailable, still offered', (
     tester,
   ) async {
-    final undescribed = const UpdateAssessmentService().undescribed(
-      versionCode: 43,
+    final undescribed = UpdateAssessment(
+      targetId: assessment.targetId,
+      versionCode: assessment.versionCode,
+      logicalReleaseSequence: assessment.logicalReleaseSequence,
+      appVersion: assessment.appVersion,
+      target: assessment.target,
+      componentChanges: null,
+      securityClassification: assessment.securityClassification,
+      advisories: assessment.advisories,
+      releaseNotes: assessment.releaseNotes,
+      releaseNotesUrl: assessment.releaseNotesUrl,
     );
-    await pump(
-      tester,
-      UpdateAvailable(undescribed),
-      policy: const PlayUpdates(),
-    );
+    await pump(tester, UpdateAvailable(undescribed));
     expect(
       find.text("Details for this version aren't available"),
       findsOneWidget,
@@ -502,15 +483,5 @@ void main() {
         expect(find.byKey(line), findsNothing);
       });
     }
-
-    testWidgets('absent on Play builds', (tester) async {
-      await pump(
-        tester,
-        UpdateIdle(),
-        policy: const PlayUpdates(),
-        build: installedBuild(installerPackage: 'com.android.vending'),
-      );
-      expect(find.byKey(line), findsNothing);
-    });
   });
 }

@@ -24,9 +24,9 @@ import android.os.Looper
 import io.flutter.plugin.common.BinaryMessenger
 
 /**
- * The two event sinks, process-wide: an installer status broadcast can arrive
- * in a process whose engine was replaced, or that has none yet. Sending is
- * never delivering: an event sent while no Dart listener is attached is
+ * The installer event sink, process-wide: an installer status broadcast can
+ * arrive in a process whose engine was replaced, or that has none yet. Sending
+ * is never delivering: an event sent while no Dart listener is attached is
  * dropped, and one that is sent may still be dropped by Dart. The journal
  * keeps every outcome until Dart acknowledges it, and Dart reconciles on
  * start and resume.
@@ -41,7 +41,6 @@ object UpdateEventStreams {
     private val main = Handler(Looper.getMainLooper())
 
     private val installer = OwnedSink<InstallerStatusEvent>()
-    private val play = OwnedSink<PlayInstallStateEvent>()
 
     /** A sink and the registration that set it. */
     private class OwnedSink<T> {
@@ -72,36 +71,21 @@ object UpdateEventStreams {
 
             override fun onCancel(p0: Any?) = installer.clearIfOwnedBy(this@Registration)
         }
-
-        internal val playHandler = object : StreamPlayEventsStreamHandler() {
-            override fun onListen(p0: Any?, sink: PigeonEventSink<PlayInstallStateEvent>) =
-                play.listen(sink, this@Registration)
-
-            override fun onCancel(p0: Any?) = play.clearIfOwnedBy(this@Registration)
-        }
     }
 
     /** At engine attachment, before Dart can listen. */
     fun register(messenger: BinaryMessenger): Registration {
         val registration = Registration()
         StreamInstallerEventsStreamHandler.register(messenger, registration.installerHandler)
-        StreamPlayEventsStreamHandler.register(messenger, registration.playHandler)
         return registration
     }
 
-    /** The engine is going: its sinks go with it, never another engine's. */
+    /** The engine is going: its sink goes with it, never another engine's. */
     fun unregister(registration: Registration) {
-        main.post {
-            installer.clearIfOwnedBy(registration)
-            play.clearIfOwnedBy(registration)
-        }
+        main.post { installer.clearIfOwnedBy(registration) }
     }
 
     fun sendInstaller(event: InstallerStatusEvent) {
         main.post { installer.send(event) }
-    }
-
-    fun sendPlay(event: PlayInstallStateEvent) {
-        main.post { play.send(event) }
     }
 }

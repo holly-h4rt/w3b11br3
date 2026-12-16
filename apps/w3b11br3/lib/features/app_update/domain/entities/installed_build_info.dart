@@ -20,7 +20,7 @@
 import 'package:fast_equatable/fast_equatable.dart';
 import 'package:w3b11br3/features/app_update/domain/entities/component_identity.dart';
 
-enum Distribution { github, play, fdroid, unknown }
+enum Distribution { github, fdroid, unknown }
 
 enum ReleaseTrack { stable, alpha }
 

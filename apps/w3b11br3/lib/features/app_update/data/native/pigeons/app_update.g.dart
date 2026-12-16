@@ -98,7 +98,7 @@ int _deepHash(Object? value) {
 }
 
 /// A distribution channel (BuildConfig.DISTRIBUTION).
-enum BuildDistribution { github, play, fdroid }
+enum BuildDistribution { github, fdroid }
 
 enum BuildTrack { stable, alpha }
 
@@ -149,28 +149,6 @@ enum InstallerPhase {
 
 /// What stage 1 of recovery found Android doing (7.6).
 enum ReconcileResult { none, succeeded, inProgress, awaitingUserAction, failed }
-
-enum PlayAvailability { notAvailable, available, inProgress, unknown, error }
-
-/// What a Play `InstallErrorCode` means for the user, mapped natively where
-/// the codes are defined (8.7).
-enum PlayFailure { notOwned, unavailable, other }
-
-/// How the flexible flow's consent sheet was answered: the flow's result
-/// code (`RESULT_OK`, `RESULT_CANCELED`, `RESULT_IN_APP_UPDATE_FAILED`).
-enum PlayFlowResult { accepted, declined, failed }
-
-/// Play's install status.
-enum PlayInstallStatus {
-  unknown,
-  pending,
-  downloading,
-  downloaded,
-  installing,
-  installed,
-  failed,
-  canceled,
-}
 
 /// One bundled component, from the build manifest.
 class ComponentIdentityMessage {
@@ -733,90 +711,6 @@ class InstallerReconciliation {
   }
 }
 
-class PlayUpdateInfo {
-  PlayUpdateInfo({
-    required this.availability,
-    required this.installStatus,
-    this.availableVersionCode,
-    this.bytesDownloaded,
-    this.totalBytesToDownload,
-    this.failure,
-    this.errorCode,
-  });
-
-  PlayAvailability availability;
-
-  PlayInstallStatus installStatus;
-
-  int? availableVersionCode;
-
-  int? bytesDownloaded;
-
-  int? totalBytesToDownload;
-
-  /// Set when [availability] is `error`.
-  PlayFailure? failure;
-
-  /// Play's raw `InstallErrorCode`, for logs.
-  int? errorCode;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      availability,
-      installStatus,
-      availableVersionCode,
-      bytesDownloaded,
-      totalBytesToDownload,
-      failure,
-      errorCode,
-    ];
-  }
-
-  Object encode() {
-    return _toList();
-  }
-
-  static PlayUpdateInfo decode(Object result) {
-    result as List<Object?>;
-    return PlayUpdateInfo(
-      availability: result[0]! as PlayAvailability,
-      installStatus: result[1]! as PlayInstallStatus,
-      availableVersionCode: result[2] as int?,
-      bytesDownloaded: result[3] as int?,
-      totalBytesToDownload: result[4] as int?,
-      failure: result[5] as PlayFailure?,
-      errorCode: result[6] as int?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! PlayUpdateInfo || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(availability, other.availability) &&
-        _deepEquals(installStatus, other.installStatus) &&
-        _deepEquals(availableVersionCode, other.availableVersionCode) &&
-        _deepEquals(bytesDownloaded, other.bytesDownloaded) &&
-        _deepEquals(totalBytesToDownload, other.totalBytesToDownload) &&
-        _deepEquals(failure, other.failure) &&
-        _deepEquals(errorCode, other.errorCode);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'PlayUpdateInfo(availability: $availability, installStatus: $installStatus, availableVersionCode: $availableVersionCode, bytesDownloaded: $bytesDownloaded, totalBytesToDownload: $totalBytesToDownload, failure: $failure, errorCode: $errorCode)';
-  }
-}
-
 class InstallerStatusEvent {
   InstallerStatusEvent({
     required this.sessionId,
@@ -882,78 +776,6 @@ class InstallerStatusEvent {
   }
 }
 
-class PlayInstallStateEvent {
-  PlayInstallStateEvent({
-    required this.installStatus,
-    required this.bytesDownloaded,
-    required this.totalBytesToDownload,
-    this.failure,
-    this.errorCode,
-  });
-
-  PlayInstallStatus installStatus;
-
-  int bytesDownloaded;
-
-  int totalBytesToDownload;
-
-  /// Set when Play reported an error.
-  PlayFailure? failure;
-
-  /// Play's raw `InstallErrorCode`, for logs.
-  int? errorCode;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      installStatus,
-      bytesDownloaded,
-      totalBytesToDownload,
-      failure,
-      errorCode,
-    ];
-  }
-
-  Object encode() {
-    return _toList();
-  }
-
-  static PlayInstallStateEvent decode(Object result) {
-    result as List<Object?>;
-    return PlayInstallStateEvent(
-      installStatus: result[0]! as PlayInstallStatus,
-      bytesDownloaded: result[1]! as int,
-      totalBytesToDownload: result[2]! as int,
-      failure: result[3] as PlayFailure?,
-      errorCode: result[4] as int?,
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! PlayInstallStateEvent || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(installStatus, other.installStatus) &&
-        _deepEquals(bytesDownloaded, other.bytesDownloaded) &&
-        _deepEquals(totalBytesToDownload, other.totalBytesToDownload) &&
-        _deepEquals(failure, other.failure) &&
-        _deepEquals(errorCode, other.errorCode);
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => _deepHash(<Object?>[runtimeType, ..._toList()]);
-
-  @override
-  String toString() {
-    return 'PlayInstallStateEvent(installStatus: $installStatus, bytesDownloaded: $bytesDownloaded, totalBytesToDownload: $totalBytesToDownload, failure: $failure, errorCode: $errorCode)';
-  }
-}
-
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -985,47 +807,29 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is ReconcileResult) {
       buffer.putUint8(136);
       writeValue(buffer, value.index);
-    } else if (value is PlayAvailability) {
-      buffer.putUint8(137);
-      writeValue(buffer, value.index);
-    } else if (value is PlayFailure) {
-      buffer.putUint8(138);
-      writeValue(buffer, value.index);
-    } else if (value is PlayFlowResult) {
-      buffer.putUint8(139);
-      writeValue(buffer, value.index);
-    } else if (value is PlayInstallStatus) {
-      buffer.putUint8(140);
-      writeValue(buffer, value.index);
     } else if (value is ComponentIdentityMessage) {
-      buffer.putUint8(141);
+      buffer.putUint8(137);
       writeValue(buffer, value.encode());
     } else if (value is InstalledBuildInfo) {
-      buffer.putUint8(142);
+      buffer.putUint8(138);
       writeValue(buffer, value.encode());
     } else if (value is UpdateDirs) {
-      buffer.putUint8(143);
+      buffer.putUint8(139);
       writeValue(buffer, value.encode());
     } else if (value is ExpectedArtifact) {
-      buffer.putUint8(144);
+      buffer.putUint8(140);
       writeValue(buffer, value.encode());
     } else if (value is ApkVerificationResult) {
-      buffer.putUint8(145);
+      buffer.putUint8(141);
       writeValue(buffer, value.encode());
     } else if (value is InstallCommitResult) {
-      buffer.putUint8(146);
+      buffer.putUint8(142);
       writeValue(buffer, value.encode());
     } else if (value is InstallerReconciliation) {
-      buffer.putUint8(147);
-      writeValue(buffer, value.encode());
-    } else if (value is PlayUpdateInfo) {
-      buffer.putUint8(148);
+      buffer.putUint8(143);
       writeValue(buffer, value.encode());
     } else if (value is InstallerStatusEvent) {
-      buffer.putUint8(149);
-      writeValue(buffer, value.encode());
-    } else if (value is PlayInstallStateEvent) {
-      buffer.putUint8(150);
+      buffer.putUint8(144);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1060,37 +864,21 @@ class _PigeonCodec extends StandardMessageCodec {
         final value = readValue(buffer) as int?;
         return value == null ? null : ReconcileResult.values[value];
       case 137:
-        final value = readValue(buffer) as int?;
-        return value == null ? null : PlayAvailability.values[value];
-      case 138:
-        final value = readValue(buffer) as int?;
-        return value == null ? null : PlayFailure.values[value];
-      case 139:
-        final value = readValue(buffer) as int?;
-        return value == null ? null : PlayFlowResult.values[value];
-      case 140:
-        final value = readValue(buffer) as int?;
-        return value == null ? null : PlayInstallStatus.values[value];
-      case 141:
         return ComponentIdentityMessage.decode(readValue(buffer)!);
-      case 142:
+      case 138:
         return InstalledBuildInfo.decode(readValue(buffer)!);
-      case 143:
+      case 139:
         return UpdateDirs.decode(readValue(buffer)!);
-      case 144:
+      case 140:
         return ExpectedArtifact.decode(readValue(buffer)!);
-      case 145:
+      case 141:
         return ApkVerificationResult.decode(readValue(buffer)!);
-      case 146:
+      case 142:
         return InstallCommitResult.decode(readValue(buffer)!);
-      case 147:
+      case 143:
         return InstallerReconciliation.decode(readValue(buffer)!);
-      case 148:
-        return PlayUpdateInfo.decode(readValue(buffer)!);
-      case 149:
+      case 144:
         return InstallerStatusEvent.decode(readValue(buffer)!);
-      case 150:
-        return PlayInstallStateEvent.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }
@@ -1344,64 +1132,6 @@ class AppUpdateHostApi {
       isNullValid: true,
     );
   }
-
-  Future<PlayUpdateInfo> playCheck() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.w3b11br3.AppUpdateHostApi.playCheck$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
-    return pigeonVar_replyValue! as PlayUpdateInfo;
-  }
-
-  /// Shows Play's consent sheet and answers once it was accepted, declined
-  /// or closed.
-  Future<PlayFlowResult> playStartFlexible() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.w3b11br3.AppUpdateHostApi.playStartFlexible$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: false,
-    );
-    return pigeonVar_replyValue! as PlayFlowResult;
-  }
-
-  Future<void> playCompleteFlexible() async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.w3b11br3.AppUpdateHostApi.playCompleteFlexible$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-
-    _extractReplyValueOrThrow(
-      pigeonVar_replyList,
-      pigeonVar_channelName,
-      isNullValid: true,
-    );
-  }
 }
 
 /// Returns a broadcast [Stream] of events from the `streamInstallerEvents` event channel.
@@ -1422,24 +1152,5 @@ Stream<InstallerStatusEvent> streamInstallerEvents({String instanceName = ''}) {
     dynamic event,
   ) {
     return event as InstallerStatusEvent;
-  });
-}
-
-/// Returns a broadcast [Stream] of events from the `streamPlayEvents` event channel.
-///
-/// Each call to this method creates a new [EventChannel], so it should
-/// not be called multiple times for the same `instanceName`. To deliver
-/// events to multiple listeners, call this method once and listen to the
-/// returned broadcast stream multiple times instead.
-Stream<PlayInstallStateEvent> streamPlayEvents({String instanceName = ''}) {
-  if (instanceName.isNotEmpty) {
-    instanceName = '.$instanceName';
-  }
-  final EventChannel streamPlayEventsChannel = EventChannel(
-    'dev.flutter.pigeon.w3b11br3.AppUpdateEventsApi.streamPlayEvents$instanceName',
-    pigeonMethodCodec,
-  );
-  return streamPlayEventsChannel.receiveBroadcastStream().map((dynamic event) {
-    return event as PlayInstallStateEvent;
   });
 }

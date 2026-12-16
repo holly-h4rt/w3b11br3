@@ -48,7 +48,6 @@ class UpdateSnapshot with FastEquatable {
     required this.lastSuccess,
     required this.pendingAnnouncement,
     required this.updatedTo,
-    this.trustDamaged = false,
   });
 
   static final initial = UpdateSnapshot(
@@ -71,11 +70,6 @@ class UpdateSnapshot with FastEquatable {
   /// "Updated to X".
   final String? updatedTo;
 
-  /// The trust state is damaged without blocking anything
-  /// ([UpdateBackend.trustDamaged]). The Updates screen offers the reset
-  /// beside [state], whose actions stay available.
-  final bool trustDamaged;
-
   @override
   List<Object?> get hashParameters => [
     state,
@@ -83,7 +77,6 @@ class UpdateSnapshot with FastEquatable {
     lastSuccess,
     pendingAnnouncement,
     updatedTo,
-    trustDamaged,
   ];
 }
 
@@ -184,8 +177,7 @@ class UpdateCoordinator {
   Future<void> checkForUpdate({required bool manual}) =>
       _runCheck(scheduled: !manual);
 
-  /// GitHub: downloads and verifies the update. Play: starts the flexible
-  /// flow.
+  /// Downloads and verifies the update.
   Future<void> prepareUpdate(String targetId) =>
       _whenFree(UpdateOperation.download, () => _prepare(targetId));
 
@@ -306,7 +298,6 @@ class UpdateCoordinator {
     }
     _recoveryOwed = false;
 
-    _noteTrustDamage();
     if (outcome.updatedTo case final updatedTo?) {
       _emit(snapshot.copyWith(updatedTo: updatedTo));
     }
@@ -405,9 +396,6 @@ class UpdateCoordinator {
       await _recordMisc((misc) => _scheduler.recordFailure(misc, clock.now()));
       _fail(operation, error, UpdateFailureKind.network, returnTo: returnTo);
     } finally {
-      // A check accepts catalogues, and one follows every reset: the two ways
-      // the trust state changes after recovery has read it.
-      _noteTrustDamage();
       _end(operation);
     }
   }
@@ -525,7 +513,6 @@ class UpdateCoordinator {
         UpdateFailureKind.stateCorrupt,
         returnTo: _restingState(state),
       );
-      _noteTrustDamage();
       _end(operation);
       return;
     }
@@ -718,9 +705,6 @@ class UpdateCoordinator {
   }
 
   void _setState(UpdateState next) => _emit(snapshot.copyWith(state: next));
-
-  void _noteTrustDamage() =>
-      _emit(snapshot.copyWith(trustDamaged: backend.trustDamaged));
 
   /// An operation that [dispose] cancelled unwinds after the stream closed.
   void _notify(UpdateNotice notice) {

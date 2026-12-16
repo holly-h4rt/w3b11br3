@@ -1376,10 +1376,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Einstellungen für Aktualisierungen konnten nicht gelesen werden, daher ist die automatische Suche aus.';
 
   @override
-  String get appUpdate_detailsDataDamaged =>
-      'Die Prüfdaten für Details zu Aktualisierungen sind beschädigt, daher können keine Details angezeigt werden. Aktualisieren funktioniert weiterhin.';
-
-  @override
   String get appUpdate_securityFixes => 'Enthält Sicherheitskorrekturen';
 
   @override
@@ -1414,9 +1410,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appUpdate_actionCancelInstallation => 'Installation abbrechen';
-
-  @override
-  String get appUpdate_actionRestart => 'Neu starten';
 
   @override
   String get appUpdate_actionResetTrust => 'Zurücksetzen und erneut prüfen';
@@ -1592,18 +1585,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get appUpdate_failureInstallUnknown =>
       'Die Aktualisierung konnte nicht installiert werden.';
-
-  @override
-  String get appUpdate_failurePlayNotOwned =>
-      'Google Play verwaltet diese Installation für das angemeldete Konto nicht, daher kann hier nicht nach Aktualisierungen gesucht werden.';
-
-  @override
-  String get appUpdate_failurePlayUnavailable =>
-      'Google Play kann W3b11br3 gerade nicht aktualisieren.';
-
-  @override
-  String get appUpdate_failurePlayError =>
-      'Prüfung über Google Play fehlgeschlagen.';
 
   @override
   String get appUpdate_menuAvailable => 'Aktualisierung verfügbar';

@@ -30,7 +30,6 @@ import 'package:w3b11br3/features/app_update/data/metadata/signed_envelope.dart'
 import 'package:w3b11br3/features/app_update/data/metadata/static_release_metadata_repository.dart';
 import 'package:w3b11br3/features/app_update/data/metadata/trusted_metadata_keys.dart';
 import 'package:w3b11br3/features/app_update/data/native/app_update_host.dart';
-import 'package:w3b11br3/features/app_update/data/play/play_update_backend.dart';
 import 'package:w3b11br3/features/app_update/data/store/accepted_catalogue_store.dart';
 import 'package:w3b11br3/features/app_update/data/store/installation_update_state_store.dart';
 import 'package:w3b11br3/features/app_update/domain/entities/distribution_policy.dart';
@@ -124,12 +123,6 @@ Future<UpdateCoordinator?> appUpdateCoordinator(Ref ref) async {
         fetcher: fetcher,
         stagingDir: dirs.stagingDir,
       ),
-      flushPendingWrites: flushPendingWrites,
-    ),
-    PlayUpdates() => PlayUpdateBackend(
-      host: host,
-      installed: installed,
-      metadata: metadata(),
       flushPendingWrites: flushPendingWrites,
     ),
     NoUpdates() => throw StateError('unreachable'),

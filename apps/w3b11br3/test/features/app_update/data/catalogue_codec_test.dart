@@ -62,15 +62,15 @@ void main() {
     expect(catalogue.revision, 57);
     expect(catalogue.releases.map((r) => r.logicalReleaseSequence), [44, 43]);
     final release = catalogue.releases.first;
-    expect(release.targets, hasLength(3));
+    expect(release.targets, hasLength(2));
     expect(
       release.components[ComponentId.gecko],
       ComponentKnown('44.0', buildId: '20261124093000'),
     );
     expect(release.components[ComponentId.tor], ComponentUnknown());
-    final play = release.targets.last;
-    expect(play.distribution, Distribution.play);
-    expect(play.artifact, isNull);
+    final github = release.targets.last;
+    expect(github.distribution, Distribution.github);
+    expect(github.artifact, isNotNull);
     expect(catalogue.advisories.single.severity, AdvisorySeverity.critical);
   });
 
@@ -119,7 +119,6 @@ void main() {
     final parsed = decode(catalogueJson(releases: [release])).releases.single;
     expect(parsed.targets.first.renderer, isNull);
     expect(parsed.targets[1].distribution, Distribution.unknown);
-    expect(parsed.targets[2].renderer, Renderer.skia);
   });
 
   test('a target ID used by two releases is invalid', () {

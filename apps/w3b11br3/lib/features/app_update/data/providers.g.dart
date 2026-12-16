@@ -204,4 +204,4 @@ final class AppUpdateCoordinatorProvider
 }
 
 String _$appUpdateCoordinatorHash() =>
-    r'ef1a235d50916afddbcd9247a5ed5b1e7a112fd2';
+    r'6ee2f393f5b552492d1d7a5d7c654b206cc06b8c';

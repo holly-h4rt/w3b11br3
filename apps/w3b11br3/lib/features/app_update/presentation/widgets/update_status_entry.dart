@@ -305,9 +305,7 @@ class UpdateStatusEntry extends HookConsumerWidget {
       ],
       UpdateReadyToInstall() => [
         primary(
-          policy is PlayUpdates
-              ? l10n.appUpdate_actionRestart
-              : l10n.appUpdate_actionInstall,
+          l10n.appUpdate_actionInstall,
           () => confirmAndInstall(context, ref, assessment!.targetId),
         ),
       ],

@@ -69,9 +69,9 @@ android {
     // Two dimensions (plans/APP_UPDATER_IMPLEMENTATION_PLAN.md, D1/D3):
     //
     // - distribution: who delivers updates. `github` carries the self-updater
-    //   (installer, apksig, the install permission), `play` the Play in-app
-    //   update bridge, `fdroid` neither. Each has its own source set under
-    //   src/<distribution>, so a variant only ever contains its own updater.
+    //   (installer, apksig, the install permission), `fdroid` neither. Each
+    //   has its own source set under src/<distribution>, so a variant only
+    //   ever contains its own updater.
     // - track: release track and renderer, unchanged from before.
     //
     // Only the combinations below are built; androidComponents.beforeVariants
@@ -81,10 +81,6 @@ android {
         github {
             dimension "distribution"
             buildConfigField "String", "DISTRIBUTION", '"github"'
-        }
-        play {
-            dimension "distribution"
-            buildConfigField "String", "DISTRIBUTION", '"play"'
         }
         fdroid {
             dimension "distribution"
@@ -146,7 +142,7 @@ android {
 
         // Reference APK verifier for the GitHub self-updater (D13). Pure Java;
         // kept in step with the Android Gradle Plugin, which ships the same
-        // library. Never in Play or F-Droid variants.
+        // library. Never in F-Droid variants.
         githubImplementation 'com.android.tools.build:apksig:9.4.1'
 
         // The updater bridge's generated Pigeon handlers run on coroutines.
@@ -228,12 +224,12 @@ flutter {
     source = "../.."
 }
 
-// The supported distribution × track combinations. Everything else (a Play
-// alpha, an F-Droid Impeller build, ...) is never built, so it can't be
-// published by accident.
+// The supported distribution × track combinations. Everything else (an
+// F-Droid Impeller build, ...) is never built, so it can't be published by
+// accident.
 def supportedVariantFlavors = [
     "githubStable", "githubStableImpeller", "githubAlpha", "githubAlphaImpeller",
-    "playStable", "fdroidStable",
+    "fdroidStable",
 ] as Set
 
 androidComponents {
@@ -242,12 +238,6 @@ androidComponents {
         def name = flavors["distribution"] + flavors["track"].capitalize()
         variantBuilder.enable = supportedVariantFlavors.contains(name)
     }
-}
-
-// The only file that names Play Core. F-Droid deletes it together with
-// src/play in its prebuild, so the fdroid build never resolves it.
-if (file("play.gradle").exists()) {
-    apply from: "play.gradle"
 }
 
 apply from: "build_manifest.gradle"

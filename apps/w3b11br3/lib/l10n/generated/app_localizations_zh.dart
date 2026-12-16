@@ -1261,10 +1261,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appUpdate_preferencesUnreadable => '无法读取更新设置，因此自动检查已关闭。';
 
   @override
-  String get appUpdate_detailsDataDamaged =>
-      '用于验证更新详情的数据已损坏，因此无法显示详情。更新功能仍可正常使用。';
-
-  @override
   String get appUpdate_securityFixes => '包含安全修复';
 
   @override
@@ -1296,9 +1292,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appUpdate_actionCancelInstallation => '取消安装';
-
-  @override
-  String get appUpdate_actionRestart => '重新启动';
 
   @override
   String get appUpdate_actionResetTrust => '重置并重新检查';
@@ -1449,16 +1442,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appUpdate_failureInstallUnknown => '无法安装更新。';
-
-  @override
-  String get appUpdate_failurePlayNotOwned =>
-      'Google Play 未为当前登录的账号管理此安装，因此无法在此检查更新。';
-
-  @override
-  String get appUpdate_failurePlayUnavailable => 'Google Play 目前无法更新 W3b11br3。';
-
-  @override
-  String get appUpdate_failurePlayError => '无法通过 Google Play 检查。';
 
   @override
   String get appUpdate_menuAvailable => '有可用更新';

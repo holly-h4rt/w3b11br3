@@ -22,9 +22,9 @@ package eu.w3b11br3.gecko.update
 import android.content.Context
 
 /**
- * F-Droid builds carry no updater: F-Droid delivers updates itself, its
- * inclusion policy rules out a self-updater and its scanner rules out Play
- * libraries. Every operation answers "unsupported".
+ * F-Droid builds carry no updater: F-Droid delivers updates itself, and its
+ * inclusion policy rules out a self-updater. Every operation answers
+ * "unsupported".
  */
 object DistributionBinding {
     @Suppress("UNUSED_PARAMETER")

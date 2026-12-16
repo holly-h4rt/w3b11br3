@@ -35,12 +35,6 @@ export 'package:w3b11br3/features/app_update/data/native/pigeons/app_update.g.da
         InstallerReconciliation,
         InstallerStatusEvent,
         NativeFailure,
-        PlayAvailability,
-        PlayFailure,
-        PlayFlowResult,
-        PlayInstallStateEvent,
-        PlayInstallStatus,
-        PlayUpdateInfo,
         ReconcileResult,
         UpdateDirs;
 
@@ -67,12 +61,7 @@ abstract interface class AppUpdateHost {
   /// it, and reconciliation no longer reports it.
   Future<void> acknowledgeInstallerFailure(int sessionId, String nonce);
 
-  Future<native.PlayUpdateInfo> playCheck();
-  Future<native.PlayFlowResult> playStartFlexible();
-  Future<void> playCompleteFlexible();
-
   Stream<native.InstallerStatusEvent> get installerEvents;
-  Stream<native.PlayInstallStateEvent> get playEvents;
 }
 
 class PigeonAppUpdateHost implements AppUpdateHost {
@@ -87,11 +76,6 @@ class PigeonAppUpdateHost implements AppUpdateHost {
   @override
   late final Stream<native.InstallerStatusEvent> installerEvents = native
       .streamInstallerEvents()
-      .asBroadcastStream();
-
-  @override
-  late final Stream<native.PlayInstallStateEvent> playEvents = native
-      .streamPlayEvents()
       .asBroadcastStream();
 
   @override
@@ -135,15 +119,6 @@ class PigeonAppUpdateHost implements AppUpdateHost {
   @override
   Future<void> acknowledgeInstallerFailure(int sessionId, String nonce) =>
       _api.acknowledgeInstallerFailure(sessionId, nonce);
-
-  @override
-  Future<native.PlayUpdateInfo> playCheck() => _api.playCheck();
-
-  @override
-  Future<native.PlayFlowResult> playStartFlexible() => _api.playStartFlexible();
-
-  @override
-  Future<void> playCompleteFlexible() => _api.playCompleteFlexible();
 }
 
 InstalledBuildInfo installedBuildInfoFromMessage(native.InstalledBuildInfo m) {
@@ -162,7 +137,6 @@ InstalledBuildInfo installedBuildInfoFromMessage(native.InstalledBuildInfo m) {
     versionName: m.versionName,
     distribution: switch (m.distribution) {
       native.BuildDistribution.github => Distribution.github,
-      native.BuildDistribution.play => Distribution.play,
       native.BuildDistribution.fdroid => Distribution.fdroid,
       null => Distribution.unknown,
     },

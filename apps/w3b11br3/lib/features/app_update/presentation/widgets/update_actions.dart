@@ -20,7 +20,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:w3b11br3/features/app_update/data/providers.dart';
-import 'package:w3b11br3/features/app_update/domain/entities/distribution_policy.dart';
 import 'package:w3b11br3/features/app_update/domain/entities/update_state.dart';
 import 'package:w3b11br3/features/app_update/domain/providers.dart';
 import 'package:w3b11br3/features/app_update/presentation/dialogs/install_dialogs.dart';
@@ -35,14 +34,7 @@ Future<void> confirmAndInstall(
   WidgetRef ref,
   String targetId,
 ) async {
-  final policy = ref.read(distributionPolicyProvider).value;
   final controller = ref.read(appUpdateControllerProvider.notifier);
-
-  // Play restarts the app itself, with its own UI.
-  if (policy is PlayUpdates) {
-    await controller.install(targetId);
-    return;
-  }
 
   final privateTabsOpen = ref
       .read(tabStatesProvider)

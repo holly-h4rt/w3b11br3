@@ -17,8 +17,6 @@ abstract class _$UpdateSnapshotCWProxy {
 
   UpdateSnapshot updatedTo(String? updatedTo);
 
-  UpdateSnapshot trustDamaged(bool trustDamaged);
-
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateSnapshot(...).copyWith.fieldName(value)`.
@@ -33,7 +31,6 @@ abstract class _$UpdateSnapshotCWProxy {
     DateTime? lastSuccess,
     UpdateAssessment? pendingAnnouncement,
     String? updatedTo,
-    bool trustDamaged,
   });
 }
 
@@ -62,10 +59,6 @@ class _$UpdateSnapshotCWProxyImpl implements _$UpdateSnapshotCWProxy {
   @override
   UpdateSnapshot updatedTo(String? updatedTo) => call(updatedTo: updatedTo);
 
-  @override
-  UpdateSnapshot trustDamaged(bool trustDamaged) =>
-      call(trustDamaged: trustDamaged);
-
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateSnapshot(...).copyWith.fieldName(value)`.
@@ -81,7 +74,6 @@ class _$UpdateSnapshotCWProxyImpl implements _$UpdateSnapshotCWProxy {
     Object? lastSuccess = const $CopyWithPlaceholder(),
     Object? pendingAnnouncement = const $CopyWithPlaceholder(),
     Object? updatedTo = const $CopyWithPlaceholder(),
-    Object? trustDamaged = const $CopyWithPlaceholder(),
   }) {
     return UpdateSnapshot(
       state: state == const $CopyWithPlaceholder() || state == null
@@ -105,11 +97,6 @@ class _$UpdateSnapshotCWProxyImpl implements _$UpdateSnapshotCWProxy {
           ? _value.updatedTo
           // ignore: cast_nullable_to_non_nullable
           : updatedTo as String?,
-      trustDamaged:
-          trustDamaged == const $CopyWithPlaceholder() || trustDamaged == null
-          ? _value.trustDamaged
-          // ignore: cast_nullable_to_non_nullable
-          : trustDamaged as bool,
     );
   }
 }

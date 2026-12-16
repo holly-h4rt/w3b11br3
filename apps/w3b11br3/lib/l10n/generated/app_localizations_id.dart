@@ -1372,10 +1372,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Pengaturan pembaruan tidak dapat dibaca, sehingga pemeriksaan otomatis dinonaktifkan.';
 
   @override
-  String get appUpdate_detailsDataDamaged =>
-      'Data yang memverifikasi detail pembaruan rusak, sehingga detail tidak dapat ditampilkan. Pembaruan tetap berfungsi.';
-
-  @override
   String get appUpdate_securityFixes => 'Berisi perbaikan keamanan';
 
   @override
@@ -1409,9 +1405,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_actionCancelInstallation => 'Batalkan penginstalan';
-
-  @override
-  String get appUpdate_actionRestart => 'Mulai ulang';
 
   @override
   String get appUpdate_actionResetTrust => 'Setel ulang dan periksa lagi';
@@ -1583,18 +1576,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get appUpdate_failureInstallUnknown =>
       'Pembaruan tidak dapat diinstal.';
-
-  @override
-  String get appUpdate_failurePlayNotOwned =>
-      'Google Play tidak mengelola penginstalan ini untuk akun yang sedang masuk, sehingga pembaruan tidak dapat diperiksa di sini.';
-
-  @override
-  String get appUpdate_failurePlayUnavailable =>
-      'Google Play tidak dapat memperbarui W3b11br3 saat ini.';
-
-  @override
-  String get appUpdate_failurePlayError =>
-      'Tidak dapat memeriksa melalui Google Play.';
 
   @override
   String get appUpdate_menuAvailable => 'Pembaruan tersedia';

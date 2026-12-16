@@ -2236,7 +2236,7 @@ abstract class AppLocalizations {
   /// **'Version {version} is available'**
   String appUpdate_statusAvailable(String version);
 
-  /// Status when an update is available but its version number isn't known (Google Play builds without update details).
+  /// Status when an update is available but its version number isn't known.
   ///
   /// In en, this message translates to:
   /// **'An update is available'**
@@ -2284,7 +2284,7 @@ abstract class AppLocalizations {
   /// **'Update ready: {version}'**
   String appUpdate_statusReady(String version);
 
-  /// Status when an update whose version isn't known is ready to install (Google Play).
+  /// Status when an update whose version isn't known is ready to install.
   ///
   /// In en, this message translates to:
   /// **'Update ready'**
@@ -2313,12 +2313,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update settings couldn\'t be read, so automatic checks are off.'**
   String get appUpdate_preferencesUnreadable;
-
-  /// Shown on the App updates screen of Google Play builds when the stored data that verifies release details (notes, security information) was damaged. The update itself can still be downloaded and installed; a reset button follows.
-  ///
-  /// In en, this message translates to:
-  /// **'The data that verifies update details was damaged, so details can\'t be shown. Updating still works.'**
-  String get appUpdate_detailsDataDamaged;
 
   /// Line under an available update when the publisher declared that it fixes security issues.
   ///
@@ -2385,12 +2379,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel installation'**
   String get appUpdate_actionCancelInstallation;
-
-  /// Button (Google Play builds) that restarts W3b11br3 to finish installing a downloaded update.
-  ///
-  /// In en, this message translates to:
-  /// **'Restart'**
-  String get appUpdate_actionRestart;
 
   /// Button shown when the stored update verification data was damaged: deletes it and checks again.
   ///
@@ -2667,24 +2655,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The update couldn\'t be installed.'**
   String get appUpdate_failureInstallUnknown;
-
-  /// Error on Google Play builds. Google Play is a brand name.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Play doesn\'t manage this installation for the signed-in account, so updates can\'t be checked here.'**
-  String get appUpdate_failurePlayNotOwned;
-
-  /// Error on Google Play builds.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Play can\'t update W3b11br3 right now.'**
-  String get appUpdate_failurePlayUnavailable;
-
-  /// Generic error on Google Play builds.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t check with Google Play.'**
-  String get appUpdate_failurePlayError;
 
   /// Row at the top of the browser menu when a new version is available. Opens the App updates screen.
   ///
