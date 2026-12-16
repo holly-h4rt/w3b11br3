@@ -48,7 +48,7 @@ class BuildManifestRuntimeTest {
           "logicalReleaseSequence": 43,
           "versionName": "0.50.0",
           "buildTime": "2026-11-12T06:15:56Z",
-          "abiVersionCodes": {"x86_64": 431, "armeabi-v7a": 432, "arm64-v8a": 433},
+          "abiVersionCodes": {"arm64-v8a": 433},
           "components": {
             "gecko": {"status": "known", "version": "159.0", "buildId": "20261030161337"},
             "androidComponents": {"status": "known", "version": "159.0"},

@@ -32,18 +32,16 @@ void main() {
 
   test('picks the exact target for package, track, renderer and ABI', () {
     final c = catalogue([releaseJson(sequence: 43)]);
-    for (final abi in ['x86_64', 'armeabi-v7a', 'arm64-v8a']) {
-      for (final renderer in Renderer.values) {
-        final target = selected(
-          selector.selectGithub(
-            c,
-            installedBuild(abi: abi, renderer: renderer),
-          ),
-        )!;
-        expect(target.abi, abi);
-        expect(target.renderer, renderer);
-        expect(target.distribution, Distribution.github);
-      }
+    for (final renderer in Renderer.values) {
+      final target = selected(
+        selector.selectGithub(
+          c,
+          installedBuild(abi: 'arm64-v8a', renderer: renderer),
+        ),
+      )!;
+      expect(target.abi, 'arm64-v8a');
+      expect(target.renderer, renderer);
+      expect(target.distribution, Distribution.github);
     }
   });
 
@@ -115,18 +113,14 @@ void main() {
 
   test('42x to 43x keeps the ABI digit (D4)', () {
     final c = catalogue([releaseJson(sequence: 43)]);
-    for (final (abi, digit) in [
-      ('x86_64', 1),
-      ('armeabi-v7a', 2),
-      ('arm64-v8a', 3),
-    ]) {
-      final installed = installedBuild(abi: abi);
-      expect(installed.versionCode, 420 + digit);
-      expect(
-        selected(selector.selectGithub(c, installed))!.versionCode,
-        430 + digit,
-      );
-    }
+    const abi = 'arm64-v8a';
+    const digit = 3;
+    final installed = installedBuild(abi: abi);
+    expect(installed.versionCode, 420 + digit);
+    expect(
+      selected(selector.selectGithub(c, installed))!.versionCode,
+      430 + digit,
+    );
   });
 
   test('Play is described only on an exact version-code match', () {

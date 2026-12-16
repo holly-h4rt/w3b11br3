@@ -123,7 +123,7 @@ WebLibre requires Android 8.0 or newer. Android 13 or newer is recommended. On A
   </a>
 </p>
 
-- **[GitHub Releases](https://github.com/FaFre/WebLibre/releases)** - Direct downloads; [Obtainium](https://obtainium.imranr.dev/) can manage updates. Most current devices use the `arm64-v8a` APK; `armeabi-v7a` is for older 32-bit devices, and `x86_64` is for emulators, ChromeOS, and x86 tablets.
+- **[GitHub Releases](https://github.com/FaFre/WebLibre/releases)** - Direct downloads; [Obtainium](https://obtainium.imranr.dev/) can manage updates. Releases ship a single `arm64-v8a` APK per renderer; 32-bit (`armeabi-v7a`) and `x86_64` devices are not supported.
 
 <details>
 <summary>Verify your download</summary>

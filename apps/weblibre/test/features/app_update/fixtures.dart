@@ -91,13 +91,13 @@ String githubSha(
   String abi = 'arm64-v8a',
   bool impeller = false,
 }) {
-  const digits = {'x86_64': 1, 'armeabi-v7a': 2, 'arm64-v8a': 3};
+  const digits = {'arm64-v8a': 3};
   return _sha(sequence * 100 + digits[abi]! + (impeller ? 50 : 0));
 }
 
 int githubLength(int sequence) => 1000 + sequence;
 
-/// One GitHub target for each ABI, Skia and Impeller, plus a Play target.
+/// One GitHub target per renderer (Skia and Impeller), plus a Play target.
 Map<String, Object?> releaseJson({
   required int sequence,
   String? appVersion,
@@ -108,7 +108,7 @@ Map<String, Object?> releaseJson({
   int minSdk = 26,
 }) {
   final version = appVersion ?? '0.$sequence.0';
-  const abis = {'x86_64': 1, 'armeabi-v7a': 2, 'arm64-v8a': 3};
+  const abis = {'arm64-v8a': 3};
   return {
     'releaseId': 'v$version',
     'appVersion': version,
@@ -199,7 +199,7 @@ InstalledBuildInfo installedBuild({
   bool installerIsSelf = false,
   bool installerIsSystem = false,
 }) {
-  const digits = {'x86_64': 1, 'armeabi-v7a': 2, 'arm64-v8a': 3};
+  const digits = {'arm64-v8a': 3};
   return InstalledBuildInfo(
     packageId: packageId,
     versionCode:

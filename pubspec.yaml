@@ -130,32 +130,32 @@ melos:
           :app:testGithubStableDebugUnitTest
 
     build-browser:
-      description: Build GitHub stable release APKs split per ABI with the Skia renderer
+      description: Build the GitHub stable release APK (arm64-v8a only) with the Skia renderer
       run: |
         set -e
         cd apps/weblibre
-        flutter build apk --release --flavor githubStable --target-platform android-arm,android-arm64,android-x64 --split-per-abi --no-tree-shake-icons
+        flutter build apk --release --flavor githubStable --target-platform android-arm64 --split-per-abi --no-tree-shake-icons
     build-browser-impeller:
-      description: Build stable comparison APKs split per ABI with Impeller enabled
+      description: Build the stable comparison APK (arm64-v8a only) with Impeller enabled
       run: |
         set -e
         cd apps/weblibre
-        flutter build apk --release --flavor githubStableImpeller --target-platform android-arm,android-arm64,android-x64 --split-per-abi --no-tree-shake-icons
+        flutter build apk --release --flavor githubStableImpeller --target-platform android-arm64 --split-per-abi --no-tree-shake-icons
     build-browser-alpha:
-      description: Build alpha release APKs split per ABI with the Skia renderer
+      description: Build the alpha release APK (arm64-v8a only) with the Skia renderer
       run: |
         set -e
         cd apps/weblibre
-        flutter build apk --release --flavor githubAlpha --target-platform android-arm,android-arm64,android-x64 --split-per-abi --no-tree-shake-icons
+        flutter build apk --release --flavor githubAlpha --target-platform android-arm64 --split-per-abi --no-tree-shake-icons
     build-browser-alpha-impeller:
-      description: Build alpha comparison APKs split per ABI with Impeller enabled
+      description: Build the alpha comparison APK (arm64-v8a only) with Impeller enabled
       run: |
         set -e
         cd apps/weblibre
-        flutter build apk --release --flavor githubAlphaImpeller --target-platform android-arm,android-arm64,android-x64 --split-per-abi --no-tree-shake-icons
+        flutter build apk --release --flavor githubAlphaImpeller --target-platform android-arm64 --split-per-abi --no-tree-shake-icons
     build-bundle-play:
-      description: Build the Google Play App Bundle (playStable, Skia)
+      description: Build the Google Play App Bundle (playStable, Skia, arm64-v8a only)
       run: |
         set -e
         cd apps/weblibre
-        flutter build appbundle --release --flavor playStable --target-platform android-arm,android-arm64,android-x64 --no-tree-shake-icons
+        flutter build appbundle --release --flavor playStable --target-platform android-arm64 --no-tree-shake-icons
