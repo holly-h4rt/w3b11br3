@@ -108,7 +108,7 @@ object UndeliveredPushCounts {
         _changes.value += 1
     }
 
-    fun reset(contextIds: Collection<String>) = synchronized(lock) {
+    fun reset(contextIds: Collection<String>): Unit = synchronized(lock) {
         val counts = current()
         if (contextIds.none { it in counts }) return
         contextIds.forEach { counts.remove(it) }

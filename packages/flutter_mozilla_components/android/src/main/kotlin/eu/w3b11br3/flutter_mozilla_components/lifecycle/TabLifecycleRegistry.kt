@@ -1145,7 +1145,7 @@ object TabLifecycleRegistry {
     }
 
     /** The engine acknowledged lifting `"*"`: recovery is over in this process too. */
-    fun endWildcard() = synchronized(lock) {
+    fun endWildcard(): Unit = synchronized(lock) {
         val state = loadedOrNull() ?: return
         if (state.recoveryOnDisk || !state.wildcard) return
         state.wildcard = false
