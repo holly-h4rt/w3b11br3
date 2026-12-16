@@ -41,6 +41,11 @@ android {
         // https://api.flutter.dev/flutter/widgets/AndroidView-class.html
         minSdkVersion = 26
         targetSdk = 37
+        // Only arm64 native libraries are packaged; other ABIs are not built
+        // or published.
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
         versionCode = flutterVersionCode.toInteger()
         versionName = flutterVersionName
         // The pubspec build number. It rises on every published tag, alphas
@@ -248,7 +253,9 @@ if (file("play.gradle").exists()) {
 apply from: "build_manifest.gradle"
 
 //Override version code for f-droid
-ext.abiCodes = ["x86_64": 1, "armeabi-v7a": 2, "arm64-v8a": 3]
+// Only arm64-v8a is published; digit 3 is kept so versionCode ordering stays
+// consistent with previously published releases.
+ext.abiCodes = ["arm64-v8a": 3]
 import com.android.build.OutputFile
 android.applicationVariants.all { variant ->
   variant.outputs.each { output ->

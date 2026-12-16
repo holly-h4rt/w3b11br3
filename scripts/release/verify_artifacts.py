@@ -13,7 +13,7 @@ the artifacts as they will be published, after re-signing:
 - the package is the track's (`eu.w3b11br3.gecko`, `.alpha`) and the version
   name is the tag's, both as the artifact declares them and in its build
   manifest;
-- exactly six GitHub APKs (two renderers times three ABIs), plus a Play bundle
+- exactly two GitHub APKs (two renderers times one ABI), plus a Play bundle
   for stable releases only; all artifacts agree on their component identities,
   and none of them is unknown or missing;
 - isolation (9.3): no updater receiver or confirmation-free install
@@ -48,12 +48,12 @@ PRODUCTION_FINGERPRINT = (
 )
 REPO_DOWNLOAD = "https://github.com/FaFre/W3b11br3/releases/download"
 REPO_TAG = "https://github.com/FaFre/W3b11br3/releases/tag"
-ABI_DIGITS = {"x86_64": 1, "armeabi-v7a": 2, "arm64-v8a": 3}
+ABI_DIGITS = {"arm64-v8a": 3}
 # The catalogue the updates repository signs is per package (5.2).
 PACKAGE_IDS = {"stable": "eu.w3b11br3.gecko", "alpha": "eu.w3b11br3.gecko.alpha"}
 # Published names, unchanged by the distribution dimension (F4).
 APK_NAME = re.compile(
-    r"^app-(?P<flavor>stable|stableImpeller|alpha|alphaImpeller)-(?P<abi>x86_64|armeabi-v7a|arm64-v8a)-release\.apk$"
+    r"^app-(?P<flavor>stable|stableImpeller|alpha|alphaImpeller)-(?P<abi>arm64-v8a)-release\.apk$"
 )
 MANIFEST_ENTRY = "assets/w3b11br3/build_manifest.json"
 ANDROID_NS = "http://schemas.android.com/apk/res/android"

@@ -170,7 +170,7 @@ class ReleaseVerification(unittest.TestCase):
         }
         for renderer in ("skia", "impeller"):
             flavor = self.track + ("Impeller" if renderer == "impeller" else "")
-            for abi in ("armeabi-v7a", "arm64-v8a", "x86_64"):
+            for abi in ("arm64-v8a",):
                 self.write_manifest(
                     self.apks / f"app-{flavor}-{abi}-release.apk",
                     {**recorded, "renderer": renderer},
@@ -238,7 +238,7 @@ class ReleaseVerification(unittest.TestCase):
         self.create_release()
         self.assertEqual(self.verify(), 0, va.errors)
         release = json.loads(self.out.read_text())
-        self.assertEqual(len(release["targets"]), 6)
+        self.assertEqual(len(release["targets"]), 2)
         self.assertEqual(release["components"], self.components)
         self.assertEqual({target["minSdk"] for target in release["targets"]}, {26})
         self.assertEqual({target["distribution"] for target in release["targets"]}, {"github"})
@@ -247,7 +247,7 @@ class ReleaseVerification(unittest.TestCase):
         self.create_release(prerelease=False)
         self.assertEqual(self.verify(), 0, va.errors)
         release = json.loads(self.out.read_text())
-        self.assertEqual(len(release["targets"]), 7)
+        self.assertEqual(len(release["targets"]), 3)
         self.assertEqual(release["targets"][-1]["distribution"], "play")
         self.assertEqual(release["targets"][-1]["versionCode"], 44)
 

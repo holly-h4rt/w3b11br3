@@ -21,7 +21,7 @@ SING_BOX_SOURCE="${SING_BOX_SOURCE:-$DEFAULT_SING_BOX_SOURCE}"
 IPTPROXY_SOURCE="${IPTPROXY_SOURCE:-$DEFAULT_IPTPROXY_SOURCE}"
 DNSTT_SOURCE="${DNSTT_SOURCE:-$IPTPROXY_SOURCE/dnstt}"
 OUTPUT_AAR="${OUTPUT_AAR:-$RUNTIME_DIR/build/w3b11br3-go.aar}"
-TARGET="${TARGET:-android}"
+TARGET="${TARGET:-android/arm64}"
 ANDROID_API="${ANDROID_API:-24}"
 ANDROID_NDK_VERSION="${ANDROID_NDK_VERSION:-$DEFAULT_ANDROID_NDK_VERSION}"
 INSTALL_GOMOBILE=1
@@ -42,7 +42,7 @@ Options:
   --iptproxy-source PATH      IPtProxy checkout (default: ../IPtProxy)
   --dnstt-source PATH         dnstt checkout (default: <IPtProxy>/dnstt)
   --output PATH               destination AAR (default: native/go_mobile_runtime/build/w3b11br3-go.aar)
-  --target TARGET             gomobile target, e.g. android/arm64 (default: android)
+  --target TARGET             gomobile target, e.g. android/arm64 (default: android/arm64)
   --android-api API           Android API level for gomobile bind (default: 24)
   --tags TAGS                 comma-separated Go build tags
   --debug                     keep debug symbols

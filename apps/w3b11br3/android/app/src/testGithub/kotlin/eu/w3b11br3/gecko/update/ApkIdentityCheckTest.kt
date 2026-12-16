@@ -72,7 +72,7 @@ class ApkIdentityCheckTest {
         logicalReleaseSequence = sequence,
         versionName = "0.43.0",
         buildTimeEpochMs = 0,
-        abiVersionCodes = mapOf("x86_64" to 431L, "armeabi-v7a" to 432L, "arm64-v8a" to 433L),
+        abiVersionCodes = mapOf("arm64-v8a" to 433L),
         components = BuildManifest.unknownComponents(),
     )
 

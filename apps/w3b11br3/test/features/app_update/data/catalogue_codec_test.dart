@@ -62,7 +62,7 @@ void main() {
     expect(catalogue.revision, 57);
     expect(catalogue.releases.map((r) => r.logicalReleaseSequence), [44, 43]);
     final release = catalogue.releases.first;
-    expect(release.targets, hasLength(7));
+    expect(release.targets, hasLength(3));
     expect(
       release.components[ComponentId.gecko],
       ComponentKnown('44.0', buildId: '20261124093000'),
