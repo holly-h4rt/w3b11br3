@@ -26,14 +26,19 @@ on:
   push:
     tags:
       - "v*"
-  # Run the release pipeline for an existing tag, because `release-signing` is
-  # restricted to v* tags:
-  #   gh workflow run build.yml --ref v1.2.3
+  # Manual runs build and test the app. Set `publish` to sign and publish a
+  # release; that requires dispatching from a v* tag, because `release-signing`
+  # is tag-restricted.
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Sign and publish a release (requires a v* tag ref)"
+        type: boolean
+        default: false
 
 permissions: {}
 
-# One run per tag. A re-run of the same tag waits rather than racing a
+# One run per ref. A re-run of the same tag waits rather than racing a
 # release that is already being published.
 concurrency:
   group: release-${{ github.ref }}
@@ -50,11 +55,11 @@ jobs:
     env:
       TAG: ${{ github.ref_name }}
     steps:
-      - name: Require a release tag for manual runs
-        if: github.event_name == 'workflow_dispatch' && (github.ref_type != 'tag' || startsWith(github.ref_name, 'v') == false)
+      - name: Require a release tag to publish
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && (github.ref_type != 'tag' || startsWith(github.ref_name, 'v') == false)
         run: |
-          echo "Manual runs must target a v* release tag, for example:" >&2
-          echo "  gh workflow run build.yml --ref v1.2.3" >&2
+          echo "Publishing manual runs must target a v* release tag, for example:" >&2
+          echo "  gh workflow run build.yml --ref v1.2.3 -f publish=true" >&2
           exit 1
 
       # What jlumbroso/free-disk-space did with dotnet and haskell enabled,
@@ -76,6 +81,7 @@ jobs:
           persist-credentials: false
 
       - name: Check the build number rises (D4)
+        if: github.event_name != 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         run: |
           set -euo pipefail
           # The check orders tags by creation time, which only an annotated
@@ -261,6 +267,7 @@ jobs:
   sign:
     name: Re-sign (production key)
     needs: build
+    if: github.event_name != 'workflow_dispatch' || inputs.publish
     runs-on: ubuntu-24.04
     environment: release-signing
     permissions: {} # artifacts only; no repository access
@@ -311,6 +318,7 @@ jobs:
   verify:
     name: Verify and describe
     needs: [build, sign]
+    if: github.event_name != 'workflow_dispatch' || inputs.publish
     runs-on: ubuntu-24.04
     permissions:
       contents: read # checkout only
@@ -354,6 +362,7 @@ jobs:
   publish-github:
     name: Publish GitHub release
     needs: [build, verify]
+    if: github.event_name != 'workflow_dispatch' || inputs.publish
     runs-on: ubuntu-24.04
     permissions:
       contents: write # create, upload to and publish the release
