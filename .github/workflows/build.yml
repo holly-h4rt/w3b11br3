@@ -26,6 +26,10 @@ on:
   push:
     tags:
       - "v*"
+  # Run the release pipeline for an existing tag, because `release-signing` is
+  # restricted to v* tags:
+  #   gh workflow run build.yml --ref v1.2.3
+  workflow_dispatch:
 
 permissions: {}
 
@@ -46,6 +50,13 @@ jobs:
     env:
       TAG: ${{ github.ref_name }}
     steps:
+      - name: Require a release tag for manual runs
+        if: github.event_name == 'workflow_dispatch' && (github.ref_type != 'tag' || startsWith(github.ref_name, 'v') == false)
+        run: |
+          echo "Manual runs must target a v* release tag, for example:" >&2
+          echo "  gh workflow run build.yml --ref v1.2.3" >&2
+          exit 1
+
       # What jlumbroso/free-disk-space did with dotnet and haskell enabled,
       # without a third-party action for two `rm`s.
       - name: Free disk space
