@@ -116,8 +116,8 @@ def readGoRuntime = {
 }
 
 // Reproducible: the time of the commit being built, not the wall clock, so
-// two builds of one commit produce the same manifest (F-Droid builds must
-// match). SOURCE_DATE_EPOCH wins when the build environment sets it.
+// two builds of one commit produce the same manifest. SOURCE_DATE_EPOCH wins
+// when the build environment sets it.
 def buildTimeProvider = providers.environmentVariable("SOURCE_DATE_EPOCH")
     .orElse(providers.exec {
         commandLine "git", "-C", repoRoot.absolutePath, "log", "-1", "--format=%ct"

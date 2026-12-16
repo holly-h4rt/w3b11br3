@@ -33,24 +33,16 @@ void main() {
     DistributionPolicy derive(InstalledBuildInfo build, {bool keys = true}) =>
         DistributionPolicy.derive(build, trustedKeysCompiled: keys);
 
-    test('github → github; other distributions have no updater', () {
+    test('github → github; unknown distributions have no updater', () {
       expect(derive(installedBuild()), isA<GithubUpdates>());
-      expect(
-        derive(installedBuild(distribution: Distribution.fdroid)),
-        isA<NoUpdates>(),
-      );
       expect(
         derive(installedBuild(distribution: Distribution.unknown)),
         isA<NoUpdates>(),
       );
     });
 
-    test('debug, fdroid and foreign-signed builds have no updater (D8)', () {
+    test('debug and foreign-signed builds have no updater (D8)', () {
       expect(derive(installedBuild(debugBuild: true)), isA<NoUpdates>());
-      expect(
-        derive(installedBuild(distribution: Distribution.fdroid)),
-        isA<NoUpdates>(),
-      );
       expect(derive(installedBuild(signerTrusted: false)), isA<NoUpdates>());
     });
 

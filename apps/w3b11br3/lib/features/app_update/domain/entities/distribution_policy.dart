@@ -50,8 +50,8 @@ sealed class DistributionPolicy {
   bool get hasUpdater => this is! NoUpdates;
 }
 
-/// Debug builds, F-Droid, forks and anything not signed by the production
-/// certificate (D8). The Updates screen and its settings row are not built.
+/// Debug builds, forks and anything not signed by the production certificate
+/// (D8). The Updates screen and its settings row are not built.
 final class NoUpdates extends DistributionPolicy {
   const NoUpdates();
 }

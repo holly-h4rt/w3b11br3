@@ -200,8 +200,7 @@ class FlutterError (
 
 /** A distribution channel (BuildConfig.DISTRIBUTION). */
 enum class BuildDistribution(val raw: Int) {
-  GITHUB(0),
-  FDROID(1);
+  GITHUB(0);
 
   companion object {
     fun ofRaw(raw: Int): BuildDistribution? {

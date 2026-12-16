@@ -19,7 +19,7 @@ Current state:
 
 The app uses one combined gomobile AAR for sing-box `libbox` and IPtProxy,
 because multiple gomobile AARs in one Android app collide on generated runtime
-symbols. Build it from the repository root before release/F-Droid builds:
+symbols. Build it from the repository root before release builds:
 
 ```sh
 melos run build-go-runtime --no-select
@@ -29,13 +29,6 @@ By default the script looks for sibling `../sing-box` and `../IPtProxy`
 checkouts relative to this repository. It writes
 `native/go_mobile_runtime/build/w3b11br3-go.aar`; Gradle requires that AAR
 before compiling this plugin.
-
-For F-Droid metadata, call the package-local prebuild script:
-
-```sh
-packages/flutter_singbox_proxy/scripts/fdroid-prebuild.sh \
-  --source /path/to/sing-box
-```
 
 The build requires OpenJDK 17, Go, Android SDK/NDK, and gomobile/gobind. If
 `JAVA_HOME` is unset and `/usr/lib/jvm/java-17-openjdk` exists, the script uses

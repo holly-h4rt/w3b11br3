@@ -98,7 +98,7 @@ int _deepHash(Object? value) {
 }
 
 /// A distribution channel (BuildConfig.DISTRIBUTION).
-enum BuildDistribution { github, fdroid }
+enum BuildDistribution { github }
 
 enum BuildTrack { stable, alpha }
 

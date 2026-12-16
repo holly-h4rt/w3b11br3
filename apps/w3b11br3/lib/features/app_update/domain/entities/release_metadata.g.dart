@@ -367,7 +367,6 @@ UpdateTarget _$UpdateTargetFromJson(Map<String, dynamic> json) =>
 
 const _$DistributionEnumMap = {
   Distribution.github: 'github',
-  Distribution.fdroid: 'fdroid',
   Distribution.unknown: 'unknown',
 };
 

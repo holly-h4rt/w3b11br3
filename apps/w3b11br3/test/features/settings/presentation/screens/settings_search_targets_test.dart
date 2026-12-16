@@ -57,8 +57,8 @@ void main() {
   testWidgets('App updates is indexed only where there is an updater', (
     tester,
   ) async {
-    // A build without one at runtime (F-Droid, foreign-signed, universal)
-    // would otherwise list a tile that draws nothing, under an empty header.
+    // A build without one at runtime (foreign-signed, universal) would
+    // otherwise list a tile that draws nothing, under an empty header.
     bool listed(List<SettingsSearchTarget> all) =>
         all.any((target) => target.title == l10n.appUpdate_appUpdates);
     expect(listed(await targets(tester)), isFalse);

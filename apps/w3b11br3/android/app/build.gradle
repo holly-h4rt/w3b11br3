@@ -69,9 +69,8 @@ android {
     // Two dimensions (plans/APP_UPDATER_IMPLEMENTATION_PLAN.md, D1/D3):
     //
     // - distribution: who delivers updates. `github` carries the self-updater
-    //   (installer, apksig, the install permission), `fdroid` neither. Each
-    //   has its own source set under src/<distribution>, so a variant only
-    //   ever contains its own updater.
+    //   (installer, apksig, the install permission) in its own source set
+    //   under src/github.
     // - track: release track and renderer, unchanged from before.
     //
     // Only the combinations below are built; androidComponents.beforeVariants
@@ -81,10 +80,6 @@ android {
         github {
             dimension "distribution"
             buildConfigField "String", "DISTRIBUTION", '"github"'
-        }
-        fdroid {
-            dimension "distribution"
-            buildConfigField "String", "DISTRIBUTION", '"fdroid"'
         }
 
         stable {
@@ -142,7 +137,7 @@ android {
 
         // Reference APK verifier for the GitHub self-updater (D13). Pure Java;
         // kept in step with the Android Gradle Plugin, which ships the same
-        // library. Never in F-Droid variants.
+        // library.
         githubImplementation 'com.android.tools.build:apksig:9.4.1'
 
         // The updater bridge's generated Pigeon handlers run on coroutines.
@@ -205,7 +200,7 @@ android {
         }
     }
 
-    //Exclude dependenciesInfo for f-droid
+    // Exclude dependency metadata from release artifacts.
     dependenciesInfo {
         // Disables dependency metadata when building APKs.
         includeInApk = false
@@ -224,12 +219,10 @@ flutter {
     source = "../.."
 }
 
-// The supported distribution × track combinations. Everything else (an
-// F-Droid Impeller build, ...) is never built, so it can't be published by
-// accident.
+// The supported distribution × track combinations. Everything else is never
+// built, so it can't be published by accident.
 def supportedVariantFlavors = [
     "githubStable", "githubStableImpeller", "githubAlpha", "githubAlphaImpeller",
-    "fdroidStable",
 ] as Set
 
 androidComponents {
@@ -242,7 +235,6 @@ androidComponents {
 
 apply from: "build_manifest.gradle"
 
-//Override version code for f-droid
 // Only arm64-v8a is published; digit 3 is kept so versionCode ordering stays
 // consistent with previously published releases.
 ext.abiCodes = ["arm64-v8a": 3]

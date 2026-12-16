@@ -137,7 +137,6 @@ InstalledBuildInfo installedBuildInfoFromMessage(native.InstalledBuildInfo m) {
     versionName: m.versionName,
     distribution: switch (m.distribution) {
       native.BuildDistribution.github => Distribution.github,
-      native.BuildDistribution.fdroid => Distribution.fdroid,
       null => Distribution.unknown,
     },
     track: m.track?.domain,
