@@ -42,7 +42,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   flutter_singbox_proxy:
     path: ../../packages/flutter_singbox_proxy
-  flutter_slidable: ^4.0.3
+  flutter_slidable: ^5.2.0
   flutter_svg: ^2.3.0
   flutter_tor:
     path: ../../packages/flutter_tor
