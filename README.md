@@ -99,7 +99,7 @@ Customize menus, toolbar buttons, long-press actions, and search sections. Assig
 
 - **[Profile backups](https://docs.w3b11br3.eu/profiles.html#_back_up_a_profile)** save a whole profile as an encrypted file you can restore later or on another device.
 - **[Export & Import Settings](https://docs.w3b11br3.eu/settings-transfer.html)** moves selected settings between profiles or devices without a full backup.
-- **[Firefox Sync](https://docs.w3b11br3.eu/firefox-sync.html)** keeps tabs, bookmarks, and history up to date across your devices. [W3b11br3 Supporters](https://docs.w3b11br3.eu/supporter-subscription.html#encrypted-account-sync) can also sync W3b11br3's own settings, encrypted on the device before upload.
+- **[Firefox Sync](https://docs.w3b11br3.eu/firefox-sync.html)** keeps tabs, bookmarks, and history up to date across your devices. W3b11br3 Supporters can also sync W3b11br3's own settings, encrypted on the device before upload.
 - **[Profile locks](https://docs.w3b11br3.eu/app-lock.html)** protect individual profiles with a password or Android device authentication.
 
 ## Gecko, Extensions, and Privacy Defaults
@@ -157,10 +157,6 @@ Have an idea, a question, or want to follow along? Join us:
 | 💬 | **[Matrix Chat](https://matrix.to/#/#w3b11br3:unredacted.org)** | Ask questions and talk with the community. |
 | 🐘 | **[Mastodon](https://fosstodon.org/@W3b11br3)** | Follow release announcements and project news. |
 | 🐛 | **[GitHub Issues](https://github.com/holly-h4rt/w3b11br3/issues)** | Report reproducible bugs and follow development. |
-
-## Support the Project
-
-- **[W3b11br3 Supporter](https://docs.w3b11br3.eu/supporter-subscription.html)** - Fund development and get access to W3b11br3 Search and encrypted sync for W3b11br3 settings. The browser and its built-in privacy controls remain free.
 
 ## License
 
