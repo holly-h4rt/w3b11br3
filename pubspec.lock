@@ -1498,10 +1498,10 @@ packages:
     dependency: transitive
     description:
       name: saf_util
-      sha256: c630df86aa412d3c5b715eb941ebefa9c97eefe31395bf45223ba5efb3862a43
+      sha256: "32f3ccdb1eaa9be6e873459fca944b04fbc2675848b5f782b5e9fc93e69b9d7f"
       url: "https://pub.dev"
     source: hosted
-    version: "3.1.1"
+    version: "3.3.0"
   search_client:
     dependency: transitive
     description:
