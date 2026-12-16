@@ -172,9 +172,9 @@ List<SettingsSectionDefinition> generalSettingsSections(
         ),
       ],
     ),
-    // Only where this installation has an updater at runtime: F-Droid,
-    // debug, foreign-signed and universal builds would show an empty
-    // section, and the search would list a tile that draws nothing.
+    // Only where this installation has an updater at runtime: debug,
+    // foreign-signed and universal builds would show an empty section, and
+    // the search would list a tile that draws nothing.
     if (hasUpdater)
       SettingsSectionDefinition(
         title: l10n.appUpdate_sectionTitle,

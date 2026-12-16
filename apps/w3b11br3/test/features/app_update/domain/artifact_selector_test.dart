@@ -83,9 +83,9 @@ void main() {
 
   test('never the other distribution, track or renderer', () {
     final c = catalogue([releaseJson(sequence: 43)]);
-    final fdroid = installedBuild(distribution: Distribution.fdroid);
+    final unknown = installedBuild(distribution: Distribution.unknown);
     final target = selected(selector.selectGithub(c, installedBuild()))!;
-    expect(selector.matchesGithub(target, fdroid), isFalse);
+    expect(selector.matchesGithub(target, unknown), isFalse);
     expect(
       selector.matchesGithub(target, installedBuild(track: ReleaseTrack.alpha)),
       isFalse,

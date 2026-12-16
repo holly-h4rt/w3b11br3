@@ -390,7 +390,7 @@ class _InfoboxLinks extends StatelessWidget {
 /// A single infobox link rendered as a full-width row: real favicon, link
 /// title, and the destination URL breadcrumb underneath. Unlike a bare chip,
 /// this makes it obvious *where* the link goes (the title alone often just
-/// repeats the card heading, e.g. the F-Droid "Code" answer).
+/// repeats the card heading, e.g. a code-hosting "Code" answer).
 class _InfoboxLinkRow extends StatelessWidget {
   final InfoboxUrl link;
   final Future<void> Function(Uri url) onOpen;

@@ -203,48 +203,6 @@ jobs:
         if: steps.build-type.outputs.is_prerelease == 'false'
         run: melos run build-browser-impeller --no-select
 
-      # Built as a check only (9.3): F-Droid builds and signs its own.
-      - name: Build F-Droid variant (check, not published)
-        if: steps.build-type.outputs.is_prerelease == 'false'
-        working-directory: apps/w3b11br3
-        run: flutter build apk --release --flavor fdroidStable --target-platform android-arm64 --split-per-abi --no-tree-shake-icons
-
-      - name: Check F-Droid variant isolation
-        if: steps.build-type.outputs.is_prerelease == 'false'
-        run: |
-          set -euo pipefail
-          apk="$(ls apps/w3b11br3/build/app/outputs/apk/fdroidStable/release/*.apk | head -1)"
-          dex="$RUNNER_TEMP/fdroid-dex"
-          mkdir -p "$dex" && unzip -q -o "$apk" 'classes*.dex' -d "$dex"
-          forbidden=(
-            'com.android.apksig.'
-            'eu.w3b11br3.gecko.update.SessionInstaller'
-            'eu.w3b11br3.gecko.update.ApkInspector'
-          )
-          bash scripts/release/check_variant_isolation.sh fdroidStable "${forbidden[@]}"
-          for name in "${forbidden[@]}"; do
-            # And unminified, in case R8 was off for this build. grep reads
-            # the files itself: piped from cat, its early exit on a match
-            # SIGPIPEs cat, pipefail fails the pipeline, and the `if` would
-            # read a found class as absent.
-            descriptor="L${name//.//}"
-            if grep -a -q -F -e "$descriptor" "$dex"/classes*.dex; then
-              echo "fdroidStable contains $name" >&2
-              exit 1
-            fi
-          done
-          # Manifest-declared, so never renamed or removed by R8. Not
-          # REQUEST_INSTALL_PACKAGES: AC's feature-downloads declares it in
-          # every variant. UPDATE_PACKAGES_WITHOUT_USER_ACTION is declared in
-          # no variant (#722): this step rejects it in F-Droid's build, and
-          # verify_artifacts.py in every published GitHub APK.
-          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2"
-          manifest="$("$aapt2" dump xmltree "$apk" --file AndroidManifest.xml)"
-          if grep -q -F -e 'android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION' -e 'eu.w3b11br3.gecko.update.InstallStatusReceiver' <<<"$manifest"; then
-            echo "fdroidStable declares the updater's permission or receiver" >&2
-            exit 1
-          fi
-
       # The same check for what is published (9.3). R8 renames what it keeps,
       # so `verify` can't see this in the signed dex.
       - name: Check GitHub variant isolation

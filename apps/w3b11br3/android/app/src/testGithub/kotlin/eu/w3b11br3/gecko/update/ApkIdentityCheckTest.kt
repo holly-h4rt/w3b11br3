@@ -61,12 +61,11 @@ class ApkIdentityCheckTest {
 
     private fun manifest(
         renderer: BuildRenderer = BuildRenderer.SKIA,
-        distribution: BuildDistribution = BuildDistribution.GITHUB,
         track: BuildTrack = BuildTrack.STABLE,
         sequence: Int = 43,
     ) = BuildManifest(
         packageId = "eu.w3b11br3.gecko",
-        distribution = distribution,
+        distribution = BuildDistribution.GITHUB,
         track = track,
         renderer = renderer,
         logicalReleaseSequence = sequence,
@@ -89,8 +88,7 @@ class ApkIdentityCheckTest {
     }
 
     @Test
-    fun theOtherDistributionOrTrackIsRefused() {
-        assertNotNull(ApkInspector.identityMismatch(manifest(distribution = BuildDistribution.FDROID), installed, expected))
+    fun theOtherTrackIsRefused() {
         assertNotNull(ApkInspector.identityMismatch(manifest(track = BuildTrack.ALPHA), installed, expected))
     }
 
