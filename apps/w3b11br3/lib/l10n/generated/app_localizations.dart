@@ -364,11 +364,6 @@ abstract class AppLocalizations {
   /// **'Feedback'**
   String get about_feedbackTitle;
 
-  /// Row in the About dialog that opens the page for donating to the project.
-  ///
-  /// In en, this message translates to:
-  /// **'Donate'**
-
   /// Row in the About dialog that opens the online documentation.
   ///
   /// In en, this message translates to:
@@ -9260,6 +9255,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel download'**
   String get history_downloadActionCancel;
+
+  /// Menu item on a failed or paused download in the downloads list: looks the file's address up again after the link expired, then starts the download from the new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh link'**
+  String get history_downloadActionRefreshLink;
+
+  /// Error message when a download's address could not be looked up again, so the download has to be started from the page it came from.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not refresh the download link'**
+  String get history_downloadRefreshLinkFailed;
 
   /// Title of the sheet shown when a link is shared to or opened in W3b11br3, offering ways to open it (new tab, custom tab, app) and to clean it.
   ///

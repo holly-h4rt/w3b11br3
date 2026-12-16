@@ -4,9 +4,23 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import 'dart:async';
+
 import 'package:flutter_mozilla_components/src/pigeons/gecko.g.dart';
 
 final _apiInstance = GeckoDownloadsApi();
+
+/// Refreshes in flight, by download id: native answers a refresh on
+/// [GeckoDownloadEvents] without a sequence to correlate it.
+final _pendingRefreshLink = <String, Completer<bool>>{};
+bool _downloadEventsSetUp = false;
+
+class _DownloadEvents extends GeckoDownloadEvents {
+  @override
+  Future<void> onRefreshLinkResult(String downloadId, bool success) async {
+    _pendingRefreshLink.remove(downloadId)?.complete(success);
+  }
+}
 
 class GeckoDownloadsService {
   final GeckoDownloadsApi _api;
@@ -17,6 +31,30 @@ class GeckoDownloadsService {
   /// buttons do.
   Future<void> controlDownload(String downloadId, DownloadControl control) {
     return _api.controlDownload(downloadId, control);
+  }
+
+  /// Re-resolves the address of [downloadId] after its link expired, and
+  /// starts the download again from it.
+  ///
+  /// False when the address no longer resolves, or nothing answered within
+  /// [timeout]; the download is then left as it was.
+  Future<bool> refreshDownloadLink(
+    String downloadId, {
+    Duration timeout = const Duration(seconds: 60),
+  }) async {
+    if (!_downloadEventsSetUp) {
+      _downloadEventsSetUp = true;
+      GeckoDownloadEvents.setUp(_DownloadEvents());
+    }
+
+    final completer = Completer<bool>();
+    _pendingRefreshLink[downloadId] = completer;
+    try {
+      await controlDownload(downloadId, DownloadControl.refreshLink);
+      return await completer.future.timeout(timeout, onTimeout: () => false);
+    } finally {
+      _pendingRefreshLink.remove(downloadId);
+    }
   }
 
   Future<void> copyInternetResource(

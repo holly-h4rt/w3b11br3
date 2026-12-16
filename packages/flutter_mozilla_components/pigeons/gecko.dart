@@ -3481,7 +3481,7 @@ abstract class GeckoHistoryApi {
 }
 
 /// What the downloads list can ask of a download, as its notification can.
-enum DownloadControl { pause, resume, cancel, retry }
+enum DownloadControl { pause, resume, cancel, retry, refreshLink }
 
 @HostApi()
 abstract class GeckoDownloadsApi {
@@ -3490,6 +3490,9 @@ abstract class GeckoDownloadsApi {
   /// Sends [control] to the download service for [downloadId]. The service
   /// acts only on downloads it is running or has failed this session, as it
   /// does for its notification's buttons.
+  ///
+  /// [DownloadControl.refreshLink] is answered asynchronously on
+  /// [GeckoDownloadEvents.onRefreshLinkResult].
   void controlDownload(String downloadId, DownloadControl control);
   void copyInternetResource(String tabId, ShareInternetResourceState state);
   void shareInternetResource(String tabId, ShareInternetResourceState state);
@@ -3507,6 +3510,16 @@ abstract class GeckoDownloadsApi {
   /// Custom Tab / PWA activity resolve the folder with no Flutter engine
   /// attached, so native keeps its own copy of the choice.
   void setDownloadDirectory(String? directoryUri);
+}
+
+/// Outcomes of the download actions that finish after the call that starts
+/// them.
+@FlutterApi()
+abstract class GeckoDownloadEvents {
+  /// Whether the link of [downloadId] could be refreshed: its stored address
+  /// resolved to a new one and the download was started again.
+  @asyncCallback
+  void onRefreshLinkResult(String downloadId, bool success);
 }
 
 @FlutterApi()

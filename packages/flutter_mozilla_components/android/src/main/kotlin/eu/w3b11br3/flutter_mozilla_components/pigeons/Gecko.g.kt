@@ -956,7 +956,8 @@ enum class DownloadControl(val raw: Int) {
   PAUSE(0),
   RESUME(1),
   CANCEL(2),
-  RETRY(3);
+  RETRY(3),
+  REFRESH_LINK(4);
 
   companion object {
     fun ofRaw(raw: Int): DownloadControl? {
@@ -15802,6 +15803,9 @@ interface GeckoDownloadsApi {
    * Sends [control] to the download service for [downloadId]. The service
    * acts only on downloads it is running or has failed this session, as it
    * does for its notification's buttons.
+   *
+   * [DownloadControl.refreshLink] is answered asynchronously on
+   * [GeckoDownloadEvents.onRefreshLinkResult].
    */
   fun controlDownload(downloadId: String, control: DownloadControl)
   fun copyInternetResource(tabId: String, state: ShareInternetResourceState)
@@ -15940,6 +15944,41 @@ interface GeckoDownloadsApi {
           channel.setMessageHandler(null)
         }
       }
+    }
+  }
+}
+/**
+ * Outcomes of the download actions that finish after the call that starts
+ * them.
+ *
+ * Generated class from Pigeon that represents Flutter messages that can be called from Kotlin.
+ */
+class GeckoDownloadEvents(private val binaryMessenger: BinaryMessenger, private val messageChannelSuffix: String = "") {
+  companion object {
+    /** The codec used by GeckoDownloadEvents. */
+    val codec: MessageCodec<Any?> by lazy {
+      GeckoPigeonCodec()
+    }
+  }
+  /**
+   * Whether the link of [downloadId] could be refreshed: its stored address
+   * resolved to a new one and the download was started again.
+   */
+  fun onRefreshLinkResult(downloadIdArg: String, successArg: Boolean, callback: (Result<Unit>) -> Unit)
+{
+    val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
+    val channelName = "dev.flutter.pigeon.flutter_mozilla_components.GeckoDownloadEvents.onRefreshLinkResult$separatedMessageChannelSuffix"
+    val channel = BasicMessageChannel<Any?>(binaryMessenger, channelName, codec)
+    channel.send(listOf(downloadIdArg, successArg)) {
+      if (it is List<*>) {
+        if (it.size > 1) {
+          callback(Result.failure(FlutterError(it[0] as String, it[1] as String, it[2] as String?)))
+        } else {
+          callback(Result.success(Unit))
+        }
+      } else {
+        callback(Result.failure(GeckoPigeonUtils.createConnectionError(channelName)))
+      } 
     }
   }
 }

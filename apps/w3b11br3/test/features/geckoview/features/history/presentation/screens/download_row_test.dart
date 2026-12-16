@@ -132,6 +132,7 @@ void main() {
     expect(find.text(l10n.history_downloadStatusPaused), findsOne);
 
     await openMenu(tester);
+    expect(find.text(l10n.history_downloadActionRefreshLink), findsOne);
     await tester.tap(find.text(l10n.history_downloadActionResume));
     await tester.pumpAndSettle();
 
@@ -151,6 +152,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(controls, [DownloadControl.retry]);
+  });
+
+  testWidgets('a failed download can have its link refreshed', (tester) async {
+    final controls = await pumpRow(tester, _download(DownloadStatus.failed));
+
+    await openMenu(tester);
+    expect(find.text(l10n.common_retry), findsOne);
+    expect(find.text(l10n.history_downloadActionRefreshLink), findsOne);
+
+    await tester.tap(find.text(l10n.history_downloadActionRefreshLink));
+    await tester.pumpAndSettle();
+
+    expect(controls, [DownloadControl.refreshLink]);
   });
 
   testWidgets('a finished download shows no status', (tester) async {

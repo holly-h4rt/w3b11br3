@@ -35,6 +35,7 @@ import eu.w3b11br3.flutter_mozilla_components.pigeons.GeckoBrowserExtensionApi
 import eu.w3b11br3.flutter_mozilla_components.pigeons.GeckoContainerProxyApi
 import eu.w3b11br3.flutter_mozilla_components.pigeons.GeckoCookieApi
 import eu.w3b11br3.flutter_mozilla_components.pigeons.GeckoDeleteBrowsingDataController
+import eu.w3b11br3.flutter_mozilla_components.pigeons.GeckoDownloadEvents
 import eu.w3b11br3.flutter_mozilla_components.pigeons.GeckoDownloadsApi
 import eu.w3b11br3.flutter_mozilla_components.pigeons.GeckoEngineSettingsApi
 import eu.w3b11br3.flutter_mozilla_components.pigeons.GeckoFetchApi
@@ -468,7 +469,13 @@ class GeckoBrowserApiImpl : GeckoBrowserApi {
             _flutterPluginBinding.binaryMessenger,
             GeckoDeleteBrowsingDataControllerImpl()
         )
-        GeckoDownloadsApi.setUp(_flutterPluginBinding.binaryMessenger, GeckoDownloadsApiImpl(profileApplicationContext))
+        GeckoDownloadsApi.setUp(
+            _flutterPluginBinding.binaryMessenger,
+            GeckoDownloadsApiImpl(
+                profileApplicationContext,
+                GeckoDownloadEvents(_flutterPluginBinding.binaryMessenger),
+            ),
+        )
         GeckoBrowserExtensionApi.setUp(
             _flutterPluginBinding.binaryMessenger,
             GeckoBrowserExtensionApiImpl()

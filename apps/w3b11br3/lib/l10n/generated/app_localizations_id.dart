@@ -172,7 +172,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get about_feedbackTitle => 'Masukan';
 
-
   @override
   String get about_documentationTitle => 'Dokumentasi';
 
@@ -5533,6 +5532,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get history_downloadActionCancel => 'Batalkan unduhan';
+
+  @override
+  String get history_downloadActionRefreshLink => 'Refresh link';
+
+  @override
+  String get history_downloadRefreshLinkFailed =>
+      'Could not refresh the download link';
 
   @override
   String get openLinkTools_openLinkTitle => 'Buka tautan';

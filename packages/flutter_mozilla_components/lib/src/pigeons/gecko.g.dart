@@ -526,7 +526,7 @@ enum ClearDataType {
 }
 
 /// What the downloads list can ask of a download, as its notification can.
-enum DownloadControl { pause, resume, cancel, retry }
+enum DownloadControl { pause, resume, cancel, retry, refreshLink }
 
 enum GeckoFetchMethod { get, head, post, put, delete, connect, options, trace }
 
@@ -17322,6 +17322,9 @@ class GeckoDownloadsApi {
   /// Sends [control] to the download service for [downloadId]. The service
   /// acts only on downloads it is running or has failed this session, as it
   /// does for its notification's buttons.
+  ///
+  /// [DownloadControl.refreshLink] is answered asynchronously on
+  /// [GeckoDownloadEvents.onRefreshLinkResult].
   Future<void> controlDownload(
     String downloadId,
     DownloadControl control,
@@ -17441,6 +17444,52 @@ class GeckoDownloadsApi {
       pigeonVar_channelName,
       isNullValid: true,
     );
+  }
+}
+
+/// Outcomes of the download actions that finish after the call that starts
+/// them.
+abstract class GeckoDownloadEvents {
+  static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
+
+  /// Whether the link of [downloadId] could be refreshed: its stored address
+  /// resolved to a new one and the download was started again.
+  Future<void> onRefreshLinkResult(String downloadId, bool success);
+
+  static void setUp(
+    GeckoDownloadEvents? api, {
+    BinaryMessenger? binaryMessenger,
+    String messageChannelSuffix = '',
+  }) {
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty
+        ? '.$messageChannelSuffix'
+        : '';
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+        'dev.flutter.pigeon.flutter_mozilla_components.GeckoDownloadEvents.onRefreshLinkResult$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          final List<Object?> args = message! as List<Object?>;
+          final String arg_downloadId = args[0]! as String;
+          final bool arg_success = args[1]! as bool;
+          try {
+            await api.onRefreshLinkResult(arg_downloadId, arg_success);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
+          }
+        });
+      }
+    }
   }
 }
 

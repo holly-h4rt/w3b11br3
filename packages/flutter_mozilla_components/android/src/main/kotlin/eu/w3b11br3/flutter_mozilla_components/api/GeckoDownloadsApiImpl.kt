@@ -9,20 +9,30 @@ package eu.w3b11br3.flutter_mozilla_components.api
 import android.app.DownloadManager
 import android.content.Context
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import eu.w3b11br3.flutter_mozilla_components.DownloadLocationPreference
 import eu.w3b11br3.flutter_mozilla_components.GlobalComponents
 import android.content.Intent
+import eu.w3b11br3.flutter_mozilla_components.downloads.DownloadLinkRefresh
 import eu.w3b11br3.flutter_mozilla_components.services.DownloadService
 import eu.w3b11br3.flutter_mozilla_components.pigeons.DownloadControl
 import eu.w3b11br3.flutter_mozilla_components.pigeons.DownloadState
+import eu.w3b11br3.flutter_mozilla_components.pigeons.GeckoDownloadEvents
 import eu.w3b11br3.flutter_mozilla_components.pigeons.GeckoDownloadsApi
 import eu.w3b11br3.flutter_mozilla_components.pigeons.ShareInternetResourceState
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import mozilla.components.browser.state.action.ContentAction
 import mozilla.components.browser.state.action.CopyInternetResourceAction
+import mozilla.components.browser.state.action.DownloadAction
 import mozilla.components.browser.state.action.ShareResourceAction
 import mozilla.components.browser.state.state.content.ShareResourceState
 import mozilla.components.feature.downloads.AbstractFetchDownloadService
 import mozilla.components.feature.downloads.INTENT_EXTRA_DOWNLOAD_ID
+import mozilla.components.support.base.log.logger.Logger
 import mozilla.components.support.utils.DefaultDownloadFileUtils
 import java.util.UUID
 
@@ -31,10 +41,16 @@ import java.util.UUID
  * folder is written before anything reads it: Dart replicates the setting at
  * startup, and the components that consult it may not exist yet.
  */
-class GeckoDownloadsApiImpl(private val context: Context) : GeckoDownloadsApi {
+class GeckoDownloadsApiImpl(
+    private val context: Context,
+    private val downloadEvents: GeckoDownloadEvents,
+) : GeckoDownloadsApi {
     private val components by lazy {
         requireNotNull(GlobalComponents.components) { "Components not initialized" }
     }
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun setDownloadDirectory(directoryUri: String?) {
         DownloadLocationPreference.write(context, directoryUri)
@@ -56,6 +72,7 @@ class GeckoDownloadsApiImpl(private val context: Context) : GeckoDownloadsApi {
             DownloadControl.RESUME -> AbstractFetchDownloadService.ACTION_RESUME
             DownloadControl.CANCEL -> AbstractFetchDownloadService.ACTION_CANCEL
             DownloadControl.RETRY -> return retryDownload(downloadId)
+            DownloadControl.REFRESH_LINK -> return refreshDownloadLink(downloadId)
         }
 
         context.sendBroadcast(
@@ -81,6 +98,56 @@ class GeckoDownloadsApiImpl(private val context: Context) : GeckoDownloadsApi {
                 putExtra(DownloadManager.EXTRA_DOWNLOAD_ID, downloadId)
             },
         )
+    }
+
+    /**
+     * Re-resolves the address of a download whose link expired, stores it and
+     * starts the download again, reporting the outcome on [downloadEvents].
+     *
+     * The engine's client does the resolving off the main thread, because that
+     * is a network round trip. The store update and the service intent then
+     * run on the main thread, where the event channel wants them.
+     *
+     * AbstractFetchDownloadService restarts the transfer from the first byte:
+     * its job state starts with no bytes copied and it only sends a Range
+     * header for bytes copied inside the running job, so the partial file is
+     * overwritten rather than continued. The refreshed address is what makes
+     * that retry work without the user going back to the page for it.
+     */
+    private fun refreshDownloadLink(downloadId: String) {
+        val download = components.core.store.state.downloads[downloadId]
+        if (download == null || !DownloadLinkRefresh.isRefreshable(download.status)) {
+            reportRefreshLink(downloadId, success = false)
+            return
+        }
+
+        scope.launch {
+            val freshUrl = DownloadLinkRefresh.resolve(components.core.client, download)
+
+            mainHandler.post {
+                val current = components.core.store.state.downloads[downloadId]
+                if (freshUrl == null || current == null ||
+                    !DownloadLinkRefresh.isRefreshable(current.status)
+                ) {
+                    reportRefreshLink(downloadId, success = false)
+                    return@post
+                }
+
+                components.core.store.dispatch(
+                    DownloadAction.UpdateDownloadAction(current.copy(url = freshUrl)),
+                )
+                retryDownload(downloadId)
+                reportRefreshLink(downloadId, success = true)
+            }
+        }
+    }
+
+    private fun reportRefreshLink(downloadId: String, success: Boolean) {
+        downloadEvents.onRefreshLinkResult(downloadId, success) { result ->
+            result.exceptionOrNull()?.let {
+                Logger.warn("Could not report the link refresh of $downloadId", it)
+            }
+        }
     }
 
     override fun copyInternetResource(tabId: String, state: ShareInternetResourceState) {
