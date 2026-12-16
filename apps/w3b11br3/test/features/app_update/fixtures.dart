@@ -92,7 +92,7 @@ String githubSha(
   bool impeller = false,
 }) {
   const digits = {'arm64-v8a': 3};
-  return _sha(sequence * 100 + digits[abi]! + (impeller ? 50 : 0));
+  return _sha(sequence * 100 + (digits[abi] ?? 0) + (impeller ? 50 : 0));
 }
 
 int githubLength(int sequence) => 1000 + sequence;
@@ -206,7 +206,7 @@ InstalledBuildInfo installedBuild({
         versionCode ??
         (distribution == Distribution.play
             ? sequence
-            : sequence * 10 + digits[abi]!),
+            : sequence * 10 + (digits[abi] ?? 0)),
     versionName: '0.$sequence.0',
     distribution: distribution,
     track: track,
