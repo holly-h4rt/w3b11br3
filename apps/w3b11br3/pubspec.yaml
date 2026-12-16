@@ -113,7 +113,7 @@ dependencies:
   sqlite3: ^3.8.0
   supabase: ^2.16.6
   synchronized: ^3.5.0
-  text_scroll: ^0.2.1
+  text_scroll: ^0.3.0
   timeago: ^3.7.1
   uri_to_file:
     git:
