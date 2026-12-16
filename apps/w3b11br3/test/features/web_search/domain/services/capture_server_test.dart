@@ -114,7 +114,8 @@ void main() {
       // a Refresh header on /loader. Hit /loader/wait directly and assert
       // it returns the loopback capture URL.
       final waitUrl = Uri.parse(
-        'http://127.0.0.1:$port/loader/wait?tab=tab-1&capture=ready1',
+        'http://127.0.0.1:$port/loader/wait?tab=tab-1&capture=ready1'
+        '&k=${server.loaderToken}',
       );
       final res = await _get(waitUrl);
       expect(res.statusCode, 200);
@@ -148,7 +149,8 @@ void main() {
     test('loader with invalid capture id returns 404', () async {
       final port = await server.ensureStarted();
       final url = Uri.parse(
-        'http://127.0.0.1:$port/loader?tab=t&capture=not%2Fclean',
+        'http://127.0.0.1:$port/loader?tab=t&capture=not%2Fclean'
+        '&k=${server.loaderToken}',
       );
       final res = await _get(url);
       expect(res.statusCode, 404);
@@ -162,7 +164,8 @@ void main() {
       final port = await server.ensureStarted();
       final res = await _get(
         Uri.parse(
-          'http://127.0.0.1:$port/loader/wait?tab=t&capture=cap-failed',
+          'http://127.0.0.1:$port/loader/wait?tab=t&capture=cap-failed'
+          '&k=${server.loaderToken}',
         ),
       );
       expect(res.statusCode, 200);
@@ -176,7 +179,10 @@ void main() {
       // Start the long-poll while nothing has been published yet — it
       // should block on the per-id completer, not busy-poll the filesystem.
       final pollFuture = _get(
-        Uri.parse('http://127.0.0.1:$port/loader/wait?tab=t&capture=signaled'),
+        Uri.parse(
+          'http://127.0.0.1:$port/loader/wait?tab=t&capture=signaled'
+          '&k=${server.loaderToken}',
+        ),
       );
       // Race-free: publish only after the request hit the handler. A short
       // microtask flush gives the handler time to register its waiter.
@@ -200,7 +206,8 @@ void main() {
 
         final res = await _post(
           Uri.parse(
-            'http://127.0.0.1:$port/loader/retry?tab=tab-42&capture=cap42',
+            'http://127.0.0.1:$port/loader/retry?tab=tab-42&capture=cap42'
+            '&k=${server.loaderToken}',
           ),
         );
         // 204 No Content — the JS loader re-polls; a body would be wasted.
@@ -215,9 +222,79 @@ void main() {
     test('retry rejects GET with 405', () async {
       final port = await server.ensureStarted();
       final res = await _get(
-        Uri.parse('http://127.0.0.1:$port/loader/retry?tab=x&capture=y'),
+        Uri.parse(
+          'http://127.0.0.1:$port/loader/retry?tab=x&capture=y'
+          '&k=${server.loaderToken}',
+        ),
       );
       expect(res.statusCode, 405);
+    });
+  });
+
+  group('loader token', () {
+    test('loaderUrl carries the server token', () async {
+      final url = await server.loaderUrl(tabId: 'tab-1', captureId: 'cap1');
+      expect(url.queryParameters['k'], server.loaderToken);
+    });
+
+    test('loader shell hands the token to its script', () async {
+      final url = await server.loaderUrl(tabId: 'tab-1', captureId: 'cap1');
+      final res = await _get(url);
+      expect(res.statusCode, 200);
+      expect(
+        res.body,
+        contains('window.__LOADER_TOKEN__="${server.loaderToken}"'),
+      );
+      // Both loopback calls must append the token.
+      expect(res.body, contains("'&k='+encodeURIComponent(token)"));
+    });
+
+    test('/loader rejects a missing or wrong token', () async {
+      final port = await server.ensureStarted();
+      final missing = await _get(
+        Uri.parse('http://127.0.0.1:$port/loader?tab=t&capture=cap1'),
+      );
+      expect(missing.statusCode, 403);
+      final wrong = await _get(
+        Uri.parse('http://127.0.0.1:$port/loader?tab=t&capture=cap1&k=wrong'),
+      );
+      expect(wrong.statusCode, 403);
+    });
+
+    test('/loader/wait rejects a missing or wrong token', () async {
+      await writeCapture('cap1', '<html>hi</html>');
+      await server.publish('cap1');
+      final port = await server.ensureStarted();
+      final missing = await _get(
+        Uri.parse('http://127.0.0.1:$port/loader/wait?tab=t&capture=cap1'),
+      );
+      expect(missing.statusCode, 403);
+      final wrong = await _get(
+        Uri.parse(
+          'http://127.0.0.1:$port/loader/wait?tab=t&capture=cap1&k=wrong',
+        ),
+      );
+      expect(wrong.statusCode, 403);
+    });
+
+    test('/loader/retry rejects a missing or wrong token', () async {
+      final port = await server.ensureStarted();
+      final retries = <RetryRequest>[];
+      final sub = server.retryRequests.listen(retries.add);
+      addTearDown(sub.cancel);
+
+      final missing = await _post(
+        Uri.parse('http://127.0.0.1:$port/loader/retry?tab=t&capture=cap1'),
+      );
+      expect(missing.statusCode, 403);
+      final wrong = await _post(
+        Uri.parse(
+          'http://127.0.0.1:$port/loader/retry?tab=t&capture=cap1&k=wrong',
+        ),
+      );
+      expect(wrong.statusCode, 403);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(retries, isEmpty);
     });
   });
 

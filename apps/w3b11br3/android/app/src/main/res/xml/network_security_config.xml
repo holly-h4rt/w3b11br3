@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  W3b11br3 is a browser, so the base configuration has to keep cleartext
+  available: users navigate to http:// pages and the app must not refuse them.
+
+  The domain-config blocks below remove cleartext for the hosts the app itself
+  talks to. Every one of those endpoints is HTTPS-only, so a downgrade there
+  is always a bug or an attack, never a page the user asked for.
+
+  Scope note: Android applies this file to its own network stack (WebView,
+  HttpURLConnection, OkHttp, media players). GeckoView uses Necko and does not
+  consult it, and the app's Dart HttpClient does not either. Those paths
+  enforce HTTPS themselves - see UpdateEndpoints (scheme and host allowlists)
+  and SupabaseConfig/MoatApi (fixed https origins). This file is therefore a
+  backstop for platform components, not the primary control.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!--
+      W3b11br3's own sites and services: account backend, update catalogue,
+      search backend, docs and feedback. includeSubdomains covers
+      account.w3b11br3.eu, updates.w3b11br3.eu, search.w3b11br3.eu,
+      docs.w3b11br3.eu and feedback.w3b11br3.eu.
+    -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">w3b11br3.eu</domain>
+    </domain-config>
+
+    <!--
+      Account backend (Supabase). The host is overridable at build time with
+      the SUPABASE_URL dart-define; a build pointed at another project should
+      add that host here too.
+    -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">erddtdugipagetkjojjr.supabase.co</domain>
+    </domain-config>
+
+    <!-- Update downloads: catalogue artifacts and GitHub's redirect targets. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">github.com</domain>
+        <domain includeSubdomains="false">objects.githubusercontent.com</domain>
+        <domain includeSubdomains="false">release-assets.githubusercontent.com</domain>
+    </domain-config>
+
+    <!--
+      Other app-owned fetches: MOAT bridges, the add-on catalogue, bang and
+      filter-list data. Their cleartext forms are never used.
+    -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">bridges.torproject.org</domain>
+        <domain includeSubdomains="true">services.addons.mozilla.org</domain>
+        <domain includeSubdomains="false">raw.githubusercontent.com</domain>
+    </domain-config>
+</network-security-config>

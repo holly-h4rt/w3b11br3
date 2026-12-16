@@ -41,9 +41,6 @@
     <!-- Needed for uploading media files on devices with Android 13 and later. -->
     <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
 
-    <!-- Needed to interact with all apps installed on a device -->
-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
-
     <!-- Needed to support Credential Manager with Android 14 and later. -->
     <uses-permission android:name="android.permission.CREDENTIAL_MANAGER_SET_ORIGIN" />
     <uses-permission android:name="android.permission.CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS" />
@@ -53,7 +50,7 @@
         android:label="${appName}"
         android:name=".MyApplication"
         android:icon="@mipmap/launcher_icon"
-        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:enableOnBackInvokedCallback="true"
         android:memtagMode="async">
         
@@ -177,7 +174,24 @@
                 <action android:name="es.antonborri.home_widget.action.LAUNCH" />
             </intent-filter>
 
-            <!-- W3b11br3 Account auth callback deep link -->
+            <!-- W3b11br3 Account auth callback deep link.
+
+                 Any app on the device can fire this URI, so the callback is
+                 not trusted on its own: startSignIn() records a random state
+                 nonce in AccountHandoffLedger and the account web app echoes
+                 it back. accountCallbackHandler refuses a callback whose
+                 nonce was never issued, has expired, or has already been
+                 used. A callback that carries no nonce at all (an account web
+                 app that predates it) is still accepted so sign-in does not
+                 break against a deployed backend that cannot echo one; that
+                 is the residual hijack surface, and it is logged as a
+                 warning.
+
+                 The stronger fix is a verified HTTPS App Link
+                 (autoVerify="true" plus assetlinks.json on
+                 account.w3b11br3.eu), which no other app can register. It is
+                 not enabled here because the domain does not yet publish the
+                 association. Until it does, the custom scheme stays. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -362,10 +376,107 @@
             android:name="flutterEmbedding"
             android:value="2" />
     </application>
+    <!-- Package visibility (Android 11+).
+
+         W3b11br3 used to hold QUERY_ALL_PACKAGES, which exposes every
+         installed app to it. It needs much less: the schemes a page can hand
+         to another app, the browser intents used for "open in app" exclusions
+         and the default-browser check, and share targets. Everything else
+         stays invisible to the app.
+
+         Launching is not affected by this list - an implicit or explicit
+         startActivity() reaches a hidden app too. What the list bounds is
+         discovery: which handlers the app can name and offer for a link. A
+         page-specific scheme missing here therefore shows no "open in app"
+         prompt, so add it when a commonly used one turns up. UnifiedPush's
+         distributor queries are contributed by its own manifest. -->
     <queries>
+        <!-- Browser detection (BrowsersCache) and isDefaultBrowser():
+             resolveActivity(VIEW http/https). Browsers advertise BROWSABLE. -->
         <intent>
             <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="*" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="http" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+
+        <!-- Non-engine schemes the app-links resolver may hand to an installed
+             app. Mirrors the tables in AppLinkSchemes.kt. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="mailto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="sms" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="smsto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="mms" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="mmsto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="market" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="msteams" />
+        </intent>
+
+        <!-- Digital-credential wallets: always prompted, never remembered. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="openid4vp" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="mdoc" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="mdoc-openid4vp" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="haip" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="eudi-wallet" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="eudi-openid4vp" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="openid-credential-offer" />
+        </intent>
+
+        <!-- Toolbar share action: the chooser needs the installed targets. -->
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="*/*" />
         </intent>
     </queries>
     <!-- Required to query activities that can process text, see:
