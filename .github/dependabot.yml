@@ -40,6 +40,10 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+    # ts-loader 9 does not support the TypeScript 7 native compiler API.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   # Gradle (for Kotlin/Java)
   - package-ecosystem: "gradle"
     directory: "/apps/w3b11br3/android"
