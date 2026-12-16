@@ -41,11 +41,6 @@ android {
         // https://api.flutter.dev/flutter/widgets/AndroidView-class.html
         minSdkVersion = 26
         targetSdk = 37
-        // Only arm64 native libraries are packaged; other ABIs are not built
-        // or published.
-        ndk {
-            abiFilters 'arm64-v8a'
-        }
         versionCode = flutterVersionCode.toInteger()
         versionName = flutterVersionName
         // The pubspec build number. It rises on every published tag, alphas
@@ -64,6 +59,17 @@ android {
             enableImpeller: "false",
             enableHcpp: project.findProperty("enableHcpp") ?: "true",
         ]
+    }
+
+    // Only arm64 native libraries are packaged; other ABIs are not built or
+    // published. Expressed as a split filter rather than ndk.abiFilters
+    // because AGP 9 rejects abiFilters when ABI splits are configured, and
+    // the release build passes --split-per-abi.
+    splits {
+        abi {
+            universalApk false
+            include 'arm64-v8a'
+        }
     }
 
     // Two dimensions (plans/APP_UPDATER_IMPLEMENTATION_PLAN.md, D1/D3):
