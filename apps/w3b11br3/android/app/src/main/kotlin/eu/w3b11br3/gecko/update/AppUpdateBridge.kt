@@ -34,8 +34,8 @@ import kotlinx.coroutines.withContext
  * cold start) builds the browser's update surfaces before any activity
  * attaches, and a build-info read that failed there would stay failed for the
  * process. The activity, which only the system dialogs need (install
- * permission, Play's consent sheet, the install confirmation), comes and goes
- * through [ActivityAware].
+ * permission and the install confirmation), comes and goes through
+ * [ActivityAware].
  */
 class AppUpdatePlugin : FlutterPlugin, ActivityAware {
     private var bridge: AppUpdateBridge? = null
@@ -125,10 +125,4 @@ class AppUpdateBridge(context: Context) : AppUpdateHostApi {
 
     override suspend fun acknowledgeInstallerFailure(sessionId: Long, nonce: String) =
         withContext(Dispatchers.IO) { operations.acknowledgeInstallerFailure(sessionId.toInt(), nonce) }
-
-    override suspend fun playCheck(): PlayUpdateInfo = operations.playCheck()
-
-    override suspend fun playStartFlexible() = operations.playStartFlexible(activity)
-
-    override suspend fun playCompleteFlexible() = operations.playCompleteFlexible()
 }

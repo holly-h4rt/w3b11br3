@@ -72,7 +72,7 @@
   },
   "appUpdate_statusAvailableUnknownVersion": "An update is available",
   "@appUpdate_statusAvailableUnknownVersion": {
-    "description": "Status when an update is available but its version number isn't known (Google Play builds without update details)."
+    "description": "Status when an update is available but its version number isn't known."
   },
   "appUpdate_downloadSize": "Download size: {size}",
   "@appUpdate_downloadSize": {
@@ -138,7 +138,7 @@
   },
   "appUpdate_statusReadyUnknownVersion": "Update ready",
   "@appUpdate_statusReadyUnknownVersion": {
-    "description": "Status when an update whose version isn't known is ready to install (Google Play)."
+    "description": "Status when an update whose version isn't known is ready to install."
   },
   "appUpdate_statusAwaitingPermission": "Allow W3b11br3 to install updates",
   "@appUpdate_statusAwaitingPermission": {
@@ -155,10 +155,6 @@
   "appUpdate_preferencesUnreadable": "Update settings couldn't be read, so automatic checks are off.",
   "@appUpdate_preferencesUnreadable": {
     "description": "Shown on the App updates screen when the stored update settings were damaged. Automatic checks stay off until the user decides."
-  },
-  "appUpdate_detailsDataDamaged": "The data that verifies update details was damaged, so details can't be shown. Updating still works.",
-  "@appUpdate_detailsDataDamaged": {
-    "description": "Shown on the App updates screen of Google Play builds when the stored data that verifies release details (notes, security information) was damaged. The update itself can still be downloaded and installed; a reset button follows."
   },
   "appUpdate_securityFixes": "Includes security fixes",
   "@appUpdate_securityFixes": {
@@ -203,10 +199,6 @@
   "appUpdate_actionCancelInstallation": "Cancel installation",
   "@appUpdate_actionCancelInstallation": {
     "description": "Button that ends an installation that Android hasn't finished."
-  },
-  "appUpdate_actionRestart": "Restart",
-  "@appUpdate_actionRestart": {
-    "description": "Button (Google Play builds) that restarts W3b11br3 to finish installing a downloaded update."
   },
   "appUpdate_actionResetTrust": "Reset and check again",
   "@appUpdate_actionResetTrust": {
@@ -413,18 +405,6 @@
   "appUpdate_failureInstallUnknown": "The update couldn't be installed.",
   "@appUpdate_failureInstallUnknown": {
     "description": "Generic installation error."
-  },
-  "appUpdate_failurePlayNotOwned": "Google Play doesn't manage this installation for the signed-in account, so updates can't be checked here.",
-  "@appUpdate_failurePlayNotOwned": {
-    "description": "Error on Google Play builds. Google Play is a brand name."
-  },
-  "appUpdate_failurePlayUnavailable": "Google Play can't update W3b11br3 right now.",
-  "@appUpdate_failurePlayUnavailable": {
-    "description": "Error on Google Play builds."
-  },
-  "appUpdate_failurePlayError": "Couldn't check with Google Play.",
-  "@appUpdate_failurePlayError": {
-    "description": "Generic error on Google Play builds."
   },
   "appUpdate_menuAvailable": "Update available",
   "@appUpdate_menuAvailable": {

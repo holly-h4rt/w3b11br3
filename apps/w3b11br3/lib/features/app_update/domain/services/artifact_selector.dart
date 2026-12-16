@@ -84,24 +84,4 @@ class ArtifactSelector {
       target.minSdk <= installed.sdkInt &&
       target.versionCode > installed.versionCode &&
       target.artifact != null;
-
-  /// Play offers [availableVersionCode]; describe it only on an exact match
-  /// (Phase 5). Null means the catalogue doesn't describe it.
-  TargetSelected? describePlay(
-    ReleaseCatalogue catalogue,
-    InstalledBuildInfo installed,
-    int availableVersionCode,
-  ) {
-    if (catalogue.packageId != installed.packageId) return null;
-    return switch (catalogue.allTargets.firstWhereOrNull(
-      (entry) =>
-          entry.$2.distribution == Distribution.play &&
-          entry.$2.track == installed.track &&
-          entry.$2.renderer == installed.renderer &&
-          entry.$2.versionCode == availableVersionCode,
-    )) {
-      (final release, final target) => TargetSelected(release, target),
-      null => null,
-    };
-  }
 }

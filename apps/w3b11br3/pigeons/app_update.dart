@@ -39,7 +39,7 @@ import 'package:pigeon/pigeon.dart';
   ),
 )
 /// A distribution channel (BuildConfig.DISTRIBUTION).
-enum BuildDistribution { github, play, fdroid }
+enum BuildDistribution { github, fdroid }
 
 enum BuildTrack { stable, alpha }
 
@@ -90,28 +90,6 @@ enum InstallerPhase {
 
 /// What stage 1 of recovery found Android doing (7.6).
 enum ReconcileResult { none, succeeded, inProgress, awaitingUserAction, failed }
-
-enum PlayAvailability { notAvailable, available, inProgress, unknown, error }
-
-/// What a Play `InstallErrorCode` means for the user, mapped natively where
-/// the codes are defined (8.7).
-enum PlayFailure { notOwned, unavailable, other }
-
-/// How the flexible flow's consent sheet was answered: the flow's result
-/// code (`RESULT_OK`, `RESULT_CANCELED`, `RESULT_IN_APP_UPDATE_FAILED`).
-enum PlayFlowResult { accepted, declined, failed }
-
-/// Play's install status.
-enum PlayInstallStatus {
-  unknown,
-  pending,
-  downloading,
-  downloaded,
-  installing,
-  installed,
-  failed,
-  canceled,
-}
 
 /// One bundled component, from the build manifest.
 class ComponentIdentityMessage {
@@ -286,30 +264,6 @@ class InstallerReconciliation {
   final ExpectedArtifact? expected;
 }
 
-class PlayUpdateInfo {
-  PlayUpdateInfo({
-    required this.availability,
-    required this.installStatus,
-    this.availableVersionCode,
-    this.bytesDownloaded,
-    this.totalBytesToDownload,
-    this.failure,
-    this.errorCode,
-  });
-
-  final PlayAvailability availability;
-  final PlayInstallStatus installStatus;
-  final int? availableVersionCode;
-  final int? bytesDownloaded;
-  final int? totalBytesToDownload;
-
-  /// Set when [availability] is `error`.
-  final PlayFailure? failure;
-
-  /// Play's raw `InstallErrorCode`, for logs.
-  final int? errorCode;
-}
-
 class InstallerStatusEvent {
   InstallerStatusEvent({
     required this.sessionId,
@@ -326,26 +280,6 @@ class InstallerStatusEvent {
   final InstallerPhase phase;
   final NativeFailure? failure;
   final String? message;
-}
-
-class PlayInstallStateEvent {
-  PlayInstallStateEvent({
-    required this.installStatus,
-    required this.bytesDownloaded,
-    required this.totalBytesToDownload,
-    this.failure,
-    this.errorCode,
-  });
-
-  final PlayInstallStatus installStatus;
-  final int bytesDownloaded;
-  final int totalBytesToDownload;
-
-  /// Set when Play reported an error.
-  final PlayFailure? failure;
-
-  /// Play's raw `InstallErrorCode`, for logs.
-  final int? errorCode;
 }
 
 @HostApi()
@@ -392,20 +326,9 @@ abstract class AppUpdateHostApi {
   /// an engine that was already gone, stays for reconciliation.
   @async
   void acknowledgeInstallerFailure(int sessionId, String nonce);
-
-  // Play distribution. Elsewhere every call answers "unsupported".
-  @async
-  PlayUpdateInfo playCheck();
-  /// Shows Play's consent sheet and answers once it was accepted, declined
-  /// or closed.
-  @async
-  PlayFlowResult playStartFlexible();
-  @async
-  void playCompleteFlexible();
 }
 
 @EventChannelApi()
 abstract class AppUpdateEventsApi {
   InstallerStatusEvent streamInstallerEvents();
-  PlayInstallStateEvent streamPlayEvents();
 }

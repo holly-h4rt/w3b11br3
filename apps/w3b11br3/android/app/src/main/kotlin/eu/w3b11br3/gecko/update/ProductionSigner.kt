@@ -26,7 +26,7 @@ import android.os.Build
 import java.security.MessageDigest
 
 /**
- * The APK signing certificate of GitHub and Google Play releases (plan 5.4).
+ * The APK signing certificate of GitHub releases (plan 5.4).
  *
  * The README publishes the same fingerprint. v1 accepts an exact match only:
  * no lineage, no shared ancestor. Remote metadata never names a signer, and

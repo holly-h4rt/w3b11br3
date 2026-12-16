@@ -29,7 +29,6 @@ import android.provider.Settings
 
 /**
  * GitHub builds: check, download and install, all verified on device (plan 7).
- * Play operations stay "unsupported", and no Play class is on the classpath.
  */
 object DistributionBinding {
     fun create(context: Context): DistributionOperations {

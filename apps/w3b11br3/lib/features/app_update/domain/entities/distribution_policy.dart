@@ -43,7 +43,6 @@ sealed class DistributionPolicy {
     return switch (build.distribution) {
       Distribution.github when trustedKeysCompiled && build.abi != null =>
         const GithubUpdates(),
-      Distribution.play => const PlayUpdates(),
       _ => const NoUpdates(),
     };
   }
@@ -60,9 +59,4 @@ final class NoUpdates extends DistributionPolicy {
 /// Check, download and install, all verified on device.
 final class GithubUpdates extends DistributionPolicy {
   const GithubUpdates();
-}
-
-/// Google Play's flexible in-app update.
-final class PlayUpdates extends DistributionPolicy {
-  const PlayUpdates();
 }

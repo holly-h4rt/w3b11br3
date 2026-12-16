@@ -83,9 +83,9 @@ void main() {
 
   test('never the other distribution, track or renderer', () {
     final c = catalogue([releaseJson(sequence: 43)]);
-    final play = installedBuild(distribution: Distribution.play);
+    final fdroid = installedBuild(distribution: Distribution.fdroid);
     final target = selected(selector.selectGithub(c, installedBuild()))!;
-    expect(selector.matchesGithub(target, play), isFalse);
+    expect(selector.matchesGithub(target, fdroid), isFalse);
     expect(
       selector.matchesGithub(target, installedBuild(track: ReleaseTrack.alpha)),
       isFalse,
@@ -121,15 +121,5 @@ void main() {
       selected(selector.selectGithub(c, installed))!.versionCode,
       430 + digit,
     );
-  });
-
-  test('Play is described only on an exact version-code match', () {
-    final c = catalogue([releaseJson(sequence: 43), releaseJson(sequence: 44)]);
-    final play = installedBuild(distribution: Distribution.play);
-    expect(
-      selector.describePlay(c, play, 43)!.release.logicalReleaseSequence,
-      43,
-    );
-    expect(selector.describePlay(c, play, 46), isNull);
   });
 }

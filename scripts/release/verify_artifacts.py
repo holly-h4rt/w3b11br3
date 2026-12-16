@@ -7,29 +7,24 @@ the artifacts as they will be published, after re-signing:
 - every APK: signer equals the production fingerprint; package, version
   code, version name and native ABI from `aapt2 dump badging`; the embedded
   build manifest's identity matches the variant that was built and the tag;
-- the bundle (stable only): package, version code and version name from
-  bundletool, the base module's build manifest (`distribution == play`), its
-  signer;
 - the package is the track's (`eu.w3b11br3.gecko`, `.alpha`) and the version
   name is the tag's, both as the artifact declares them and in its build
   manifest;
-- exactly two GitHub APKs (two renderers times one ABI), plus a Play bundle
-  for stable releases only; all artifacts agree on their component identities,
-  and none of them is unknown or missing;
-- isolation (9.3): no updater receiver or confirmation-free install
-  permission in Play's manifest, and that permission in no GitHub APK either
-  (#722: every self-update shows Android's confirmation). The dex checks here
-  (no Play Core in GitHub APKs, no installer or apksig in the Play bundle)
-  only catch an unminified build: R8 renames what it keeps. The `build` job checks each variant's R8
-  mapping, which lists the original name of every class left in it;
+- exactly two GitHub APKs (two renderers times one ABI); all artifacts agree
+  on their component identities, and none of them is unknown or missing;
+- isolation (9.3): no confirmation-free install permission in any GitHub APK
+  (#722: every self-update shows Android's confirmation). The dex check here
+  (no Play Core in GitHub APKs) only catches an unminified build: R8 renames
+  what it keeps. The `build` job checks each variant's R8 mapping, which lists
+  the original name of every class left in it;
 - release-note summaries within the limits of 5.2.
 
 Then writes release.json for the updates repository, which reads it as data
-only (9.2): the Play target there comes from the bundle, not from the tag.
+only (9.2).
 
 Usage:
-  verify_artifacts.py --tag v0.50.0 --apk-dir out/apks [--bundle out/app.aab]
-      --build-tools $ANDROID_HOME/build-tools/37.0.0 [--bundletool bundletool.jar]
+  verify_artifacts.py --tag v0.50.0 --apk-dir out/apks
+      --build-tools $ANDROID_HOME/build-tools/37.0.0
       --out release.json
 """
 
@@ -40,7 +35,6 @@ import re
 import subprocess
 import sys
 import zipfile
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 PRODUCTION_FINGERPRINT = (
@@ -56,7 +50,6 @@ APK_NAME = re.compile(
     r"^app-(?P<flavor>stable|stableImpeller|alpha|alphaImpeller)-(?P<abi>arm64-v8a)-release\.apk$"
 )
 MANIFEST_ENTRY = "assets/w3b11br3/build_manifest.json"
-ANDROID_NS = "http://schemas.android.com/apk/res/android"
 SHIPPED_LANGUAGES = {"en", "de", "es", "id", "ru", "zh"}
 MAX_SUMMARY_CHARS = 2000
 MAX_SUMMARY_BYTES = 3 * 1024
@@ -146,24 +139,13 @@ def check_package_and_name(
         fail(f"{name}: build manifest versionName {manifest.get('versionName')} is not {expected_name} ({tag})")
 
 
-def bundle_manifest(xml: str) -> dict:
-    """Package, version code and version name from `bundletool dump manifest`."""
-    root = ET.fromstring(xml)
-    code = root.get(f"{{{ANDROID_NS}}}versionCode")
-    return {
-        "package": root.get("package"),
-        "versionCode": int(code) if code and code.isdigit() else None,
-        "versionName": root.get(f"{{{ANDROID_NS}}}versionName"),
-    }
-
-
 def check_identity(name: str, manifest: dict, expected: dict[str, str]) -> None:
     for key, value in expected.items():
         if manifest.get(key) != value:
             fail(f"{name}: build manifest {key}={manifest.get(key)}, expected {value}")
 
 
-def check_artifact_set(apks: list[Path], track: str, bundle: Path | None) -> None:
+def check_artifact_set(apks: list[Path], track: str) -> None:
     expected = {
         f"app-{track}{suffix}-{abi}-release.apk"
         for suffix in ("", "Impeller")
@@ -174,14 +156,6 @@ def check_artifact_set(apks: list[Path], track: str, bundle: Path | None) -> Non
         fail(f"missing APKs: {', '.join(sorted(missing))}")
     if unexpected := actual - expected:
         fail(f"unexpected APKs: {', '.join(sorted(unexpected))}")
-
-    if track == "stable":
-        if bundle is None:
-            fail("stable releases require a Play bundle (--bundle)")
-        elif not bundle.is_file():
-            fail(f"Play bundle does not exist: {bundle}")
-    elif bundle is not None:
-        fail("bundle: given for an alpha release")
 
 
 def is_identified(entry: object) -> bool:
@@ -243,9 +217,7 @@ def main() -> int:
     # The workflow's build type, so the two never disagree.
     parser.add_argument("--prerelease", required=True, choices=["true", "false"])
     parser.add_argument("--apk-dir", required=True, type=Path)
-    parser.add_argument("--bundle", type=Path)
     parser.add_argument("--build-tools", required=True, type=Path)
-    parser.add_argument("--bundletool", type=Path)
     parser.add_argument("--notes-dir", type=Path)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
@@ -262,7 +234,7 @@ def main() -> int:
     sequence = None
 
     apks = sorted(args.apk_dir.glob("*.apk"))
-    check_artifact_set(apks, track, args.bundle)
+    check_artifact_set(apks, track)
     if errors:
         print(f"{len(errors)} check(s) failed", file=sys.stderr)
         return 1
@@ -319,46 +291,6 @@ def main() -> int:
                 "sha256": sha256(apk),
             },
         })
-
-    if args.bundle:
-        if not args.bundletool:
-            fail("--bundle needs --bundletool")
-        elif prerelease:
-            # Play gets stable releases only (9.1).
-            fail("bundle: given for an alpha release")
-        else:
-            xml = run("java", "-jar", str(args.bundletool), "dump", "manifest", "--bundle", str(args.bundle))
-            declared = bundle_manifest(xml)
-            code = declared["versionCode"]
-            manifest = read_manifest(args.bundle, f"base/{MANIFEST_ENTRY}")
-            check_identity("bundle", manifest, {"distribution": "play", "track": "stable", "renderer": "skia"})
-            check_package_and_name(
-                "bundle", declared["package"], declared["versionName"], manifest, tag=tag, track="stable"
-            )
-            if code != manifest["logicalReleaseSequence"]:
-                fail(f"bundle: versionCode {code} != sequence {manifest['logicalReleaseSequence']}")
-            if sequence is not None and code != sequence:
-                fail(f"bundle: sequence {code} differs from the APKs' {sequence}")
-            components = check_components("bundle", manifest["components"], components)
-            for forbidden in (CONFIRMATION_FREE_PERMISSION, "InstallStatusReceiver"):
-                if forbidden in xml:
-                    fail(f"bundle: manifest contains {forbidden}")
-            dex = dex_bytes(args.bundle, "base/dex/")
-            for forbidden in (b"Lcom/android/apksig/", b"Leu/w3b11br3/gecko/update/SessionInstaller;"):
-                if forbidden in dex:
-                    fail(f"bundle: dex contains {forbidden.decode()}")
-            certs = run("keytool", "-printcert", "-jarfile", str(args.bundle))
-            fingerprints = [f.replace(":", "").lower() for f in re.findall(r"SHA256: ([0-9A-F:]+)", certs)]
-            if fingerprints != [PRODUCTION_FINGERPRINT]:
-                fail(f"bundle: signed by {fingerprints}")
-            targets.append({
-                "id": f"{tag}/play/stable/skia",
-                "distribution": "play",
-                "track": "stable",
-                "renderer": "skia",
-                "versionCode": code,
-                "minSdk": targets[0]["minSdk"] if targets else 26,
-            })
 
     notes = {"url": f"{REPO_TAG}/{tag}"}
     if args.notes_dir and args.notes_dir.is_dir():

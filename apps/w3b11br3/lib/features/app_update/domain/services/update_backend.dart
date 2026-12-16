@@ -84,14 +84,14 @@ abstract interface class UpdateBackend {
 
   Future<UpdateState> check({required CancelToken cancel});
 
-  /// GitHub: download and verify. Play: start the flexible flow.
+  /// Download and verify the update.
   Future<UpdateState> prepare(
     UpdateAssessment assessment, {
     required void Function(UpdateState progress) onProgress,
     required CancelToken cancel,
   });
 
-  /// GitHub: authorize, then commit a session. Play: complete the update.
+  /// Authorize, then commit an installation session.
   Future<UpdateState> requestInstallation(UpdateAssessment assessment);
 
   /// "Continue" for a session waiting for the system confirmation.
@@ -111,10 +111,4 @@ abstract interface class UpdateBackend {
   Future<void> resetTrust();
 
   bool get canResetTrust;
-
-  /// Trust state that is damaged but blocks nothing (Play's descriptions):
-  /// shown beside the state with the reset, never in place of it. A backend
-  /// whose trust state gates installation reports `stateCorrupt` as a
-  /// failure instead, and answers false here.
-  bool get trustDamaged;
 }

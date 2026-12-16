@@ -90,7 +90,7 @@ class ApkIdentityCheckTest {
 
     @Test
     fun theOtherDistributionOrTrackIsRefused() {
-        assertNotNull(ApkInspector.identityMismatch(manifest(distribution = BuildDistribution.PLAY), installed, expected))
+        assertNotNull(ApkInspector.identityMismatch(manifest(distribution = BuildDistribution.FDROID), installed, expected))
         assertNotNull(ApkInspector.identityMismatch(manifest(track = BuildTrack.ALPHA), installed, expected))
     }
 

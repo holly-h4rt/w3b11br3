@@ -201,8 +201,7 @@ class FlutterError (
 /** A distribution channel (BuildConfig.DISTRIBUTION). */
 enum class BuildDistribution(val raw: Int) {
   GITHUB(0),
-  PLAY(1),
-  FDROID(2);
+  FDROID(1);
 
   companion object {
     fun ofRaw(raw: Int): BuildDistribution? {
@@ -315,70 +314,6 @@ enum class ReconcileResult(val raw: Int) {
 
   companion object {
     fun ofRaw(raw: Int): ReconcileResult? {
-      return values().firstOrNull { it.raw == raw }
-    }
-  }
-}
-
-enum class PlayAvailability(val raw: Int) {
-  NOT_AVAILABLE(0),
-  AVAILABLE(1),
-  IN_PROGRESS(2),
-  UNKNOWN(3),
-  ERROR(4);
-
-  companion object {
-    fun ofRaw(raw: Int): PlayAvailability? {
-      return values().firstOrNull { it.raw == raw }
-    }
-  }
-}
-
-/**
- * What a Play `InstallErrorCode` means for the user, mapped natively where
- * the codes are defined (8.7).
- */
-enum class PlayFailure(val raw: Int) {
-  NOT_OWNED(0),
-  UNAVAILABLE(1),
-  OTHER(2);
-
-  companion object {
-    fun ofRaw(raw: Int): PlayFailure? {
-      return values().firstOrNull { it.raw == raw }
-    }
-  }
-}
-
-/**
- * How the flexible flow's consent sheet was answered: the flow's result
- * code (`RESULT_OK`, `RESULT_CANCELED`, `RESULT_IN_APP_UPDATE_FAILED`).
- */
-enum class PlayFlowResult(val raw: Int) {
-  ACCEPTED(0),
-  DECLINED(1),
-  FAILED(2);
-
-  companion object {
-    fun ofRaw(raw: Int): PlayFlowResult? {
-      return values().firstOrNull { it.raw == raw }
-    }
-  }
-}
-
-/** Play's install status. */
-enum class PlayInstallStatus(val raw: Int) {
-  UNKNOWN(0),
-  PENDING(1),
-  DOWNLOADING(2),
-  DOWNLOADED(3),
-  INSTALLING(4),
-  INSTALLED(5),
-  FAILED(6),
-  CANCELED(7);
-
-  companion object {
-    fun ofRaw(raw: Int): PlayInstallStatus? {
       return values().firstOrNull { it.raw == raw }
     }
   }
@@ -860,69 +795,6 @@ data class InstallerReconciliation (
 }
 
 /** Generated class from Pigeon that represents data sent in messages. */
-data class PlayUpdateInfo (
-  val availability: PlayAvailability,
-  val installStatus: PlayInstallStatus,
-  val availableVersionCode: Long? = null,
-  val bytesDownloaded: Long? = null,
-  val totalBytesToDownload: Long? = null,
-  /** Set when [availability] is `error`. */
-  val failure: PlayFailure? = null,
-  /** Play's raw `InstallErrorCode`, for logs. */
-  val errorCode: Long? = null
-)
- {
-  companion object {
-    fun fromList(pigeonVar_list: List<Any?>): PlayUpdateInfo {
-      val availability = pigeonVar_list[0] as PlayAvailability
-      val installStatus = pigeonVar_list[1] as PlayInstallStatus
-      val availableVersionCode = pigeonVar_list[2] as Long?
-      val bytesDownloaded = pigeonVar_list[3] as Long?
-      val totalBytesToDownload = pigeonVar_list[4] as Long?
-      val failure = pigeonVar_list[5] as PlayFailure?
-      val errorCode = pigeonVar_list[6] as Long?
-      return PlayUpdateInfo(availability, installStatus, availableVersionCode, bytesDownloaded, totalBytesToDownload, failure, errorCode)
-    }
-  }
-  fun toList(): List<Any?> {
-    return listOf(
-      availability,
-      installStatus,
-      availableVersionCode,
-      bytesDownloaded,
-      totalBytesToDownload,
-      failure,
-      errorCode,
-    )
-  }
-  override fun equals(other: Any?): Boolean {
-    if (other == null || other.javaClass != javaClass) {
-      return false
-    }
-    if (this === other) {
-      return true
-    }
-    val other = other as PlayUpdateInfo
-    return AppUpdateApiPigeonUtils.deepEquals(this.availability, other.availability) && AppUpdateApiPigeonUtils.deepEquals(this.installStatus, other.installStatus) && AppUpdateApiPigeonUtils.deepEquals(this.availableVersionCode, other.availableVersionCode) && AppUpdateApiPigeonUtils.deepEquals(this.bytesDownloaded, other.bytesDownloaded) && AppUpdateApiPigeonUtils.deepEquals(this.totalBytesToDownload, other.totalBytesToDownload) && AppUpdateApiPigeonUtils.deepEquals(this.failure, other.failure) && AppUpdateApiPigeonUtils.deepEquals(this.errorCode, other.errorCode)
-  }
-
-  override fun hashCode(): Int {
-    var result = javaClass.hashCode()
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.availability)
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.installStatus)
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.availableVersionCode)
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.bytesDownloaded)
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.totalBytesToDownload)
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.failure)
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.errorCode)
-    return result
-  }
-  override fun toString(): String {
-    return "PlayUpdateInfo(availability=$availability, installStatus=$installStatus, availableVersionCode=$availableVersionCode, bytesDownloaded=$bytesDownloaded, totalBytesToDownload=$totalBytesToDownload, failure=$failure, errorCode=$errorCode)"
-  }
-}
-
-/** Generated class from Pigeon that represents data sent in messages. */
 data class InstallerStatusEvent (
   val sessionId: Long,
   val nonce: String,
@@ -975,61 +847,6 @@ data class InstallerStatusEvent (
     return "InstallerStatusEvent(sessionId=$sessionId, nonce=$nonce, phase=$phase, failure=$failure, message=$message)"
   }
 }
-
-/** Generated class from Pigeon that represents data sent in messages. */
-data class PlayInstallStateEvent (
-  val installStatus: PlayInstallStatus,
-  val bytesDownloaded: Long,
-  val totalBytesToDownload: Long,
-  /** Set when Play reported an error. */
-  val failure: PlayFailure? = null,
-  /** Play's raw `InstallErrorCode`, for logs. */
-  val errorCode: Long? = null
-)
- {
-  companion object {
-    fun fromList(pigeonVar_list: List<Any?>): PlayInstallStateEvent {
-      val installStatus = pigeonVar_list[0] as PlayInstallStatus
-      val bytesDownloaded = pigeonVar_list[1] as Long
-      val totalBytesToDownload = pigeonVar_list[2] as Long
-      val failure = pigeonVar_list[3] as PlayFailure?
-      val errorCode = pigeonVar_list[4] as Long?
-      return PlayInstallStateEvent(installStatus, bytesDownloaded, totalBytesToDownload, failure, errorCode)
-    }
-  }
-  fun toList(): List<Any?> {
-    return listOf(
-      installStatus,
-      bytesDownloaded,
-      totalBytesToDownload,
-      failure,
-      errorCode,
-    )
-  }
-  override fun equals(other: Any?): Boolean {
-    if (other == null || other.javaClass != javaClass) {
-      return false
-    }
-    if (this === other) {
-      return true
-    }
-    val other = other as PlayInstallStateEvent
-    return AppUpdateApiPigeonUtils.deepEquals(this.installStatus, other.installStatus) && AppUpdateApiPigeonUtils.deepEquals(this.bytesDownloaded, other.bytesDownloaded) && AppUpdateApiPigeonUtils.deepEquals(this.totalBytesToDownload, other.totalBytesToDownload) && AppUpdateApiPigeonUtils.deepEquals(this.failure, other.failure) && AppUpdateApiPigeonUtils.deepEquals(this.errorCode, other.errorCode)
-  }
-
-  override fun hashCode(): Int {
-    var result = javaClass.hashCode()
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.installStatus)
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.bytesDownloaded)
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.totalBytesToDownload)
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.failure)
-    result = 31 * result + AppUpdateApiPigeonUtils.deepHash(this.errorCode)
-    return result
-  }
-  override fun toString(): String {
-    return "PlayInstallStateEvent(installStatus=$installStatus, bytesDownloaded=$bytesDownloaded, totalBytesToDownload=$totalBytesToDownload, failure=$failure, errorCode=$errorCode)"
-  }
-}
 private open class AppUpdateApiPigeonCodec : StandardMessageCodec() {
   override fun readValueOfType(type: Byte, buffer: ByteBuffer): Any? {
     return when (type) {
@@ -1074,73 +891,43 @@ private open class AppUpdateApiPigeonCodec : StandardMessageCodec() {
         }
       }
       137.toByte() -> {
-        return (readValue(buffer) as Long?)?.let {
-          PlayAvailability.ofRaw(it.toInt())
-        }
-      }
-      138.toByte() -> {
-        return (readValue(buffer) as Long?)?.let {
-          PlayFailure.ofRaw(it.toInt())
-        }
-      }
-      139.toByte() -> {
-        return (readValue(buffer) as Long?)?.let {
-          PlayFlowResult.ofRaw(it.toInt())
-        }
-      }
-      140.toByte() -> {
-        return (readValue(buffer) as Long?)?.let {
-          PlayInstallStatus.ofRaw(it.toInt())
-        }
-      }
-      141.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           ComponentIdentityMessage.fromList(it)
         }
       }
-      142.toByte() -> {
+      138.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           InstalledBuildInfo.fromList(it)
         }
       }
-      143.toByte() -> {
+      139.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           UpdateDirs.fromList(it)
         }
       }
-      144.toByte() -> {
+      140.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           ExpectedArtifact.fromList(it)
         }
       }
-      145.toByte() -> {
+      141.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           ApkVerificationResult.fromList(it)
         }
       }
-      146.toByte() -> {
+      142.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           InstallCommitResult.fromList(it)
         }
       }
-      147.toByte() -> {
+      143.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           InstallerReconciliation.fromList(it)
         }
       }
-      148.toByte() -> {
-        return (readValue(buffer) as? List<Any?>)?.let {
-          PlayUpdateInfo.fromList(it)
-        }
-      }
-      149.toByte() -> {
+      144.toByte() -> {
         return (readValue(buffer) as? List<Any?>)?.let {
           InstallerStatusEvent.fromList(it)
-        }
-      }
-      150.toByte() -> {
-        return (readValue(buffer) as? List<Any?>)?.let {
-          PlayInstallStateEvent.fromList(it)
         }
       }
       else -> super.readValueOfType(type, buffer)
@@ -1180,60 +967,36 @@ private open class AppUpdateApiPigeonCodec : StandardMessageCodec() {
         stream.write(136)
         writeValue(stream, value.raw.toLong())
       }
-      is PlayAvailability -> {
-        stream.write(137)
-        writeValue(stream, value.raw.toLong())
-      }
-      is PlayFailure -> {
-        stream.write(138)
-        writeValue(stream, value.raw.toLong())
-      }
-      is PlayFlowResult -> {
-        stream.write(139)
-        writeValue(stream, value.raw.toLong())
-      }
-      is PlayInstallStatus -> {
-        stream.write(140)
-        writeValue(stream, value.raw.toLong())
-      }
       is ComponentIdentityMessage -> {
-        stream.write(141)
+        stream.write(137)
         writeValue(stream, value.toList())
       }
       is InstalledBuildInfo -> {
-        stream.write(142)
+        stream.write(138)
         writeValue(stream, value.toList())
       }
       is UpdateDirs -> {
-        stream.write(143)
+        stream.write(139)
         writeValue(stream, value.toList())
       }
       is ExpectedArtifact -> {
-        stream.write(144)
+        stream.write(140)
         writeValue(stream, value.toList())
       }
       is ApkVerificationResult -> {
-        stream.write(145)
+        stream.write(141)
         writeValue(stream, value.toList())
       }
       is InstallCommitResult -> {
-        stream.write(146)
+        stream.write(142)
         writeValue(stream, value.toList())
       }
       is InstallerReconciliation -> {
-        stream.write(147)
-        writeValue(stream, value.toList())
-      }
-      is PlayUpdateInfo -> {
-        stream.write(148)
+        stream.write(143)
         writeValue(stream, value.toList())
       }
       is InstallerStatusEvent -> {
-        stream.write(149)
-        writeValue(stream, value.toList())
-      }
-      is PlayInstallStateEvent -> {
-        stream.write(150)
+        stream.write(144)
         writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
@@ -1276,13 +1039,6 @@ interface AppUpdateHostApi {
    * an engine that was already gone, stays for reconciliation.
    */
   suspend fun acknowledgeInstallerFailure(sessionId: Long, nonce: String)
-  suspend fun playCheck(): PlayUpdateInfo
-  /**
-   * Shows Play's consent sheet and answers once it was accepted, declined
-   * or closed.
-   */
-  suspend fun playStartFlexible(): PlayFlowResult
-  suspend fun playCompleteFlexible()
 
   companion object {
     /** The codec used by AppUpdateHostApi. */
@@ -1486,58 +1242,6 @@ interface AppUpdateHostApi {
           channel.setMessageHandler(null)
         }
       }
-      run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.w3b11br3.AppUpdateHostApi.playCheck$separatedMessageChannelSuffix", codec)
-        if (api != null) {
-          channel.setMessageHandler { _, reply ->
-            CoroutineScope(Dispatchers.Main).launch {
-              val wrapped: List<Any?> = try {
-                listOf(api.playCheck())
-              } catch (exception: Throwable) {
-                AppUpdateApiPigeonUtils.wrapError(exception)
-              }
-              reply.reply(wrapped)
-            }
-          }
-        } else {
-          channel.setMessageHandler(null)
-        }
-      }
-      run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.w3b11br3.AppUpdateHostApi.playStartFlexible$separatedMessageChannelSuffix", codec)
-        if (api != null) {
-          channel.setMessageHandler { _, reply ->
-            CoroutineScope(Dispatchers.Main).launch {
-              val wrapped: List<Any?> = try {
-                listOf(api.playStartFlexible())
-              } catch (exception: Throwable) {
-                AppUpdateApiPigeonUtils.wrapError(exception)
-              }
-              reply.reply(wrapped)
-            }
-          }
-        } else {
-          channel.setMessageHandler(null)
-        }
-      }
-      run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.w3b11br3.AppUpdateHostApi.playCompleteFlexible$separatedMessageChannelSuffix", codec)
-        if (api != null) {
-          channel.setMessageHandler { _, reply ->
-            CoroutineScope(Dispatchers.Main).launch {
-              val wrapped: List<Any?> = try {
-                api.playCompleteFlexible()
-                listOf(null)
-              } catch (exception: Throwable) {
-                AppUpdateApiPigeonUtils.wrapError(exception)
-              }
-              reply.reply(wrapped)
-            }
-          }
-        } else {
-          channel.setMessageHandler(null)
-        }
-      }
     }
   }
 }
@@ -1591,23 +1295,6 @@ abstract class StreamInstallerEventsStreamHandler : AppUpdateApiPigeonEventChann
   }
 // Implement methods from AppUpdateApiPigeonEventChannelWrapper
 override fun onListen(p0: Any?, sink: PigeonEventSink<InstallerStatusEvent>) {}
-
-override fun onCancel(p0: Any?) {}
-}
-      
-abstract class StreamPlayEventsStreamHandler : AppUpdateApiPigeonEventChannelWrapper<PlayInstallStateEvent> {
-  companion object {
-    fun register(messenger: BinaryMessenger, streamHandler: StreamPlayEventsStreamHandler, instanceName: String = "") {
-      var channelName: String = "dev.flutter.pigeon.w3b11br3.AppUpdateEventsApi.streamPlayEvents"
-      if (instanceName.isNotEmpty()) {
-        channelName += ".$instanceName"
-      }
-      val internalStreamHandler = AppUpdateApiPigeonStreamHandler<PlayInstallStateEvent>(streamHandler)
-      EventChannel(messenger, channelName, AppUpdateApiPigeonMethodCodec).setStreamHandler(internalStreamHandler)
-    }
-  }
-// Implement methods from AppUpdateApiPigeonEventChannelWrapper
-override fun onListen(p0: Any?, sink: PigeonEventSink<PlayInstallStateEvent>) {}
 
 override fun onCancel(p0: Any?) {}
 }

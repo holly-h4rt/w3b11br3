@@ -69,10 +69,6 @@ extension UpdateFailureL10n on UpdateFailure {
       UpdateFailureKind.installStorage => l10n.appUpdate_failureInstallStorage,
       UpdateFailureKind.installBlocked => l10n.appUpdate_failureInstallBlocked,
       UpdateFailureKind.installUnknown => l10n.appUpdate_failureInstallUnknown,
-      UpdateFailureKind.playNotOwned => l10n.appUpdate_failurePlayNotOwned,
-      UpdateFailureKind.playUnavailable =>
-        l10n.appUpdate_failurePlayUnavailable,
-      UpdateFailureKind.playError => l10n.appUpdate_failurePlayError,
     };
   }
 }

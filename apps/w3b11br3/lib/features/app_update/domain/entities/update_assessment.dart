@@ -88,11 +88,11 @@ class UpdateAssessment with FastEquatable {
   final int versionCode;
   final int? logicalReleaseSequence;
 
-  /// Null when no verified description exists (Play without catalogue).
+  /// Null when no verified description exists.
   final String? appVersion;
 
   /// Null when the accepted catalogue doesn't describe the offered version
-  /// (or none could be read); Play's update is still offered (8.1).
+  /// (or none could be read).
   final UpdateTarget? target;
 
   /// Null when details aren't available.

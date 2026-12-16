@@ -78,21 +78,6 @@ class UpdateAssessmentService {
     );
   }
 
-  /// Play offered a version the catalogue doesn't describe (8.1): the update
-  /// is still offered, with "Details for this version aren't available".
-  UpdateAssessment undescribed({required int versionCode}) => UpdateAssessment(
-    targetId: 'play:$versionCode',
-    versionCode: versionCode,
-    logicalReleaseSequence: null,
-    appVersion: null,
-    target: null,
-    componentChanges: null,
-    securityClassification: SecurityClassification.unknown,
-    advisories: AdvisorySummary.none,
-    releaseNotes: const [],
-    releaseNotesUrl: null,
-  );
-
   /// The highest of: the severity of advisories resolved by the target, and
   /// the declared classification of every release in (installed, target]. If
   /// that interval reaches below the oldest release still in the catalogue,

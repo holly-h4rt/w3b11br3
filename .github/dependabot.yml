@@ -19,18 +19,6 @@ updates:
         patterns:
           - "*"
 
-  # Ruby (fastlane, used by the Play publish job)
-  - package-ecosystem: "bundler"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    groups:
-      fastlane:
-        patterns:
-          - "*"
-
   # Dart (pub): resolve all workspace members together from the root.
   - package-ecosystem: "pub"
     directory: "/"

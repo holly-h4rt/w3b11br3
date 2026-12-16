@@ -27,6 +27,9 @@ import 'package:w3b11br3/features/app_update/data/metadata/trusted_metadata_keys
 import 'package:w3b11br3/features/app_update/domain/entities/component_identity.dart';
 import 'package:w3b11br3/features/app_update/domain/entities/installed_build_info.dart';
 import 'package:w3b11br3/features/app_update/domain/entities/release_metadata.dart';
+import 'package:w3b11br3/features/app_update/domain/entities/update_assessment.dart';
+import 'package:w3b11br3/features/app_update/domain/services/artifact_selector.dart';
+import 'package:w3b11br3/features/app_update/domain/services/update_assessment_service.dart';
 
 const packageId = 'eu.w3b11br3.gecko';
 
@@ -97,7 +100,7 @@ String githubSha(
 
 int githubLength(int sequence) => 1000 + sequence;
 
-/// One GitHub target per renderer (Skia and Impeller), plus a Play target.
+/// One GitHub target per renderer (Skia and Impeller).
 Map<String, Object?> releaseJson({
   required int sequence,
   String? appVersion,
@@ -133,14 +136,6 @@ Map<String, Object?> releaseJson({
               ),
             },
           },
-      {
-        'id': 'v$version/play/$track/skia',
-        'distribution': 'play',
-        'track': track,
-        'renderer': 'skia',
-        'versionCode': sequence,
-        'minSdk': minSdk,
-      },
     ],
     'components':
         components ??
@@ -202,11 +197,7 @@ InstalledBuildInfo installedBuild({
   const digits = {'arm64-v8a': 3};
   return InstalledBuildInfo(
     packageId: packageId,
-    versionCode:
-        versionCode ??
-        (distribution == Distribution.play
-            ? sequence
-            : sequence * 10 + (digits[abi] ?? 0)),
+    versionCode: versionCode ?? sequence * 10 + (digits[abi] ?? 0),
     versionName: '0.$sequence.0',
     distribution: distribution,
     track: track,
@@ -242,3 +233,20 @@ ReleaseCatalogue catalogue(
     jsonEncode(catalogueJson(releases: releases, advisories: advisories)),
   ),
 );
+
+/// The assessment of a GitHub release at [sequence] for an installation one
+/// sequence below it.
+UpdateAssessment assessmentFor(int sequence) {
+  final c = catalogue([releaseJson(sequence: sequence)]);
+  final installed = installedBuild(sequence: sequence - 1);
+  final selection = const ArtifactSelector().selectGithub(c, installed);
+  if (selection is! TargetSelected) {
+    throw StateError('no GitHub target for sequence $sequence');
+  }
+  return const UpdateAssessmentService().assess(
+    catalogue: c,
+    release: selection.release,
+    target: selection.target,
+    installed: installed,
+  );
+}

@@ -24,8 +24,7 @@ import android.app.Activity
 /**
  * What a distribution can do (plan 3.2). Each flavor's `DistributionBinding`
  * returns its own implementation; the bridge in `main` compiles against this
- * interface only, so a Play variant contains no installer class and a GitHub
- * variant no Play class.
+ * interface only.
  *
  * Every operation a flavor doesn't support answers "unsupported", which Dart
  * never asks for anyway: its [DistributionPolicy] is derived from the same
@@ -44,10 +43,6 @@ interface DistributionOperations {
     fun reconcileInstaller(): InstallerReconciliation =
         InstallerReconciliation(result = ReconcileResult.NONE, ours = false)
     fun acknowledgeInstallerFailure(sessionId: Int, nonce: String) {}
-
-    suspend fun playCheck(): PlayUpdateInfo = unsupported()
-    suspend fun playStartFlexible(activity: Activity?): PlayFlowResult = unsupported()
-    suspend fun playCompleteFlexible(): Unit = unsupported()
 }
 
 fun unsupported(): Nothing =

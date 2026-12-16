@@ -29,12 +29,6 @@ BADGING = (
     "native-code: 'arm64-v8a'\n"
 )
 
-BUNDLE_XML = (
-    '<manifest xmlns:android="http://schemas.android.com/apk/res/android" '
-    'package="eu.w3b11br3.gecko" android:versionCode="43" android:versionName="0.50.0">'
-    "<application/></manifest>"
-)
-
 
 def manifest(package: str = "eu.w3b11br3.gecko", version_name: str = "0.50.0") -> dict:
     return {"packageId": package, "versionName": version_name}
@@ -84,12 +78,6 @@ class Checks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "package"):
             va.parse_badging(output)
 
-    def test_bundle_manifest(self) -> None:
-        self.assertEqual(
-            va.bundle_manifest(BUNDLE_XML),
-            {"package": "eu.w3b11br3.gecko", "versionCode": 43, "versionName": "0.50.0"},
-        )
-
     def test_stable_artifact_passes(self) -> None:
         self.assertEqual(self.check("eu.w3b11br3.gecko", "0.50.0", manifest(), tag="v0.50.0", track="stable"), [])
 
@@ -136,7 +124,6 @@ class ReleaseVerification(unittest.TestCase):
         self.apks = self.root / "apks"
         self.apks.mkdir()
         self.out = self.root / "release.json"
-        self.bundle = None
         self.prerelease = True
         self.minimum_sdk = "26"
         self.permissions = ["android.permission.REQUEST_INSTALL_PACKAGES"]
@@ -149,11 +136,10 @@ class ReleaseVerification(unittest.TestCase):
         }
         va.errors.clear()
 
-    def write_manifest(self, path: Path, recorded: dict, *, bundle: bool = False) -> None:
-        prefix = "base/" if bundle else ""
+    def write_manifest(self, path: Path, recorded: dict) -> None:
         with zipfile.ZipFile(path, "w") as archive:
-            archive.writestr(prefix + va.MANIFEST_ENTRY, json.dumps(recorded))
-            archive.writestr("base/dex/classes.dex" if bundle else "classes.dex", b"fixture dex")
+            archive.writestr(va.MANIFEST_ENTRY, json.dumps(recorded))
+            archive.writestr("classes.dex", b"fixture dex")
 
     def create_release(self, *, prerelease: bool = True) -> None:
         self.prerelease = prerelease
@@ -175,11 +161,6 @@ class ReleaseVerification(unittest.TestCase):
                     self.apks / f"app-{flavor}-{abi}-release.apk",
                     {**recorded, "renderer": renderer},
                 )
-        if not prerelease:
-            self.bundle = self.root / "app-stable-release.aab"
-            self.write_manifest(
-                self.bundle, {**recorded, "distribution": "play", "renderer": "skia"}, bundle=True
-            )
 
     def tool_output(self, *args: str) -> str:
         if Path(args[0]).name == "apksigner":
@@ -196,19 +177,6 @@ class ReleaseVerification(unittest.TestCase):
                 f"versionName='{recorded['versionName']}'\n"
                 f"{sdk}targetSdkVersion:'37'\n{permissions}native-code: '{abi}'\n"
             )
-        if args[0] == "java":
-            recorded = va.read_manifest(Path(args[-1]), "base/" + va.MANIFEST_ENTRY)
-            return (
-                f'<manifest xmlns:android="{va.ANDROID_NS}" package="{recorded["packageId"]}" '
-                f'android:versionCode="{recorded["logicalReleaseSequence"]}" '
-                f'android:versionName="{recorded["versionName"]}"><application/></manifest>'
-            )
-        if args[0] == "keytool":
-            fingerprint = ":".join(
-                va.PRODUCTION_FINGERPRINT[i:i + 2].upper()
-                for i in range(0, len(va.PRODUCTION_FINGERPRINT), 2)
-            )
-            return f"SHA256: {fingerprint}\n"
         raise AssertionError(f"unexpected tool invocation: {args}")
 
     def verify(self) -> int:
@@ -218,8 +186,6 @@ class ReleaseVerification(unittest.TestCase):
             "--apk-dir", str(self.apks), "--build-tools", str(self.root),
             "--out", str(self.out),
         ]
-        if self.bundle is not None:
-            argv += ["--bundle", str(self.bundle), "--bundletool", str(self.root / "bundletool.jar")]
         va.errors.clear()
         with (
             patch.object(sys, "argv", argv),
@@ -247,9 +213,8 @@ class ReleaseVerification(unittest.TestCase):
         self.create_release(prerelease=False)
         self.assertEqual(self.verify(), 0, va.errors)
         release = json.loads(self.out.read_text())
-        self.assertEqual(len(release["targets"]), 3)
-        self.assertEqual(release["targets"][-1]["distribution"], "play")
-        self.assertEqual(release["targets"][-1]["versionCode"], 44)
+        self.assertEqual(len(release["targets"]), 2)
+        self.assertEqual({target["distribution"] for target in release["targets"]}, {"github"})
 
     def test_every_apk_is_required(self) -> None:
         self.create_release()
@@ -291,35 +256,12 @@ class ReleaseVerification(unittest.TestCase):
         (self.apks / "app-stable-arm64-v8a-release.apk").touch()
         self.assert_rejected("unexpected APKs: app-stable-arm64-v8a-release.apk")
 
-    def test_stable_requires_a_bundle_argument(self) -> None:
-        self.create_release(prerelease=False)
-        self.bundle = None
-        self.assert_rejected("stable releases require a Play bundle")
-
-    def test_stable_requires_the_bundle_file(self) -> None:
-        self.create_release(prerelease=False)
-        self.bundle.unlink()
-        self.assert_rejected("Play bundle does not exist")
-
-    def test_alpha_rejects_a_bundle(self) -> None:
-        self.create_release()
-        self.bundle = self.root / "app-stable-release.aab"
-        self.bundle.touch()
-        self.assert_rejected("bundle: given for an alpha release")
-
     def test_apk_components_must_match(self) -> None:
         self.create_release()
         apk = sorted(self.apks.glob("*.apk"))[-1]
         recorded = va.read_manifest(apk, va.MANIFEST_ENTRY)
         recorded["components"]["gecko"]["version"] = "158.0"
         self.write_manifest(apk, recorded)
-        self.assert_rejected("components differ")
-
-    def test_bundle_components_must_match_the_apks(self) -> None:
-        self.create_release(prerelease=False)
-        recorded = va.read_manifest(self.bundle, "base/" + va.MANIFEST_ENTRY)
-        recorded["components"]["gecko"]["version"] = "158.0"
-        self.write_manifest(self.bundle, recorded, bundle=True)
         self.assert_rejected("components differ")
 
     def test_an_unidentified_component_blocks_the_release(self) -> None:
@@ -374,20 +316,6 @@ class ReleaseVerification(unittest.TestCase):
                 self.permissions = [*allowed, va.CONFIRMATION_FREE_PERMISSION]
                 self.assert_rejected(f"declares {va.CONFIRMATION_FREE_PERMISSION}")
                 self.permissions = allowed
-
-    def test_the_bundle_may_not_skip_the_install_confirmation(self) -> None:
-        self.create_release(prerelease=False)
-        tool_output = self.tool_output
-
-        def with_permission(*args: str) -> str:
-            out = tool_output(*args)
-            if args[0] == "java":
-                permission = f'<uses-permission android:name="{va.CONFIRMATION_FREE_PERMISSION}"/>'
-                out = out.replace("<application/>", permission + "<application/>")
-            return out
-
-        self.tool_output = with_permission
-        self.assert_rejected(f"bundle: manifest contains {va.CONFIRMATION_FREE_PERMISSION}")
 
 
 if __name__ == "__main__":

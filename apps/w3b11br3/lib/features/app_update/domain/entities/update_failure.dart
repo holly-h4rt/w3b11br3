@@ -50,10 +50,7 @@ enum UpdateFailureKind {
   installIncompatible(retryable: false),
   installStorage(retryable: true),
   installBlocked(retryable: true),
-  installUnknown(retryable: true),
-  playNotOwned(retryable: false),
-  playUnavailable(retryable: true),
-  playError(retryable: true);
+  installUnknown(retryable: true);
 
   const UpdateFailureKind({required this.retryable});
 

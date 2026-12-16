@@ -113,10 +113,9 @@ void main() {
       final release = accepted.catalogue.releases.single;
       expect(release.releaseId, 'v0.51.0-alpha-1');
       expect(release.targets.map((t) => t.track).toSet(), {ReleaseTrack.alpha});
-      expect(
-        release.targets.any((t) => t.distribution == Distribution.play),
-        isFalse,
-      );
+      expect(release.targets.map((t) => t.distribution).toSet(), {
+        Distribution.github,
+      });
 
       await expectLater(_read(bytes, 'eu.w3b11br3.gecko'), throwsA(anything));
     },

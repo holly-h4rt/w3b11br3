@@ -1346,10 +1346,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Update settings couldn\'t be read, so automatic checks are off.';
 
   @override
-  String get appUpdate_detailsDataDamaged =>
-      'The data that verifies update details was damaged, so details can\'t be shown. Updating still works.';
-
-  @override
   String get appUpdate_securityFixes => 'Includes security fixes';
 
   @override
@@ -1383,9 +1379,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appUpdate_actionCancelInstallation => 'Cancel installation';
-
-  @override
-  String get appUpdate_actionRestart => 'Restart';
 
   @override
   String get appUpdate_actionResetTrust => 'Reset and check again';
@@ -1558,17 +1551,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appUpdate_failureInstallUnknown =>
       'The update couldn\'t be installed.';
-
-  @override
-  String get appUpdate_failurePlayNotOwned =>
-      'Google Play doesn\'t manage this installation for the signed-in account, so updates can\'t be checked here.';
-
-  @override
-  String get appUpdate_failurePlayUnavailable =>
-      'Google Play can\'t update W3b11br3 right now.';
-
-  @override
-  String get appUpdate_failurePlayError => 'Couldn\'t check with Google Play.';
 
   @override
   String get appUpdate_menuAvailable => 'Update available';

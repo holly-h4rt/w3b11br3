@@ -27,9 +27,10 @@ import 'package:w3b11br3/features/app_update/domain/entities/update_failure.dart
 import 'package:w3b11br3/features/app_update/domain/entities/update_preferences.dart';
 import 'package:w3b11br3/features/app_update/domain/entities/update_state.dart';
 import 'package:w3b11br3/features/app_update/domain/repositories/update_state_repository.dart';
-import 'package:w3b11br3/features/app_update/domain/services/update_assessment_service.dart';
 import 'package:w3b11br3/features/app_update/domain/services/update_backend.dart';
 import 'package:w3b11br3/features/app_update/domain/services/update_coordinator.dart';
+
+import '../fixtures.dart';
 
 class MemoryRepository implements UpdateStateRepository {
   UpdatePreferences preferences = UpdatePreferences.defaults;
@@ -144,23 +145,15 @@ class FakeBackend implements UpdateBackend {
   @override
   bool get canResetTrust => resettable;
 
-  bool damaged = false;
-
-  @override
-  bool get trustDamaged => damaged;
-
   @override
   Future<void> resetTrust() async {
     resets++;
     await onReset?.call();
-    damaged = false;
   }
 }
 
 void main() {
-  final assessment = const UpdateAssessmentService().undescribed(
-    versionCode: 43,
-  );
+  final assessment = assessmentFor(43);
   late FakeBackend backend;
   late MemoryRepository repository;
   late UpdateCoordinator coordinator;
@@ -399,7 +392,7 @@ void main() {
         recoveryRequired: false,
       );
       await coordinator.start();
-      await coordinator.prepareUpdate('play:999');
+      await coordinator.prepareUpdate('github:999');
       expect(coordinator.state, UpdateAvailable(assessment));
     },
   );
@@ -842,9 +835,7 @@ void main() {
       'a check that found another release leaves Install alone',
       () async {
         backend.recovery = RecoveryOutcome(UpdateReadyToInstall(assessment));
-        final newer = const UpdateAssessmentService().undescribed(
-          versionCode: 44,
-        );
+        final newer = assessmentFor(44);
         final checkGate = Completer<UpdateState>();
         backend.onCheck = (_) => checkGate.future;
         backend.onInstall = (a) async => fail('must not install');
@@ -1036,9 +1027,7 @@ void main() {
       'a check asked for during overlapping refreshes runs after them',
       () async {
         backend.recovery = RecoveryOutcome(UpdateReadyToInstall(assessment));
-        final newer = const UpdateAssessmentService().undescribed(
-          versionCode: 44,
-        );
+        final newer = assessmentFor(44);
         final gates = [Completer<void>(), Completer<void>()];
         var refreshes = 0;
         backend.onResumeRefresh = (current) async {
@@ -1109,25 +1098,6 @@ void main() {
       expect(coordinator.state, isA<UpdateInstalling>());
     },
   );
-
-  clockedTest('damage that blocks nothing is reported beside the state, '
-      'and the reset clears it', () async {
-    repository.preferences = UpdatePreferences(
-      automaticChecks: false,
-      recoveryRequired: false,
-    );
-    backend.damaged = true;
-    backend.recovery = RecoveryOutcome(UpdateReadyToInstall(assessment));
-    backend.onCheck = (_) async => UpdateReadyToInstall(assessment);
-    await coordinator.start();
-    expect(coordinator.state, UpdateReadyToInstall(assessment));
-    expect(coordinator.snapshot.trustDamaged, isTrue);
-
-    await coordinator.resetTrustAndCheck();
-    expect(backend.resets, 1);
-    expect(coordinator.state, UpdateReadyToInstall(assessment));
-    expect(coordinator.snapshot.trustDamaged, isFalse);
-  });
 
   clockedTest('reset and check are one operation', () async {
     repository.preferences = UpdatePreferences(
