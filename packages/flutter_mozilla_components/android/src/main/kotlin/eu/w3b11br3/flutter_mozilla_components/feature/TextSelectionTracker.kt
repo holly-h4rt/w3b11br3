@@ -38,7 +38,7 @@ import eu.w3b11br3.flutter_mozilla_components.ext.EventSequence
  * started on the window — including the one `BasicSelectionActionDelegate`
  * starts via `Activity.startActionMode`.
  *
- * See https://github.com/FaFre/W3b11br3/issues/578.
+ * See https://github.com/holly-h4rt/w3b11br3/issues/578.
  */
 object TextSelectionTracker {
     /**

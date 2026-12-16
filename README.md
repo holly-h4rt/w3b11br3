@@ -7,17 +7,14 @@
 <p align="center"><strong>A private, personal web environment for Android.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/FaFre/W3b11br3/releases">
-    <img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/FaFre/W3b11br3">
+  <a href="https://github.com/holly-h4rt/w3b11br3/releases">
+    <img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/holly-h4rt/w3b11br3">
   </a>
   <a href="COPYING">
     <img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue">
   </a>
   <a href="https://hosted.weblate.org/engage/w3b11br3/">
     <img src="https://hosted.weblate.org/widget/w3b11br3/language-badge.svg?threshold=0" alt="Translation status">
-  </a>
-  <a href="https://liberapay.com/FaFre/donate">
-    <img alt="Liberapay patrons" src="https://img.shields.io/liberapay/patrons/FaFre">
   </a>
 </p>
 
@@ -118,12 +115,12 @@ W3b11br3 has no telemetry or crash reporting of its own, and Gecko's telemetry, 
 W3b11br3 requires Android 8.0 or newer. Android 13 or newer is recommended. On Android 12 and older, you may notice visual glitches.
 
 <p align="center">
-  <a href="https://github.com/FaFre/W3b11br3/releases">
+  <a href="https://github.com/holly-h4rt/w3b11br3/releases">
     <img height="90" alt="Get W3b11br3 from GitHub" src="https://docs.w3b11br3.eu/_images/badges/github.png">
   </a>
 </p>
 
-- **[GitHub Releases](https://github.com/FaFre/W3b11br3/releases)** - Direct downloads; [Obtainium](https://obtainium.imranr.dev/) can manage updates. Releases ship a single `arm64-v8a` APK per renderer; 32-bit (`armeabi-v7a`) and `x86_64` devices are not supported.
+- **[GitHub Releases](https://github.com/holly-h4rt/w3b11br3/releases)** - Direct downloads; [Obtainium](https://obtainium.imranr.dev/) can manage updates. Releases ship a single `arm64-v8a` APK per renderer; 32-bit (`armeabi-v7a`) and `x86_64` devices are not supported.
 
 <details>
 <summary>Verify your download</summary>
@@ -159,34 +156,11 @@ Have an idea, a question, or want to follow along? Join us:
 | 💡 | **[Feedback Platform](https://feedback.w3b11br3.eu/)** | Suggest and vote on features. |
 | 💬 | **[Matrix Chat](https://matrix.to/#/#w3b11br3:unredacted.org)** | Ask questions and talk with the community. |
 | 🐘 | **[Mastodon](https://fosstodon.org/@W3b11br3)** | Follow release announcements and project news. |
-| 🐛 | **[GitHub Issues](https://github.com/FaFre/W3b11br3/issues)** | Report reproducible bugs and follow development. |
+| 🐛 | **[GitHub Issues](https://github.com/holly-h4rt/w3b11br3/issues)** | Report reproducible bugs and follow development. |
 
 ## Support the Project
 
 - **[W3b11br3 Supporter](https://docs.w3b11br3.eu/supporter-subscription.html)** - Fund development and get access to W3b11br3 Search and encrypted sync for W3b11br3 settings. The browser and its built-in privacy controls remain free.
-- **[GitHub Sponsors](https://github.com/sponsors/FaFre)** - Sponsor development through GitHub.
-- **[Liberapay](https://liberapay.com/FaFre/donate)** - Make a recurring donation.
-- **[Ko-fi](https://ko-fi.com/FaFre)** - Make a one-time donation.
-
-<p align="center">
-  <a href="https://liberapay.com/FaFre/donate"><img alt="Donate with Liberapay" src="https://docs.w3b11br3.eu/_images/badges/liberapay.svg"></a>
-  <a href="https://ko-fi.com/FaFre"><img alt="Donate with Ko-fi" src="https://docs.w3b11br3.eu/_images/badges/kofi.svg"></a>
-  <a href="https://github.com/sponsors/FaFre"><img alt="Donate with GitHub Sponsors" src="https://docs.w3b11br3.eu/_images/badges/github_sponsors.svg"></a>
-  <a href="#monero"><img alt="Donate with Monero" src="https://docs.w3b11br3.eu/_images/badges/monero.svg"></a>
-  <a href="#litecoin"><img alt="Donate with Litecoin" src="https://docs.w3b11br3.eu/_images/badges/litecoin.svg"></a>
-</p>
-
-### Monero
-
-```text
-89rpdkq1XJYJYUshjF23YZhJdNEpghrQTXnz7vxnrLVHGrrqXTZ6BdKbqgyQnNZCkxTDA4RfhDsUcF6eHAAqco4WDQR2cZF
-```
-
-### Litecoin
-
-```text
-ltc1q0dtutc9zgkvffevwsz7s87379puk37hwn4un94
-```
 
 ## License
 

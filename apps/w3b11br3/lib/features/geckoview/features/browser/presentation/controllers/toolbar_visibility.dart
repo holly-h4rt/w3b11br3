@@ -57,7 +57,7 @@ class ToolbarVisibilityController extends _$ToolbarVisibilityController {
     // on `browser.sessionstore.interval` (10 s), so it lands up to ten seconds
     // after the navigation — by then the user is reading and has scrolled the
     // bar away, and showing it again reads as the bar popping up mid-scroll
-    // (https://github.com/FaFre/W3b11br3/issues/653). Loading start above
+    // (https://github.com/holly-h4rt/w3b11br3/issues/653). Loading start above
     // already covers navigations, as it does in Fenix.
 
     // Force-show when GeckoView requests toolbar expansion

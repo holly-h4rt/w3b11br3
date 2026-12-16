@@ -462,7 +462,7 @@ class MainActivity : FlutterFragmentActivity(), IntentReceiverHost {
      * (`BasicSelectionActionDelegate` → `Activity.startActionMode`). Reporting
      * it is what lets the touch pipeline tell a selection-handle drag apart
      * from a swipe. See [TextSelectionTracker] and
-     * https://github.com/FaFre/W3b11br3/issues/578.
+     * https://github.com/holly-h4rt/w3b11br3/issues/578.
      */
     override fun onActionModeStarted(mode: ActionMode?) {
         super.onActionModeStarted(mode)

@@ -40,8 +40,8 @@ from pathlib import Path
 PRODUCTION_FINGERPRINT = (
     "8f526e1e53d6bd4dfbf4f4b93c2a91ecb5cb8da5e14ad94c2570e1e3c713527f"
 )
-REPO_DOWNLOAD = "https://github.com/FaFre/W3b11br3/releases/download"
-REPO_TAG = "https://github.com/FaFre/W3b11br3/releases/tag"
+REPO_DOWNLOAD = "https://github.com/holly-h4rt/w3b11br3/releases/download"
+REPO_TAG = "https://github.com/holly-h4rt/w3b11br3/releases/tag"
 ABI_DIGITS = {"arm64-v8a": 3}
 # The catalogue the updates repository signs is per package (5.2).
 PACKAGE_IDS = {"stable": "eu.w3b11br3.gecko", "alpha": "eu.w3b11br3.gecko.alpha"}

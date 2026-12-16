@@ -1803,7 +1803,7 @@ class BrowserScreen extends HookConsumerWidget {
     // the view instead, which is what a plain `adjustResize` window would do
     // and what GeckoView's own keyboard handling (`onKeyboardHeight`, fed from
     // the window insets) expects. See
-    // https://github.com/FaFre/W3b11br3/issues/502.
+    // https://github.com/holly-h4rt/w3b11br3/issues/502.
     //
     // A sheet is excluded: it covers the page, so a keyboard opened for a field
     // *in the sheet* has nothing to make room for, and resizing the platform

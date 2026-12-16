@@ -368,7 +368,6 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Donate'**
-  String get about_donateTitle;
 
   /// Row in the About dialog that opens the online documentation.
   ///

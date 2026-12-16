@@ -38,7 +38,7 @@ part 'text_selection.g.dart';
 /// grace window after the toolbar disappears and again after a selection drag
 /// ends, covering a quick re-grab of a handle.
 ///
-/// See https://github.com/FaFre/W3b11br3/issues/578.
+/// See https://github.com/holly-h4rt/w3b11br3/issues/578.
 @Riverpod(keepAlive: true)
 class TextSelectionActive extends _$TextSelectionActive {
   @override

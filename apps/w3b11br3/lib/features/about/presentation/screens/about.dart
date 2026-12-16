@@ -87,24 +87,6 @@ class AboutDialogScreen extends HookConsumerWidget {
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: const Icon(MdiIcons.handHeart),
-          title: Text(l10n.about_donateTitle),
-          onTap: () async {
-            await ref
-                .read(tabRepositoryProvider.notifier)
-                .addTab(
-                  url: Uri.https('github.com').replace(path: 'FaFre/W3b11br3'),
-                  tabMode: TabMode.regular,
-                  selectTab: true,
-                );
-
-            if (context.mounted) {
-              const BrowserRoute().go(context);
-            }
-          },
-        ),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
           // ignore: deprecated_member_use
           leading: const Icon(Icons.book),
           title: Text(l10n.about_documentationTitle),
@@ -131,7 +113,7 @@ class AboutDialogScreen extends HookConsumerWidget {
             await ref
                 .read(tabRepositoryProvider.notifier)
                 .addTab(
-                  url: Uri.https('github.com').replace(path: 'FaFre/W3b11br3'),
+                  url: Uri.https('github.com').replace(path: 'holly-h4rt/w3b11br3'),
                   tabMode: TabMode.regular,
                   selectTab: true,
                 );

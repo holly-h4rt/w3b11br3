@@ -41,7 +41,7 @@ import kotlin.math.roundToInt
  * own intercept handling for the same event. Classifying there and latching the
  * verdict for the whole stroke is what makes the guard hold.
  *
- * See https://github.com/FaFre/W3b11br3/issues/356.
+ * See https://github.com/holly-h4rt/w3b11br3/issues/356.
  *
  * Derived from android-components `VerticalSwipeRefreshLayout` (MPL-2.0).
  */

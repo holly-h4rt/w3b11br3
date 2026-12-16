@@ -194,7 +194,7 @@ void main() {
           sequence: 43,
           notes: {
             'url':
-                url ?? 'https://github.com/FaFre/W3b11br3/releases/tag/v0.43.0',
+                url ?? 'https://github.com/holly-h4rt/w3b11br3/releases/tag/v0.43.0',
             'summary': summary,
           },
         );

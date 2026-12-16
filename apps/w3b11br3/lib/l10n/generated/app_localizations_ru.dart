@@ -181,8 +181,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get about_feedbackTitle => 'Обратная связь';
 
-  @override
-  String get about_donateTitle => 'Пожертвовать';
 
   @override
   String get about_documentationTitle => 'Документация';
