@@ -1746,10 +1746,10 @@ packages:
     dependency: transitive
     description:
       name: text_scroll
-      sha256: "164b49e6134fca874989213d4e7ba225e2c3f9e30d9e32f14d543b2fc55716a0"
+      sha256: "5902ba83fb8814d05aa2907b886cbbcb6f9a5cdbf074b7651797a3bf90fbe8c4"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.1"
+    version: "0.3.0"
   timeago:
     dependency: transitive
     description:
