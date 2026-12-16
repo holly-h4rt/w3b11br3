@@ -110,7 +110,7 @@ dependencies:
   socks5_proxy: ^2.1.2
   speech_to_text_dialog:
     path: ../../packages/speech_to_text_dialog
-  sqlite3: ^3.8.0
+  sqlite3: ^3.9.3
   supabase: ^2.16.6
   synchronized: ^3.5.0
   text_scroll: ^0.3.0
