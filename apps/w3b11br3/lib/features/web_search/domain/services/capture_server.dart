@@ -27,12 +27,18 @@ class RetryRequest {
 /// Every published capture gets a fresh random token — other apps binding
 /// to the same loopback cannot enumerate captures without guessing it.
 ///
-/// The server also serves a zero-JS "Capturing…" loader page at
-/// `/loader?tab=<tabId>&capture=<captureId>[&err=1]`. Sandbox tab navigation
-/// is redirected to this loader while the capture is in flight; a
-/// `meta http-equiv="refresh"` tag loops until the capture is ready, at which
-/// point the loader responds with a `Refresh: 0; url=<captureUrl>` header so
-/// GeckoView transitions to the real capture without JavaScript.
+/// The server also serves a "Capturing…" loader page at
+/// `/loader?tab=<tabId>&capture=<captureId>&k=<token>[&err=1]`. Sandbox tab
+/// navigation is redirected to this loader while the capture is in flight; its
+/// inline script long-polls `/loader/wait` until the capture is ready, then
+/// navigates to the capture URL.
+///
+/// Every `/loader*` endpoint requires the server-wide [loaderToken] in its `k`
+/// query parameter. Without it, any local app that learned a capture id could
+/// read the capture URL (and its per-capture secret) from `/loader/wait`, or
+/// trigger re-captures through `/loader/retry`. The token is only ever written
+/// into URLs the app hands to its own GeckoView, never into anything another
+/// app can read.
 class _CaptureEntry {
   _CaptureEntry({required this.token});
 
@@ -44,16 +50,26 @@ class _CaptureEntry {
 }
 
 class CaptureServer {
-  CaptureServer({required Directory storageDir}) : _storageDir = storageDir;
+  CaptureServer({required Directory storageDir})
+    : _storageDir = storageDir,
+      _loaderToken = _generateToken();
 
   final Directory _storageDir;
+
+  /// Shared secret the loader page presents on its `/loader*` requests.
+  ///
+  /// Regenerated with the server instance, so it lives no longer than the
+  /// process. It only protects the loopback endpoints from other apps: the
+  /// loader page receives it in its own URL, which never leaves the app.
+  final String _loaderToken;
+
   final Map<String, _CaptureEntry> _entriesById = {};
   final Set<String> _failedIds = {};
   // Completer per captureId, completed by publish()/markFailed() so loader
   // long-polls wake up immediately instead of busy-looping a 200ms poll.
   // Recreated after each completion so a subsequent retry can wait again.
   final Map<String, Completer<void>> _waiters = {};
-  final _random = Random.secure();
+  static final _random = Random.secure();
   final _retryController = StreamController<RetryRequest>.broadcast();
 
   HttpServer? _server;
@@ -71,6 +87,26 @@ class CaptureServer {
   }
 
   Stream<RetryRequest> get retryRequests => _retryController.stream;
+
+  /// The token the loader page presents on its `/loader*` requests. Exposed
+  /// for tests and for callers that need to assert a URL is loader-owned.
+  String get loaderToken => _loaderToken;
+
+  /// Constant-time comparison so a caller cannot learn the token byte by byte
+  /// from response timing.
+  static bool _tokenEquals(String expected, String? presented) {
+    if (presented == null || presented.length != expected.length) {
+      return false;
+    }
+    var diff = 0;
+    for (var i = 0; i < expected.length; i++) {
+      diff |= expected.codeUnitAt(i) ^ presented.codeUnitAt(i);
+    }
+    return diff == 0;
+  }
+
+  bool _hasLoaderToken(HttpRequest request) =>
+      _tokenEquals(_loaderToken, request.uri.queryParameters['k']);
 
   Future<HttpServer> _ensureStarted() async {
     final existing = _server;
@@ -242,6 +278,11 @@ class CaptureServer {
   }
 
   Future<void> _handleLoader(HttpRequest request) async {
+    if (!_hasLoaderToken(request)) {
+      await _emptyResponse(request, HttpStatus.forbidden);
+      return;
+    }
+
     final tabId = request.uri.queryParameters['tab'];
     final captureId = request.uri.queryParameters['capture'];
     final err = request.uri.queryParameters['err'] == '1';
@@ -273,6 +314,11 @@ class CaptureServer {
   /// [publish]/[markFailed]; the older revision busy-polled `isReady` every
   /// 200ms which burned CPU on long captures.
   Future<void> _handleLoaderWait(HttpRequest request) async {
+    if (!_hasLoaderToken(request)) {
+      await _emptyResponse(request, HttpStatus.forbidden);
+      return;
+    }
+
     final captureId = request.uri.queryParameters['capture'];
     if (captureId == null || !_captureIdPattern.hasMatch(captureId)) {
       await _emptyResponse(request, HttpStatus.badRequest);
@@ -327,6 +373,11 @@ class CaptureServer {
   }
 
   Future<void> _handleRetry(HttpRequest request) async {
+    if (!_hasLoaderToken(request)) {
+      await _emptyResponse(request, HttpStatus.forbidden);
+      return;
+    }
+
     final tabId = request.uri.queryParameters['tab'];
     final captureId = request.uri.queryParameters['capture'];
     if (tabId == null ||
@@ -357,13 +408,14 @@ class CaptureServer {
       ..set('Content-Security-Policy', _loaderCsp);
     final tabIdJson = jsonEncode(tabId);
     final captureIdJson = jsonEncode(captureId);
+    final loaderTokenJson = jsonEncode(_loaderToken);
     final html =
         '''
 <!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Capturing…</title><style>$_loaderStyles</style>
 </head><body>$body
-<script>window.__TAB_ID__=$tabIdJson;window.__CAPTURE_ID__=$captureIdJson;</script>
+<script>window.__TAB_ID__=$tabIdJson;window.__CAPTURE_ID__=$captureIdJson;window.__LOADER_TOKEN__=$loaderTokenJson;</script>
 <script>$_loaderScript</script>
 </body></html>''';
     request.response.write(html);
@@ -426,6 +478,7 @@ class CaptureServer {
       queryParameters: {
         'tab': tabId,
         'capture': captureId,
+        'k': _loaderToken,
         if (error) 'err': '1',
       },
     );
@@ -481,7 +534,7 @@ class CaptureServer {
     );
   }
 
-  String _generateToken() {
+  static String _generateToken() {
     final bytes = List<int>.generate(24, (_) => _random.nextInt(256));
     return base64Url.encode(bytes).replaceAll('=', '');
   }
@@ -545,6 +598,7 @@ p{margin:0;color:#9aa1a8;font-size:14px;line-height:1.5}
   var retryBtn=document.getElementById('retry');
   var tabId=window.__TAB_ID__;
   var captureId=window.__CAPTURE_ID__;
+  var token=window.__LOADER_TOKEN__;
   var MAX_NET_ERRORS=15;
   var netErrors=0;
   function showError(){
@@ -559,7 +613,8 @@ p{margin:0;color:#9aa1a8;font-size:14px;line-height:1.5}
   async function poll(){
     try{
       var r=await fetch('/loader/wait?tab='+encodeURIComponent(tabId)+
-        '&capture='+encodeURIComponent(captureId),{cache:'no-store'});
+        '&capture='+encodeURIComponent(captureId)+
+        '&k='+encodeURIComponent(token),{cache:'no-store'});
       if(!r.ok){
         if(++netErrors>=MAX_NET_ERRORS){showError();return}
         await new Promise(function(res){setTimeout(res,2000)});return poll();
@@ -580,7 +635,8 @@ p{margin:0;color:#9aa1a8;font-size:14px;line-height:1.5}
     retryBtn.addEventListener('click',function(){
       showPending();
       fetch('/loader/retry?tab='+encodeURIComponent(tabId)+
-        '&capture='+encodeURIComponent(captureId),
+        '&capture='+encodeURIComponent(captureId)+
+        '&k='+encodeURIComponent(token),
         {method:'POST',cache:'no-store'}).catch(function(){});
       poll();
     });
