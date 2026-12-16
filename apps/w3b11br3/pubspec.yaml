@@ -75,7 +75,7 @@ dependencies:
   pretty_qr_code: ^3.6.0
   privacypass_client:
     git:
-      url: https://gitlab.com/w3b11br3/search_client.git
+      url: https://gitlab.com/weblibre/search_client.git
       ref: a0e4afe03a24b5f0f7ecd3b24317072e8ee00bbd
       path: packages/privacypass_client
   qr_code_scanner_plus: ^2.3.2
@@ -88,12 +88,12 @@ dependencies:
   saf_util: ^3.1.1
   search_client:
     git:
-      url: https://gitlab.com/w3b11br3/search_client.git
+      url: https://gitlab.com/weblibre/search_client.git
       ref: a0e4afe03a24b5f0f7ecd3b24317072e8ee00bbd
       path: packages/search_client
   search_protocol:
     git:
-      url: https://gitlab.com/w3b11br3/search_client.git
+      url: https://gitlab.com/weblibre/search_client.git
       ref: a0e4afe03a24b5f0f7ecd3b24317072e8ee00bbd
       path: packages/search_protocol
   secure_archive:
