@@ -53,7 +53,7 @@ Map<String, Object?> realRelease(int sequence) {
     if (target['abi'] == 'arm64-v8a' && target['renderer'] == 'skia') {
       target['artifact'] = {
         'url':
-            'https://github.com/FaFre/W3b11br3/releases/download/v$sequence/app-stable-arm64-v8a-release.apk',
+            'https://github.com/holly-h4rt/w3b11br3/releases/download/v$sequence/app-stable-arm64-v8a-release.apk',
         'byteLength': apkBytes.length,
         'sha256': apkSha,
       };
@@ -767,7 +767,7 @@ void main() {
       final artifact = target['artifact'] as Map<String, Object?>?;
       if (artifact?['sha256'] == apkSha) {
         artifact!['url'] =
-            'https://github.com/FaFre/W3b11br3/releases/download/v43/renamed.apk';
+            'https://github.com/holly-h4rt/w3b11br3/releases/download/v43/renamed.apk';
       }
     }
     await publish(revision: 2, releases: [moved]);

@@ -68,7 +68,7 @@ Stream<double> iconCacheSizeMegabytes(Ref ref) {
 /// Riverpod subscribe while the provider is being built; readers treat "no
 /// value yet" as "nothing has changed since I started looking".
 ///
-/// See https://github.com/FaFre/W3b11br3/issues/599.
+/// See https://github.com/holly-h4rt/w3b11br3/issues/599.
 @Riverpod()
 Stream<int> iconCacheRevision(Ref ref, String origin) {
   final repository = ref.watch(cacheRepositoryProvider.notifier);

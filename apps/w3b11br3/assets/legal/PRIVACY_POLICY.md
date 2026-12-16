@@ -277,7 +277,7 @@ W3b11br3 includes or interoperates with third-party and open source components. 
 
 W3b11br3 is open source. Its source code is publicly available to support transparency and independent review:
 
-Source code: https://github.com/FaFre/W3b11br3
+Source code: https://github.com/holly-h4rt/w3b11br3
 
 ---
 

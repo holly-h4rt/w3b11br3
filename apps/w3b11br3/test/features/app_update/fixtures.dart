@@ -129,7 +129,7 @@ Map<String, Object?> releaseJson({
             'minSdk': minSdk,
             'artifact': {
               'url':
-                  'https://github.com/FaFre/W3b11br3/releases/download/v$version/app-$track-$abi-release.apk',
+                  'https://github.com/holly-h4rt/w3b11br3/releases/download/v$version/app-$track-$abi-release.apk',
               'byteLength': 1000 + sequence,
               'sha256': _sha(
                 sequence * 100 + digit + (renderer == 'impeller' ? 50 : 0),

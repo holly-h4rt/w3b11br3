@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "about_copyright": "Copyright © Fabian Freund, 2024-2026",
   "@about_copyright": {
     "description": "Copyright line in the About dialog. Keep the name and years unchanged."
@@ -16,10 +15,6 @@
   "about_feedbackTitle": "Feedback",
   "@about_feedbackTitle": {
     "description": "Row in the About dialog that opens the page for sending feedback or reporting issues."
-  },
-  "about_donateTitle": "Donate",
-  "@about_donateTitle": {
-    "description": "Row in the About dialog that opens the page for donating to the project."
   },
   "about_documentationTitle": "Documentation",
   "@about_documentationTitle": {

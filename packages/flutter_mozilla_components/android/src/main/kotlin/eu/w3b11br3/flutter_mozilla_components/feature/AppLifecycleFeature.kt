@@ -44,7 +44,7 @@ import mozilla.components.support.base.log.logger.Logger
  * matter, and one call covers however many process switches happened while the
  * tab was in the foreground.
  *
- * See https://github.com/FaFre/W3b11br3/issues/495.
+ * See https://github.com/holly-h4rt/w3b11br3/issues/495.
  */
 object AppLifecycleFeature : DefaultLifecycleObserver {
     private val logger = Logger("AppLifecycleFeature")

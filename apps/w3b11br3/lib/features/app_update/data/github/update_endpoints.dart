@@ -34,13 +34,13 @@ class UpdateEndpoints {
   static const production = UpdateEndpoints(
     catalogueHost: 'updates.w3b11br3.eu',
     artifactHost: 'github.com',
-    artifactPathPrefix: '/FaFre/W3b11br3/releases/download/',
+    artifactPathPrefix: '/holly-h4rt/w3b11br3/releases/download/',
     // GitHub's release asset hosts. Confirm against real responses (Phase 4).
     artifactRedirectHosts: {
       'objects.githubusercontent.com',
       'release-assets.githubusercontent.com',
     },
-    releaseNotesPrefix: 'https://github.com/FaFre/W3b11br3/releases/tag/',
+    releaseNotesPrefix: 'https://github.com/holly-h4rt/w3b11br3/releases/tag/',
   );
 
   final String catalogueHost;

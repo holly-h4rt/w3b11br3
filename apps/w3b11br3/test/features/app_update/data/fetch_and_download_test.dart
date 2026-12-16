@@ -37,7 +37,7 @@ Matcher failsWith(UpdateFailureKind kind) =>
     throwsA(isA<UpdateFailure>().having((f) => f.kind, 'kind', kind));
 
 final artifactUrl = Uri.parse(
-  'https://github.com/FaFre/W3b11br3/releases/download/v0.43.0/app-stable-arm64-v8a-release.apk',
+  'https://github.com/holly-h4rt/w3b11br3/releases/download/v0.43.0/app-stable-arm64-v8a-release.apk',
 );
 
 void main() {

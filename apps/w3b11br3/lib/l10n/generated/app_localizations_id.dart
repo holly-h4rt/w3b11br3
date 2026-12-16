@@ -172,8 +172,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get about_feedbackTitle => 'Masukan';
 
-  @override
-  String get about_donateTitle => 'Donasi';
 
   @override
   String get about_documentationTitle => 'Dokumentasi';

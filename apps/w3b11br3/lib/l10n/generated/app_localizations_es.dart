@@ -172,8 +172,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get about_feedbackTitle => 'Comentarios';
 
-  @override
-  String get about_donateTitle => 'Donar';
 
   @override
   String get about_documentationTitle => 'Documentación';

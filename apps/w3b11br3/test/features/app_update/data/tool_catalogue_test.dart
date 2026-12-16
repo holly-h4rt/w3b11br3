@@ -32,14 +32,14 @@ import 'package:w3b11br3/features/app_update/domain/services/artifact_selector.d
 import '../fixtures.dart';
 
 /// Catalogues produced by the updates repository's
-/// `tools/update_catalogue.py` (FaFre/w3b11br3-updates), signed with a test
+/// `tools/update_catalogue.py` (holly-h4rt/w3b11br3-updates), signed with a test
 /// key, so the app and the tool are checked against each other (plan 9.2).
 /// Regenerate them with the tool when its output format changes.
 const _fixtures = 'test/features/app_update/data/fixtures/tool';
 
 final _toolTestKey = TrustedMetadataKey(
   keyId: 'wl-meta-test',
-  ed25519PublicKeyBase64: 'Fo1XsHeDlZnC6jMUYkdPcSA60zOnQov466uEvBwVkX4=',
+  ed25519PublicKeyBase64: 'xdzJVL0yObGKog55eNWwHTClSN+Ha9rMvwK1+1vZmTc=',
 );
 
 Future<AcceptedCatalogue> _read(
@@ -69,7 +69,7 @@ void main() {
     expect(newest.targets, hasLength(7));
     expect(
       newest.releaseNotes.url,
-      Uri.parse('https://github.com/FaFre/W3b11br3/releases/tag/v0.50.0'),
+      Uri.parse('https://github.com/holly-h4rt/w3b11br3/releases/tag/v0.50.0'),
     );
     expect(newest.releaseNotes.summary, {
       'en': '- New layout editor\n- Fixes',
@@ -90,7 +90,7 @@ void main() {
     final target = (selection as TargetSelected).target;
     expect(target.id, 'v0.50.0/github/stable/skia/arm64-v8a');
     expect(target.versionCode, 473);
-    expect(target.artifact!.url.path, startsWith('/FaFre/W3b11br3/'));
+    expect(target.artifact!.url.path, startsWith('/holly-h4rt/w3b11br3/'));
 
     // And it is fresh for a build made before it was issued.
     expect(

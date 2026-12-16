@@ -17480,7 +17480,7 @@ class GeckoGestureEvents(private val binaryMessenger: BinaryMessenger, private v
    * dragging one produces an ordinary touch stream that the toolbar auto-hide
    * accumulator would otherwise read as a swipe. Consumers latch this flag on
    * pointer-down and ignore the stream for its duration. See
-   * https://github.com/FaFre/W3b11br3/issues/578.
+   * https://github.com/holly-h4rt/w3b11br3/issues/578.
    *
    * [sequence] Event sequence number for ordering.
    * [active] Whether a text selection is currently on screen.

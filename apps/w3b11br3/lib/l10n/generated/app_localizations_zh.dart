@@ -158,8 +158,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get about_feedbackTitle => '反馈';
 
-  @override
-  String get about_donateTitle => '捐赠';
 
   @override
   String get about_documentationTitle => '文档';
