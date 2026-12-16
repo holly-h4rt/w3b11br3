@@ -1,8 +1,8 @@
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
- * This file is part of WebLibre
- * (see https://weblibre.eu).
+ * This file is part of W3b11br3
+ * (see https://w3b11br3.eu).
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as
@@ -28,9 +28,9 @@ import 'package:pigeon/pigeon.dart';
     dartOut: 'lib/src/pigeons/speech_to_text.g.dart',
     dartOptions: DartOptions(),
     kotlinOut:
-        'android/src/main/kotlin/eu/weblibre/speech_to_text_dialog/pigeons/SpeechToText.g.kt',
+        'android/src/main/kotlin/eu/w3b11br3/speech_to_text_dialog/pigeons/SpeechToText.g.kt',
     kotlinOptions: KotlinOptions(
-      package: 'eu.weblibre.speech_to_text_dialog.pigeons',
+      package: 'eu.w3b11br3.speech_to_text_dialog.pigeons',
     ),
     dartPackageName: 'speech_to_text_dialog',
   ),

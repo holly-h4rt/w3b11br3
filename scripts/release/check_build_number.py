@@ -23,7 +23,7 @@ import re
 import subprocess
 import sys
 
-PUBSPEC = "apps/weblibre/pubspec.yaml"
+PUBSPEC = "apps/w3b11br3/pubspec.yaml"
 VERSION = re.compile(r"^version:\s*\S+\+(\d+)\s*$", re.MULTILINE)
 
 

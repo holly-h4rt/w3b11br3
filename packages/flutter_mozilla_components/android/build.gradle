@@ -1,4 +1,4 @@
-group = "eu.weblibre.flutter_mozilla_components"
+group = "eu.w3b11br3.flutter_mozilla_components"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -42,7 +42,7 @@ apply plugin: "com.android.library"
 
 android {
     if (project.android.hasProperty("namespace")) {
-        namespace = "eu.weblibre.flutter_mozilla_components"
+        namespace = "eu.w3b11br3.flutter_mozilla_components"
     }
 
     compileSdk = 37
@@ -126,10 +126,10 @@ dependencies {
     implementation "org.mozilla.components:concept-toolbar:$mozillaComponentsVersion"
     implementation "org.mozilla.components:concept-awesomebar:$mozillaComponentsVersion"
     implementation "org.mozilla.components:browser-engine-gecko:$mozillaComponentsVersion"
-    // WebLibre's GeckoView rebuilt with the service worker window context,
+    // W3b11br3's GeckoView rebuilt with the service worker window context,
     // notification posting (E12) and lazy listener handoff patches. The last
     // keeps a built-in extension's native connect from being dropped at
-    // startup (gecko-weblibre-lazy-listener-handoff.patch, not upstream yet).
+    // startup (gecko-w3b11br3-lazy-listener-handoff.patch, not upstream yet).
     // AC pins its own build with `requires`, so this higher build wins; drop
     // it once AC is published against a GeckoView that has the patches.
     implementation "org.mozilla.geckoview:geckoview-omni:160.0.20261122064810"

@@ -1,6 +1,6 @@
 # flutter_singbox_proxy
 
-Android sing-box proxy runtime plugin for WebLibre.
+Android sing-box proxy runtime plugin for W3b11br3.
 
 The public API is Pigeon-based and intentionally uses a generic JSON profile
 boundary. Flutter can add strongly typed editors over time while the native API
@@ -13,7 +13,7 @@ Current state:
 - Returns runtime endpoint metadata for Gecko container proxy integration.
 - Exposes status/log callbacks.
 - Starts libbox via reflection against the `io.nekohasekai.libbox.*` classes
-  shipped in the combined WebLibre gomobile AAR.
+  shipped in the combined W3b11br3 gomobile AAR.
 
 ## Building the Android gomobile runtime
 
@@ -27,7 +27,7 @@ melos run build-go-runtime --no-select
 
 By default the script looks for sibling `../sing-box` and `../IPtProxy`
 checkouts relative to this repository. It writes
-`native/go_mobile_runtime/build/weblibre-go.aar`; Gradle requires that AAR
+`native/go_mobile_runtime/build/w3b11br3-go.aar`; Gradle requires that AAR
 before compiling this plugin.
 
 For F-Droid metadata, call the package-local prebuild script:

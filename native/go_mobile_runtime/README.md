@@ -1,9 +1,9 @@
 # Go Mobile Runtime
 
-This directory builds the single Android `gomobile` AAR used by WebLibre.
+This directory builds the single Android `gomobile` AAR used by W3b11br3.
 
 `gomobile` does not support multiple Go mobile AARs in one Android app because
-the generated Go runtime/JNI symbols collide. WebLibre therefore binds sing-box
+the generated Go runtime/JNI symbols collide. W3b11br3 therefore binds sing-box
 `libbox` and IPtProxy in one `gomobile bind` invocation.
 
 Pinned inputs are defined in `pins.env`:
@@ -41,7 +41,7 @@ native/go_mobile_runtime/scripts/build-android.sh \
   --iptproxy-source /path/to/IPtProxy
 ```
 
-The output AAR is written to `native/go_mobile_runtime/build/weblibre-go.aar`.
+The output AAR is written to `native/go_mobile_runtime/build/w3b11br3-go.aar`.
 
 The build stamps `SING_BOX_TAG` into sing-box's `constant.Version` (as sing-box's
 own Makefile does), which the About dialog shows. An AAR built before that stamp
@@ -49,7 +49,7 @@ reports `unknown`, and the dialog shows "N/A" for sing-box until it is rebuilt.
 
 GitHub release builds clone the pinned sources from `pins.env` and run the same
 Melos command before building the Flutter APK/AAB artifacts. The app Gradle
-build and CI native runtime build both read `weblibre.ndkVersion` from
-`apps/weblibre/android/gradle.properties`; it is currently Android NDK r29
+build and CI native runtime build both read `w3b11br3.ndkVersion` from
+`apps/w3b11br3/android/gradle.properties`; it is currently Android NDK r29
 (`29.0.14206865`), as required by the Mozilla 152 toolchain. The same NDK is
 used for the source-built `cronet-go` library and the combined gomobile AAR.

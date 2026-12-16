@@ -9,9 +9,9 @@ REPO_ROOT="$(cd "$RUNTIME_DIR/../.." && pwd -P)"
 # shellcheck source=../pins.env
 source "$RUNTIME_DIR/pins.env"
 
-GRADLE_PROPERTIES="$REPO_ROOT/apps/weblibre/android/gradle.properties"
+GRADLE_PROPERTIES="$REPO_ROOT/apps/w3b11br3/android/gradle.properties"
 DEFAULT_ANDROID_NDK_VERSION="$(
-  sed -n 's/^weblibre\.ndkVersion[[:space:]]*=[[:space:]]*//p' "$GRADLE_PROPERTIES"
+  sed -n 's/^w3b11br3\.ndkVersion[[:space:]]*=[[:space:]]*//p' "$GRADLE_PROPERTIES"
 )"
 
 DEFAULT_SING_BOX_SOURCE="$(cd "$REPO_ROOT/.." && pwd -P)/sing-box"
@@ -20,7 +20,7 @@ DEFAULT_IPTPROXY_SOURCE="$(cd "$REPO_ROOT/.." && pwd -P)/IPtProxy"
 SING_BOX_SOURCE="${SING_BOX_SOURCE:-$DEFAULT_SING_BOX_SOURCE}"
 IPTPROXY_SOURCE="${IPTPROXY_SOURCE:-$DEFAULT_IPTPROXY_SOURCE}"
 DNSTT_SOURCE="${DNSTT_SOURCE:-$IPTPROXY_SOURCE/dnstt}"
-OUTPUT_AAR="${OUTPUT_AAR:-$RUNTIME_DIR/build/weblibre-go.aar}"
+OUTPUT_AAR="${OUTPUT_AAR:-$RUNTIME_DIR/build/w3b11br3-go.aar}"
 TARGET="${TARGET:-android/arm64}"
 ANDROID_API="${ANDROID_API:-24}"
 ANDROID_NDK_VERSION="${ANDROID_NDK_VERSION:-$DEFAULT_ANDROID_NDK_VERSION}"
@@ -35,13 +35,13 @@ usage() {
   cat <<'EOF'
 Usage: build-android.sh [options]
 
-Build the combined WebLibre gomobile Android AAR containing sing-box libbox and IPtProxy.
+Build the combined W3b11br3 gomobile Android AAR containing sing-box libbox and IPtProxy.
 
 Options:
   --sing-box-source PATH      sing-box checkout (default: ../sing-box)
   --iptproxy-source PATH      IPtProxy checkout (default: ../IPtProxy)
   --dnstt-source PATH         dnstt checkout (default: <IPtProxy>/dnstt)
-  --output PATH               destination AAR (default: native/go_mobile_runtime/build/weblibre-go.aar)
+  --output PATH               destination AAR (default: native/go_mobile_runtime/build/w3b11br3-go.aar)
   --target TARGET             gomobile target, e.g. android/arm64 (default: android/arm64)
   --android-api API           Android API level for gomobile bind (default: 24)
   --tags TAGS                 comma-separated Go build tags
@@ -199,7 +199,7 @@ if ! command -v go >/dev/null 2>&1; then
 fi
 
 if [[ -z "$ANDROID_NDK_VERSION" ]]; then
-  echo "Missing weblibre.ndkVersion in $GRADLE_PROPERTIES." >&2
+  echo "Missing w3b11br3.ndkVersion in $GRADLE_PROPERTIES." >&2
   exit 1
 fi
 
@@ -273,7 +273,7 @@ rm -rf "$WORK_DIR"
 mkdir -p "$WORK_DIR" "$(dirname "$OUTPUT_AAR")"
 
 cat > "$WORK_DIR/go.mod" <<EOF
-module eu.weblibre.go_mobile_runtime
+module eu.w3b11br3.go_mobile_runtime
 
 go 1.26.10
 

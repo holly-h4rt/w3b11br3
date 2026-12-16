@@ -1,8 +1,8 @@
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
- * This file is part of WebLibre
- * (see https://weblibre.eu).
+ * This file is part of W3b11br3
+ * (see https://w3b11br3.eu).
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as
@@ -42,9 +42,9 @@ class Intent {
     dartOut: 'lib/src/pigeons/intent.g.dart',
     dartOptions: DartOptions(),
     kotlinOut:
-        'android/src/main/kotlin/eu/weblibre/simple_intent_receiver/pigeons/Intent.g.kt',
+        'android/src/main/kotlin/eu/w3b11br3/simple_intent_receiver/pigeons/Intent.g.kt',
     kotlinOptions: KotlinOptions(
-      package: 'eu.weblibre.simple_intent_receiver.pigeons',
+      package: 'eu.w3b11br3.simple_intent_receiver.pigeons',
     ),
     dartPackageName: 'simple_intent_receiver',
   ),
@@ -123,7 +123,7 @@ abstract class IntentGatekeeperHostApi {
   String? resolvePackageLabel(String packageName);
 
   /// Returns the list of packages for which the user tapped "Always allow"
-  /// via a blocked-intent notification while WebLibre was not running.
+  /// via a blocked-intent notification while W3b11br3 was not running.
   /// Callers must acknowledge persisted packages via
   /// [ackPendingAlwaysAllows] after Flutter settings were updated
   /// successfully.

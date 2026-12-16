@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "browser_specific_settings": {
     "gecko": {
-      "id": "browser_extension@weblibre.eu"
+      "id": "browser_extension@w3b11br3.eu"
     }
   },
   "name": "Misc extensions",

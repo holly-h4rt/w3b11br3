@@ -1,8 +1,8 @@
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
- * This file is part of WebLibre
- * (see https://weblibre.eu).
+ * This file is part of W3b11br3
+ * (see https://w3b11br3.eu).
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as
@@ -31,9 +31,9 @@ class LocalizedResult {
     dartOut: 'lib/src/pigeons/locales.g.dart',
     dartOptions: DartOptions(),
     kotlinOut:
-        'android/src/main/kotlin/eu/weblibre/locale_resolver/pigeons/Locales.g.kt',
+        'android/src/main/kotlin/eu/w3b11br3/locale_resolver/pigeons/Locales.g.kt',
     kotlinOptions: KotlinOptions(
-      package: 'eu.weblibre.locale_resolver.pigeons',
+      package: 'eu.w3b11br3.locale_resolver.pigeons',
     ),
     dartPackageName: 'locale_resolver',
   ),

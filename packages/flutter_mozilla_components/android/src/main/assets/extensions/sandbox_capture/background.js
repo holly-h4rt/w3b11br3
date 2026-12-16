@@ -1,4 +1,4 @@
-// WebLibre sandbox capture subresource firewall.
+// W3b11br3 sandbox capture subresource firewall.
 //
 // Cancels any request issued from a document served by the local capture
 // server (http://127.0.0.1:*/captures/* or /loader*) unless the request

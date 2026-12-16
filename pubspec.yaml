@@ -1,9 +1,9 @@
-name: weblibre_project
+name: w3b11br3_project
 
 environment:
   sdk: '>=3.8.0 <4.0.0'
 workspace:
-  - apps/weblibre/
+  - apps/w3b11br3/
   - packages/flutter_mozilla_components
   - packages/flutter_mozilla_components/example
   - packages/flutter_tor
@@ -20,7 +20,7 @@ dev_dependencies:
   melos: ^7.8.1
 
 melos:
-  name: weblibre_project
+  name: w3b11br3_project
 
   command:
     bootstrap:
@@ -83,7 +83,7 @@ melos:
       run: |
         set -e
         python3 scripts/merge_l10n_arb.py
-        cd apps/weblibre
+        cd apps/w3b11br3
         flutter gen-l10n
     format:
       description: Format all Dart files in the workspace
@@ -118,11 +118,11 @@ melos:
         # the one sanctioned gradle invocation. It needs a configured Android
         # project, which `flutter build`/`flutter run` produces — run one first
         # on a clean checkout.
-        cd apps/weblibre/android
+        cd apps/w3b11br3/android
         # --continue: a failure in one module would otherwise stop the modules
         # after it from running at all, which hides everything behind the first
         # break. Read the XML reports under
-        # apps/weblibre/build/<module>/test-results/, not just the exit status.
+        # apps/w3b11br3/build/<module>/test-results/, not just the exit status.
         ./gradlew --continue \
           :flutter_mozilla_components:testDebugUnitTest \
           :flutter_singbox_proxy:testDebugUnitTest \
@@ -133,29 +133,29 @@ melos:
       description: Build the GitHub stable release APK (arm64-v8a only) with the Skia renderer
       run: |
         set -e
-        cd apps/weblibre
+        cd apps/w3b11br3
         flutter build apk --release --flavor githubStable --target-platform android-arm64 --split-per-abi --no-tree-shake-icons
     build-browser-impeller:
       description: Build the stable comparison APK (arm64-v8a only) with Impeller enabled
       run: |
         set -e
-        cd apps/weblibre
+        cd apps/w3b11br3
         flutter build apk --release --flavor githubStableImpeller --target-platform android-arm64 --split-per-abi --no-tree-shake-icons
     build-browser-alpha:
       description: Build the alpha release APK (arm64-v8a only) with the Skia renderer
       run: |
         set -e
-        cd apps/weblibre
+        cd apps/w3b11br3
         flutter build apk --release --flavor githubAlpha --target-platform android-arm64 --split-per-abi --no-tree-shake-icons
     build-browser-alpha-impeller:
       description: Build the alpha comparison APK (arm64-v8a only) with Impeller enabled
       run: |
         set -e
-        cd apps/weblibre
+        cd apps/w3b11br3
         flutter build apk --release --flavor githubAlphaImpeller --target-platform android-arm64 --split-per-abi --no-tree-shake-icons
     build-bundle-play:
       description: Build the Google Play App Bundle (playStable, Skia, arm64-v8a only)
       run: |
         set -e
-        cd apps/weblibre
+        cd apps/w3b11br3
         flutter build appbundle --release --flavor playStable --target-platform android-arm64 --no-tree-shake-icons

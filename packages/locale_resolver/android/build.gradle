@@ -1,4 +1,4 @@
-group = "eu.weblibre.locale_resolver"
+group = "eu.w3b11br3.locale_resolver"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -22,7 +22,7 @@ allprojects {
 apply plugin: "com.android.library"
 
 android {
-    namespace = "eu.weblibre.locale_resolver"
+    namespace = "eu.w3b11br3.locale_resolver"
 
     compileSdk = 37
 

@@ -24,7 +24,7 @@ class GeckoView extends StatefulWidget {
   /// offstage. Every attach attempt is therefore driven by this stream rather
   /// than by a single burst of retries after creation, which would otherwise
   /// expire while the container is still unreachable and never run again.
-  /// See https://github.com/FaFre/WebLibre/issues/557.
+  /// See https://github.com/FaFre/W3b11br3/issues/557.
   final Stream<bool> viewReadyEvents;
 
   /// Whether an ancestor is currently painting this view.
@@ -59,11 +59,11 @@ class GeckoView extends StatefulWidget {
 
 class _GeckoViewState extends State<GeckoView> {
   static const platform = MethodChannel(
-    'eu.weblibre.flutter_mozilla_components/trim_memory',
+    'eu.w3b11br3.flutter_mozilla_components/trim_memory',
   );
 
   static const _engineView = MethodChannel(
-    'eu.weblibre.flutter_mozilla_components/engine_view',
+    'eu.w3b11br3.flutter_mozilla_components/engine_view',
   );
 
   final browserService = GeckoBrowserService();
@@ -270,13 +270,13 @@ class _GeckoViewState extends State<GeckoView> {
       focusNode: _pageFocus,
       onFocusChange: (focused) => unawaited(_restoreEngineViewFocus(focused)),
       child: PlatformViewLink(
-        viewType: 'eu.weblibre/gecko',
+        viewType: 'eu.w3b11br3/gecko',
         surfaceFactory: (context, controller) =>
             PointerInputSurface(controller: controller),
         onCreatePlatformView: (PlatformViewCreationParams params) {
           return PlatformViewsService.initExpensiveAndroidView(
               id: params.id,
-              viewType: 'eu.weblibre/gecko',
+              viewType: 'eu.w3b11br3/gecko',
               layoutDirection: TextDirection.ltr,
               creationParams: {},
               creationParamsCodec: const StandardMessageCodec(),
