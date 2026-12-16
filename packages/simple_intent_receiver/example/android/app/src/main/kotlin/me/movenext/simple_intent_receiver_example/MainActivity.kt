@@ -1,8 +1,8 @@
 /*
  * Copyright (c) 2024-2025 Fabian Freund.
  *
- * This file is part of WebLibre
- * (see https://weblibre.eu).
+ * This file is part of W3b11br3
+ * (see https://w3b11br3.eu).
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as
@@ -17,7 +17,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
-package eu.weblibre.simple_intent_receiver_example
+package eu.w3b11br3.simple_intent_receiver_example
 
 import io.flutter.embedding.android.FlutterActivity
 

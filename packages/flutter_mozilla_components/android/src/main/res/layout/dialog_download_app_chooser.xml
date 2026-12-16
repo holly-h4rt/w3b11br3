@@ -73,7 +73,7 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="12dp"
         android:checked="false"
-        android:text="@string/weblibre_download_app_chooser_always_use"
+        android:text="@string/w3b11br3_download_app_chooser_always_use"
         android:textColor="?android:attr/textColorPrimary" />
 
 </LinearLayout>

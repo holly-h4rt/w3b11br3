@@ -1399,9 +1399,9 @@ class AddonCollection {
     dartOut: 'lib/src/pigeons/gecko.g.dart',
     dartOptions: DartOptions(),
     kotlinOut:
-        'android/src/main/kotlin/eu/weblibre/flutter_mozilla_components/pigeons/Gecko.g.kt',
+        'android/src/main/kotlin/eu/w3b11br3/flutter_mozilla_components/pigeons/Gecko.g.kt',
     kotlinOptions: KotlinOptions(
-      package: 'eu.weblibre.flutter_mozilla_components.pigeons',
+      package: 'eu.w3b11br3.flutter_mozilla_components.pigeons',
     ),
     dartPackageName: 'flutter_mozilla_components',
   ),
@@ -1657,7 +1657,7 @@ abstract class GeckoEngineSettingsApi {
   void setGlobalDesktopMode(bool enable, bool applyToExistingTabs);
 
   /// Sets whether the reader view dark color scheme should be rendered as pure
-  /// black (AMOLED). Mirrors WebLibre's "pure black" theme setting into
+  /// black (AMOLED). Mirrors W3b11br3's "pure black" theme setting into
   /// Mozilla's reader view extension. Persisted in SharedPreferences so a
   /// cold-started reader view resolves the right value before Flutter runs.
   void setReaderViewPureBlack(bool enabled);
@@ -1668,7 +1668,7 @@ abstract class GeckoEngineSettingsApi {
   /// made per tab rather than guessed from the visited URL.
   ///
   /// [excludedTabIds] are the tabs whose container has exclude-from-history on.
-  /// [knownTabIds] is every tab WebLibre has a row for: a tab outside this set is
+  /// [knownTabIds] is every tab W3b11br3 has a row for: a tab outside this set is
   /// one Dart hasn't seen yet (e.g. a `window.open` child), for which native
   /// falls back to inheriting the opener's exclusion. [excludedContextIds] are
   /// the Gecko contextual identities of excluded containers, used as a
@@ -1809,7 +1809,7 @@ abstract class GeckoRecentlyClosedTabsApi {
   void removeAllRecentlyClosedTabs();
 
   /// Keeps the tabs [ids] off the list when they are removed next, for tabs
-  /// WebLibre closes itself rather than the user. Call it before the removal.
+  /// W3b11br3 closes itself rather than the user. Call it before the removal.
   void keepOffRecentlyClosed(List<String> ids);
 }
 
@@ -2060,7 +2060,7 @@ class TabSleepResult {
 }
 
 /// Automatic tab sleep (5.9), built in Dart from the effective settings. Off
-/// unless [enabled]; evaluated only while WebLibre is in the foreground.
+/// unless [enabled]; evaluated only while W3b11br3 is in the foreground.
 class TabSleepPolicy {
   final bool enabled;
 
@@ -2089,7 +2089,7 @@ class TabSleepPolicy {
 }
 
 /// One container that freezes automatically after [afterMinutes] unused,
-/// counted while WebLibre is in the foreground (5.9). Native only detects
+/// counted while W3b11br3 is in the foreground (5.9). Native only detects
 /// that it is due and tells Dart (`onContainerFreezeDue`); only Dart's gated
 /// preflight starts the freeze (D21).
 class ContainerAutoFreeze {
@@ -2421,7 +2421,7 @@ abstract class GeckoTabLifecycleApi {
   /// process-wide). Seeds the membership gate (5.7).
   LifecycleSnapshot getLifecycleSnapshot();
 
-  /// What "Open WebLibre to resume" in a web app or custom tab window of a
+  /// What "Open W3b11br3 to resume" in a web app or custom tab window of a
   /// frozen context (D18) left for the browser, taken once; null when
   /// nothing is waiting. Kept in the process, never on an intent, so no
   /// other app can choose the storage it names.
@@ -3353,16 +3353,16 @@ enum ClearDataType {
 }
 
 /// Native -> Dart history visit notifications. Fired from the tab-scoped history
-/// delegate on each recorded Mozilla Places visit so WebLibre can persist the one
+/// delegate on each recorded Mozilla Places visit so W3b11br3 can persist the one
 /// thing Places can't store: which container the visit belonged to. The visit
 /// itself (title, visit type, exact time) stays owned by Places.
 @FlutterApi()
 abstract class GeckoHistoryEvents {
   /// [tabId] is the session that produced the visit — the engine session's own
   /// history delegate reports it, so it is exact rather than inferred. Dart maps
-  /// the tab to its WebLibre container and writes the visit→container relation,
+  /// the tab to its W3b11br3 container and writes the visit→container relation,
   /// keyed on ([url], [visitTime]) to join back to the Places visit. A tab
-  /// WebLibre has no row for (custom tab, not yet synced) simply stays untagged.
+  /// W3b11br3 has no row for (custom tab, not yet synced) simply stays untagged.
   @asyncCallback
   void onVisitRecorded(String url, int visitTime, String tabId);
 }
@@ -4336,7 +4336,7 @@ class AppLinkResolutionResult {
 
 /// API for detecting and launching external applications that can handle URLs.
 ///
-/// WebLibre-owned resolution/launch surface (replaces the Mozilla AC use-case
+/// W3b11br3-owned resolution/launch surface (replaces the Mozilla AC use-case
 /// wrappers). Policy lives in Dart; this surface owns PackageManager resolution
 /// and Intent launch.
 @HostApi()
@@ -4729,7 +4729,7 @@ abstract class GeckoGestureEvents {
   /// dragging one produces an ordinary touch stream that the toolbar auto-hide
   /// accumulator would otherwise read as a swipe. Consumers latch this flag on
   /// pointer-down and ignore the stream for its duration. See
-  /// https://github.com/FaFre/WebLibre/issues/578.
+  /// https://github.com/FaFre/W3b11br3/issues/578.
   ///
   /// [sequence] Event sequence number for ordering.
   /// [active] Whether a text selection is currently on screen.

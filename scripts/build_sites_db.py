@@ -28,11 +28,11 @@ import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-RAW_DIR = REPO_ROOT / "apps" / "weblibre" / "assets" / "sites" / "raw"
+RAW_DIR = REPO_ROOT / "apps" / "w3b11br3" / "assets" / "sites" / "raw"
 DEFAULT_TRANCO = RAW_DIR / "tranco-top-1m.csv.zip"
 DEFAULT_BLOCKLIST = RAW_DIR / "stevenblack-gambling-porn.txt"
 DEFAULT_DISCONNECT = RAW_DIR / "disconnect-services.json"
-DEFAULT_OUTPUT = REPO_ROOT / "apps" / "weblibre" / "assets" / "sites" / "sites.db"
+DEFAULT_OUTPUT = REPO_ROOT / "apps" / "w3b11br3" / "assets" / "sites" / "sites.db"
 DEFAULT_TABLE = "sites"
 
 # How many top-ranked Tranco domains to consider before filtering. Filtering

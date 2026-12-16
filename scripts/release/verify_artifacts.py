@@ -10,7 +10,7 @@ the artifacts as they will be published, after re-signing:
 - the bundle (stable only): package, version code and version name from
   bundletool, the base module's build manifest (`distribution == play`), its
   signer;
-- the package is the track's (`eu.weblibre.gecko`, `.alpha`) and the version
+- the package is the track's (`eu.w3b11br3.gecko`, `.alpha`) and the version
   name is the tag's, both as the artifact declares them and in its build
   manifest;
 - exactly six GitHub APKs (two renderers times three ABIs), plus a Play bundle
@@ -46,16 +46,16 @@ from pathlib import Path
 PRODUCTION_FINGERPRINT = (
     "8f526e1e53d6bd4dfbf4f4b93c2a91ecb5cb8da5e14ad94c2570e1e3c713527f"
 )
-REPO_DOWNLOAD = "https://github.com/FaFre/WebLibre/releases/download"
-REPO_TAG = "https://github.com/FaFre/WebLibre/releases/tag"
+REPO_DOWNLOAD = "https://github.com/FaFre/W3b11br3/releases/download"
+REPO_TAG = "https://github.com/FaFre/W3b11br3/releases/tag"
 ABI_DIGITS = {"x86_64": 1, "armeabi-v7a": 2, "arm64-v8a": 3}
 # The catalogue the updates repository signs is per package (5.2).
-PACKAGE_IDS = {"stable": "eu.weblibre.gecko", "alpha": "eu.weblibre.gecko.alpha"}
+PACKAGE_IDS = {"stable": "eu.w3b11br3.gecko", "alpha": "eu.w3b11br3.gecko.alpha"}
 # Published names, unchanged by the distribution dimension (F4).
 APK_NAME = re.compile(
     r"^app-(?P<flavor>stable|stableImpeller|alpha|alphaImpeller)-(?P<abi>x86_64|armeabi-v7a|arm64-v8a)-release\.apk$"
 )
-MANIFEST_ENTRY = "assets/weblibre/build_manifest.json"
+MANIFEST_ENTRY = "assets/w3b11br3/build_manifest.json"
 ANDROID_NS = "http://schemas.android.com/apk/res/android"
 SHIPPED_LANGUAGES = {"en", "de", "es", "id", "ru", "zh"}
 MAX_SUMMARY_CHARS = 2000
@@ -344,7 +344,7 @@ def main() -> int:
                 if forbidden in xml:
                     fail(f"bundle: manifest contains {forbidden}")
             dex = dex_bytes(args.bundle, "base/dex/")
-            for forbidden in (b"Lcom/android/apksig/", b"Leu/weblibre/gecko/update/SessionInstaller;"):
+            for forbidden in (b"Lcom/android/apksig/", b"Leu/w3b11br3/gecko/update/SessionInstaller;"):
                 if forbidden in dex:
                     fail(f"bundle: dex contains {forbidden.decode()}")
             certs = run("keytool", "-printcert", "-jarfile", str(args.bundle))

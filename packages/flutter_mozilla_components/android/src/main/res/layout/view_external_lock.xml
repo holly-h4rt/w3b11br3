@@ -37,7 +37,7 @@
             android:layout_height="64dp"
             android:layout_marginBottom="16dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/weblibre_ic_lock"
+            android:src="@drawable/w3b11br3_ic_lock"
             app:tint="?attr/colorOnSurface" />
 
         <TextView
@@ -46,7 +46,7 @@
             android:layout_height="wrap_content"
             android:accessibilityHeading="true"
             android:gravity="center"
-            android:text="@string/weblibre_lock_title"
+            android:text="@string/w3b11br3_lock_title"
             android:textAppearance="?attr/textAppearanceHeadlineSmall"
             android:textColor="?attr/colorOnSurface" />
 
@@ -67,7 +67,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:hint="@string/weblibre_lock_password_label"
+            android:hint="@string/w3b11br3_lock_password_label"
             app:endIconMode="password_toggle"
             app:errorEnabled="true">
 
@@ -103,7 +103,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:minHeight="48dp"
-            android:text="@string/weblibre_lock_unlock" />
+            android:text="@string/w3b11br3_lock_unlock" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/lock_close"
@@ -112,7 +112,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:minHeight="48dp"
-            android:text="@string/weblibre_lock_close" />
+            android:text="@string/w3b11br3_lock_close" />
 
     </LinearLayout>
 

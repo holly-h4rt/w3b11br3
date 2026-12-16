@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "eu.weblibre.flutter_singbox_proxy_example"
+    namespace = "eu.w3b11br3.flutter_singbox_proxy_example"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "eu.weblibre.flutter_singbox_proxy_example"
+        applicationId = "eu.w3b11br3.flutter_singbox_proxy_example"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

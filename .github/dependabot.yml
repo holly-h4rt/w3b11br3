@@ -54,7 +54,7 @@ updates:
       default-days: 7
   # Gradle (for Kotlin/Java)
   - package-ecosystem: "gradle"
-    directory: "/apps/weblibre/android"
+    directory: "/apps/w3b11br3/android"
     schedule:
       interval: "weekly"
     cooldown:

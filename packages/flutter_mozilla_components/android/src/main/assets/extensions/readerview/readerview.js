@@ -5,17 +5,17 @@
 /* import-globals-from readability/readability-0.4.2.js */
 /* import-globals-from readability/JSDOMParser-0.4.2.js */
 
-/* WebLibre: this file overrides the upstream Mozilla Android Components reader
+/* W3b11br3: this file overrides the upstream Mozilla Android Components reader
  * view script (org.mozilla.components:feature-readerview). It is identical to
- * upstream except for the AMOLED / pure-black additions (search for "WebLibre").
- * The native side (ReaderViewAppearanceFeature) pushes the WebLibre "pure black"
- * flag over a dedicated content port ("weblibreReaderviewActive") whenever a
+ * upstream except for the AMOLED / pure-black additions (search for "W3b11br3").
+ * The native side (ReaderViewAppearanceFeature) pushes the W3b11br3 "pure black"
+ * flag over a dedicated content port ("w3b11br3ReaderviewActive") whenever a
  * reader page connects and whenever the user toggles the setting. The flag is
  * reflected as the `amoled` body class, which readerview.css uses to render the
  * dark scheme as pure black. We also cache it in browser.storage.local so a
  * freshly opened reader page can apply the last known value before the native
  * push arrives (avoiding a flash). When upgrading mozilla-components, re-sync
- * with upstream and re-apply the WebLibre additions. */
+ * with upstream and re-apply the W3b11br3 additions. */
 
 // Class names to preserve in the readerized output. We preserve these class
 // names so that rules in readerview.css can match them. This list is taken from Fennec:
@@ -33,14 +33,14 @@ const preservedClasses = [
   "wp-smiley",
 ];
 
-// WebLibre: key in browser.storage.local caching the last known "pure black"
+// W3b11br3: key in browser.storage.local caching the last known "pure black"
 // flag, and the native content port the flag is pushed over.
-const WEBLIBRE_AMOLED_STORAGE_KEY = "amoled";
-const WEBLIBRE_APPEARANCE_PORT = "weblibreReaderviewActive";
+const W3B11BR3_AMOLED_STORAGE_KEY = "amoled";
+const W3B11BR3_APPEARANCE_PORT = "w3b11br3ReaderviewActive";
 
-// WebLibre: last known "pure black" flag. Updated by the native push and the
+// W3b11br3: last known "pure black" flag. Updated by the native push and the
 // storage cache; re-applied whenever the body element is (re)created.
-let weblibreAmoled = false;
+let w3b11br3Amoled = false;
 
 class ReaderView {
   static get MIN_FONT_SIZE() {
@@ -117,9 +117,9 @@ class ReaderView {
     this.setFontSize(options.fontSize);
     this.setFontType(options.fontType);
     this.setColorScheme(options.colorScheme);
-    // WebLibre: re-apply the pure-black flag once the article is rendered.
+    // W3b11br3: re-apply the pure-black flag once the article is rendered.
     // setHTML keeps the body from prepareBody, so this is only a guard.
-    weblibreApplyAmoled(weblibreAmoled);
+    w3b11br3ApplyAmoled(w3b11br3Amoled);
     if (options.scrollY) {
       window.scrollTo({ top: options.scrollY, left: 0, behavior: "instant" });
     }
@@ -369,27 +369,27 @@ function getPreparedDocument(id, url) {
 }
 
 /**
- * WebLibre: applies the given pure-black flag to the body as the `amoled` class.
+ * W3b11br3: applies the given pure-black flag to the body as the `amoled` class.
  * readerview.css only acts on it when combined with the dark scheme. The latest
  * value is remembered so it can be re-applied after the body is recreated.
  */
-function weblibreApplyAmoled(enabled) {
-  weblibreAmoled = !!enabled;
+function w3b11br3ApplyAmoled(enabled) {
+  w3b11br3Amoled = !!enabled;
   if (document.body) {
-    document.body.classList.toggle("amoled", weblibreAmoled);
+    document.body.classList.toggle("amoled", w3b11br3Amoled);
   }
 }
 
 /**
- * WebLibre: applies the cached pure-black flag from extension storage. This is a
+ * W3b11br3: applies the cached pure-black flag from extension storage. This is a
  * fast path so a freshly opened reader page can paint with the right background
  * before the authoritative native push arrives over the appearance port.
  */
-function weblibreApplyCachedAmoled() {
+function w3b11br3ApplyCachedAmoled() {
   try {
     browser.storage.local
-      .get(WEBLIBRE_AMOLED_STORAGE_KEY)
-      .then(result => weblibreApplyAmoled(result[WEBLIBRE_AMOLED_STORAGE_KEY]))
+      .get(W3B11BR3_AMOLED_STORAGE_KEY)
+      .then(result => w3b11br3ApplyAmoled(result[W3B11BR3_AMOLED_STORAGE_KEY]))
       .catch(() => {});
   } catch (e) {
     // browser.storage may be unavailable in some contexts; ignore.
@@ -397,20 +397,20 @@ function weblibreApplyCachedAmoled() {
 }
 
 /**
- * WebLibre: connects the appearance port. The native side pushes the current
+ * W3b11br3: connects the appearance port. The native side pushes the current
  * pure-black flag on connect and whenever the user toggles the setting, so this
  * works both for newly opened reader pages and for live toggles while a reader
  * page is already on screen. The value is cached for the next page load.
  */
-function weblibreConnectAppearancePort() {
+function w3b11br3ConnectAppearancePort() {
   try {
-    let port = browser.runtime.connectNative(WEBLIBRE_APPEARANCE_PORT);
+    let port = browser.runtime.connectNative(W3B11BR3_APPEARANCE_PORT);
     port.onMessage.addListener(message => {
       if (message && typeof message.amoled !== "undefined") {
-        weblibreApplyAmoled(message.amoled);
+        w3b11br3ApplyAmoled(message.amoled);
         try {
           browser.storage.local.set({
-            [WEBLIBRE_AMOLED_STORAGE_KEY]: weblibreAmoled,
+            [W3B11BR3_AMOLED_STORAGE_KEY]: w3b11br3Amoled,
           });
         } catch (e) {
           // ignore cache write failures
@@ -418,13 +418,13 @@ function weblibreConnectAppearancePort() {
       }
     });
   } catch (e) {
-    console.error(`WebLibre reader appearance port failed: ${e}`);
+    console.error(`W3b11br3 reader appearance port failed: ${e}`);
   }
 }
 
 let readerView = new ReaderView();
 connectNativePort();
-weblibreConnectAppearancePort();
+w3b11br3ConnectAppearancePort();
 prepareBody();
 
 function connectNativePort() {
@@ -501,8 +501,8 @@ function prepareBody() {
   body.classList.add("mozac-readerview-body");
   body.classList.add(colorScheme);
   document.body = body;
-  // WebLibre: apply the cached pure-black flag as early as possible to avoid a
+  // W3b11br3: apply the cached pure-black flag as early as possible to avoid a
   // flash from the regular dark background to pure black once the article loads.
   // The native push over the appearance port corrects it if the cache is stale.
-  weblibreApplyCachedAmoled();
+  w3b11br3ApplyCachedAmoled();
 }

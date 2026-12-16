@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-APP_ROOT = REPO_ROOT / "apps" / "weblibre"
+APP_ROOT = REPO_ROOT / "apps" / "w3b11br3"
 # Explicit per-directory globs, not a blanket `lib/**/*_en.arb` — that would
 # also match the generated `lib/l10n/app_en.arb` output and try to merge it
 # into itself.

@@ -9,7 +9,7 @@ set -euo pipefail
 
 variant="$1"
 shift
-mapping="apps/weblibre/build/app/outputs/mapping/${variant}Release/mapping.txt"
+mapping="apps/w3b11br3/build/app/outputs/mapping/${variant}Release/mapping.txt"
 if [[ ! -s "$mapping" ]]; then
   echo "No R8 mapping for $variant at $mapping" >&2
   exit 1

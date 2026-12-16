@@ -6,9 +6,9 @@ import 'package:pigeon/pigeon.dart';
     dartOut: 'lib/src/singbox_proxy_api.g.dart',
     dartOptions: DartOptions(),
     kotlinOut:
-        'android/src/main/kotlin/eu/weblibre/flutter_singbox_proxy/generated/SingboxProxyApi.g.kt',
+        'android/src/main/kotlin/eu/w3b11br3/flutter_singbox_proxy/generated/SingboxProxyApi.g.kt',
     kotlinOptions: KotlinOptions(
-      package: 'eu.weblibre.flutter_singbox_proxy.generated',
+      package: 'eu.w3b11br3.flutter_singbox_proxy.generated',
     ),
   ),
 )

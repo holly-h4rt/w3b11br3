@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "browser_specific_settings": {
     "gecko": {
-      "id": "readability-extract@weblibre.eu"
+      "id": "readability-extract@w3b11br3.eu"
     }
   },
   "name": "Extract text of Websites",

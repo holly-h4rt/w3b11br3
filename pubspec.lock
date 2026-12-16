@@ -1315,7 +1315,7 @@ packages:
       path: "packages/privacypass_client"
       ref: a0e4afe03a24b5f0f7ecd3b24317072e8ee00bbd
       resolved-ref: a0e4afe03a24b5f0f7ecd3b24317072e8ee00bbd
-      url: "https://gitlab.com/weblibre/search_client.git"
+      url: "https://gitlab.com/w3b11br3/search_client.git"
     source: git
     version: "1.0.0"
   process:
@@ -1508,7 +1508,7 @@ packages:
       path: "packages/search_client"
       ref: a0e4afe03a24b5f0f7ecd3b24317072e8ee00bbd
       resolved-ref: a0e4afe03a24b5f0f7ecd3b24317072e8ee00bbd
-      url: "https://gitlab.com/weblibre/search_client.git"
+      url: "https://gitlab.com/w3b11br3/search_client.git"
     source: git
     version: "0.1.0"
   search_protocol:
@@ -1517,7 +1517,7 @@ packages:
       path: "packages/search_protocol"
       ref: a0e4afe03a24b5f0f7ecd3b24317072e8ee00bbd
       resolved-ref: a0e4afe03a24b5f0f7ecd3b24317072e8ee00bbd
-      url: "https://gitlab.com/weblibre/search_client.git"
+      url: "https://gitlab.com/w3b11br3/search_client.git"
     source: git
     version: "0.1.0"
   secure_archive:

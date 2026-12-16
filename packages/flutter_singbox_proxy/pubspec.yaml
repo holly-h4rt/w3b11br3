@@ -1,5 +1,5 @@
 name: flutter_singbox_proxy
-description: "Android sing-box proxy runtime plugin for WebLibre."
+description: "Android sing-box proxy runtime plugin for W3b11br3."
 version: 0.0.1
 homepage:
 resolution: workspace
@@ -36,7 +36,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: eu.weblibre.flutter_singbox_proxy
+        package: eu.w3b11br3.flutter_singbox_proxy
         pluginClass: FlutterSingboxProxyPlugin
 
   # To add assets to your plugin package, add an assets section, like this:

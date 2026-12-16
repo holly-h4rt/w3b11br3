@@ -108,7 +108,7 @@ class GeckoTabLifecycleService {
   /// The registry now; works before the browser components exist.
   Future<LifecycleSnapshot> lifecycleSnapshot() => _api.getLifecycleSnapshot();
 
-  /// What "Open WebLibre to resume" in a frozen context's web app or custom
+  /// What "Open W3b11br3 to resume" in a frozen context's web app or custom
   /// tab window left for the browser (D18), taken once; null when nothing
   /// is waiting.
   Future<FrozenWindowHandoff?> takeFrozenWindowHandoff() =>

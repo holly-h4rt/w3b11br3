@@ -726,7 +726,7 @@ document.getElementById('subscribe').onclick = async () => {
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.subscribe({ userVisibleOnly: true });
     // GeckoView resolves with null when the app could not subscribe (no delivery app chosen, timeout).
-    if (!sub) return status('push', 'no subscription: is a Notification Delivery App chosen in WebLibre?');
+    if (!sub) return status('push', 'no subscription: is a Notification Delivery App chosen in W3b11br3?');
     status('push', 'subscribed: ' + sub.endpoint.slice(0, 48) + '…');
     postEndpoint(sub);
   } catch (e) { status('push', 'failed: ' + e); }

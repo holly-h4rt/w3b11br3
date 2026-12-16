@@ -1,4 +1,4 @@
-package eu.weblibre.flutter_mozilla_components
+package eu.w3b11br3.flutter_mozilla_components
 
 import kotlin.test.Test
 import kotlin.test.assertNotNull

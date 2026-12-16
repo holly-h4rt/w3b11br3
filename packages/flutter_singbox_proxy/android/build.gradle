@@ -1,4 +1,4 @@
-group = "eu.weblibre.flutter_singbox_proxy"
+group = "eu.w3b11br3.flutter_singbox_proxy"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -19,11 +19,11 @@ allprojects {
     }
 }
 
-def weblibreGoMobileAar = file("../../../native/go_mobile_runtime/build/weblibre-go.aar")
-def requireWebLibreGoMobileAar = {
-    if (!weblibreGoMobileAar.exists()) {
+def w3b11br3GoMobileAar = file("../../../native/go_mobile_runtime/build/w3b11br3-go.aar")
+def requireW3b11br3GoMobileAar = {
+    if (!w3b11br3GoMobileAar.exists()) {
         throw new GradleException(
-            "Missing combined gomobile runtime AAR: ${weblibreGoMobileAar}. " +
+            "Missing combined gomobile runtime AAR: ${w3b11br3GoMobileAar}. " +
                 "Run native/go_mobile_runtime/scripts/build-android.sh from the repository root."
         )
     }
@@ -32,7 +32,7 @@ def requireWebLibreGoMobileAar = {
 apply plugin: "com.android.library"
 
 android {
-    namespace = "eu.weblibre.flutter_singbox_proxy"
+    namespace = "eu.w3b11br3.flutter_singbox_proxy"
     compileSdk = 37
 
     compileOptions {
@@ -69,8 +69,8 @@ kotlin {
 }
 
 dependencies {
-    requireWebLibreGoMobileAar()
-    compileOnly(files(weblibreGoMobileAar))
+    requireW3b11br3GoMobileAar()
+    compileOnly(files(w3b11br3GoMobileAar))
 
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
 

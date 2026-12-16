@@ -2,10 +2,10 @@
   "manifest_version": 2,
   "name": "ml-engine",
   "version": "1.0",
-  "description": "WebLibre ML Engine",
+  "description": "W3b11br3 ML Engine",
   "browser_specific_settings": {
     "gecko": {
-      "id": "ml-engine@weblibre.eu"
+      "id": "ml-engine@w3b11br3.eu"
     }
   },
   "experiment_apis": {
