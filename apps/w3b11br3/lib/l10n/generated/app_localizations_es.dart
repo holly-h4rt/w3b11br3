@@ -172,7 +172,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get about_feedbackTitle => 'Comentarios';
 
-
   @override
   String get about_documentationTitle => 'Documentación';
 
@@ -5612,6 +5611,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get history_downloadActionCancel => 'Cancelar descarga';
+
+  @override
+  String get history_downloadActionRefreshLink => 'Refresh link';
+
+  @override
+  String get history_downloadRefreshLinkFailed =>
+      'Could not refresh the download link';
 
   @override
   String get openLinkTools_openLinkTitle => 'Abrir enlace';

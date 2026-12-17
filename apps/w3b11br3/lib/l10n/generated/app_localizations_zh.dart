@@ -158,7 +158,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get about_feedbackTitle => '反馈';
 
-
   @override
   String get about_documentationTitle => '文档';
 
@@ -5128,6 +5127,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get history_downloadActionCancel => '取消下载';
+
+  @override
+  String get history_downloadActionRefreshLink => 'Refresh link';
+
+  @override
+  String get history_downloadRefreshLinkFailed =>
+      'Could not refresh the download link';
 
   @override
   String get openLinkTools_openLinkTitle => '打开链接';

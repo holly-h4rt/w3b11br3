@@ -6818,6 +6818,14 @@
   "@history_downloadActionCancel": {
     "description": "Menu item on a running or paused download in the downloads list: stops it for good."
   },
+  "history_downloadActionRefreshLink": "Refresh link",
+  "@history_downloadActionRefreshLink": {
+    "description": "Menu item on a failed or paused download in the downloads list: looks the file's address up again after the link expired, then starts the download from the new one."
+  },
+  "history_downloadRefreshLinkFailed": "Could not refresh the download link",
+  "@history_downloadRefreshLinkFailed": {
+    "description": "Error message when a download's address could not be looked up again, so the download has to be started from the page it came from."
+  },
   "openLinkTools_openLinkTitle": "Open link",
   "@openLinkTools_openLinkTitle": {
     "description": "Title of the sheet shown when a link is shared to or opened in W3b11br3, offering ways to open it (new tab, custom tab, app) and to clean it."

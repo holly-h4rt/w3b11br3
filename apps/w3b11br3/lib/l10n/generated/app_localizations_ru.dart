@@ -181,7 +181,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get about_feedbackTitle => 'Обратная связь';
 
-
   @override
   String get about_documentationTitle => 'Документация';
 
@@ -5653,6 +5652,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get history_downloadActionCancel => 'Отменить загрузку';
+
+  @override
+  String get history_downloadActionRefreshLink => 'Refresh link';
+
+  @override
+  String get history_downloadRefreshLinkFailed =>
+      'Could not refresh the download link';
 
   @override
   String get openLinkTools_openLinkTitle => 'Открыть ссылку';

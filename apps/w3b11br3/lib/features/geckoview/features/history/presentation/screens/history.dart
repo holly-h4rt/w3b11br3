@@ -375,6 +375,11 @@ class _HistoryEntryMenu extends HookConsumerWidget {
                 l10n.history_downloadActionResume,
               ),
               (
+                DownloadControl.refreshLink,
+                Icons.link,
+                l10n.history_downloadActionRefreshLink,
+              ),
+              (
                 DownloadControl.cancel,
                 Icons.close,
                 l10n.history_downloadActionCancel,
@@ -382,6 +387,11 @@ class _HistoryEntryMenu extends HookConsumerWidget {
             ],
             DownloadStatus.failed => [
               (DownloadControl.retry, Icons.refresh, l10n.common_retry),
+              (
+                DownloadControl.refreshLink,
+                Icons.link,
+                l10n.history_downloadActionRefreshLink,
+              ),
             ],
             DownloadStatus.completed ||
             DownloadStatus.cancelled ||
@@ -549,7 +559,17 @@ class HistoryScreen extends HookConsumerWidget {
       final downloadId = item.contentId;
       if (downloadId == null) return;
 
-      await GeckoDownloadsService().controlDownload(downloadId, control);
+      if (control == DownloadControl.refreshLink) {
+        // Taken before the await: the row may be gone by the time the address
+        // has been tried, and a failed refresh leaves the download as it was.
+        final showError = ui_helper.errorMessengerFor(context);
+        final refreshed = await GeckoDownloadsService().refreshDownloadLink(
+          downloadId,
+        );
+        if (!refreshed) showError(l10n.history_downloadRefreshLinkFailed);
+      } else {
+        await GeckoDownloadsService().controlDownload(downloadId, control);
+      }
       // The service updates the list a moment after it gets the request.
       await Future<void>.delayed(const Duration(milliseconds: 500));
       if (context.mounted) await refreshHistoryEntries();
