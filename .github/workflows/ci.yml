@@ -5,16 +5,25 @@ name: CI
 # runs the same checks on every pull request and on main, with the same pins,
 # and publishes nothing: no artifacts, no cache, no token beyond checkout.
 #
-# Supply chain: workflow-security.yml checks these rules on every change to a
-# workflow. Every `uses:` is a full version tag recorded in actions.lock (run
-# `gh actions-lock` after editing), no cache is read or written, and `${{ }}`
-# never expands inside `run:`.
+# The supply-chain checks build.yml relies on live here too. They used to be a
+# workflow of their own that only ran when a workflow, the lockfile, the
+# Dependabot config or a release script changed; there are three of them and
+# they take seconds, so they run with everything else:
+# - `lockfile`: actions.lock covers every `uses:` and each locked commit still
+#   verifies upstream (github/gh-actions-lock's verify-lockfile.yml).
+# - `zizmor`: static audit of the workflows and dependabot.yml.
+# - `release-tests`: release verification helpers, before a tag build needs them.
+#
+# After adding a workflow or a `uses:`, run `gh actions-lock` and commit
+# actions.lock with it. Every `uses:` is a full version tag, no cache is read or
+# written, and `${{ }}` never expands inside `run:`.
 
 on:
   pull_request:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions: {}
 
@@ -67,3 +76,48 @@ jobs:
       # cannot pass headless.
       - name: Test
         run: melos exec --fail-fast --dir-exists=test --ignore='*_example' -- "flutter test"
+
+  release-tests:
+    name: Test release verification scripts
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read # checkout only
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s scripts/release -p 'test_*.py'
+
+  lockfile:
+    name: Verify actions.lock
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read # checkout, and upstream lookups through GH_TOKEN
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # The gh-actions-lock pin is not tracked by Dependabot; bump it by hand.
+      - run: gh extension install github/gh-actions-lock --pin v0.4.1
+      - run: gh actions-lock --verify
+
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read # checkout, and online audits through the token
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: zizmorcore/zizmor-action@v0.9.2
+        with:
+          version: 1.32.0
+          collect: all
+          persona: regular
+          # Plain failure with annotations; no code-scanning upload, so the
+          # job needs no `security-events: write`.
+          advanced-security: false
+          annotations: true

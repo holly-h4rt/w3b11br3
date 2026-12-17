@@ -13,7 +13,7 @@ name: Flutter CICD
 # actions to be pinned to a full-length commit SHA", which the lockfile
 # satisfies).
 #
-# Supply chain (workflow-security.yml checks all of this on every change):
+# Supply chain (ci.yml checks all of this on every change):
 # - Every `uses:` is a full version tag and the commit it ran is recorded in
 #   `actions.lock` (gh actions-lock), transitive actions included. After adding
 #   a workflow or a `uses:`, run `gh actions-lock` and commit the lockfile.

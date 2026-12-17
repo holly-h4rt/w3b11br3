@@ -14,8 +14,6 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'subosito/flutter-action@v2.23.0'
-    '.github/workflows/workflow-security.yml':
-        - 'actions/checkout@v7.0.1'
         - 'zizmorcore/zizmor-action@v0.9.2'
 dependencies:
     'actions/cache@v5':
