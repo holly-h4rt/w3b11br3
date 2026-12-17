@@ -1,0 +1,69 @@
+name: CI
+
+# build.yml only runs on a `v*` tag or by hand, so a merge that does not compile
+# or does not pass its tests is first seen when the next release is built. This
+# runs the same checks on every pull request and on main, with the same pins,
+# and publishes nothing: no artifacts, no cache, no token beyond checkout.
+#
+# Supply chain: workflow-security.yml checks these rules on every change to a
+# workflow. Every `uses:` is a full version tag recorded in actions.lock (run
+# `gh actions-lock` after editing), no cache is read or written, and `${{ }}`
+# never expands inside `run:`.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+# One run per ref: a pushed fix cancels the run it supersedes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dart:
+    name: Analyze and test (Dart)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read # checkout only
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          flutter-version: 3.47.8
+          cache: false
+
+      - name: Setup Flutter dependencies
+        run: |
+          dart pub global activate melos 7.8.1
+          melos bootstrap
+
+      # `flutter build` regenerates AppLocalizations from lib/l10n/app_en.arb
+      # but never re-merges the per-feature fragments into it.
+      - name: Check localization template is up to date
+        run: python3 scripts/merge_l10n_arb.py --check
+
+      # The bangs, bridge, url-shortener and url-cleaner lists are downloaded,
+      # not committed. Tests read them, and pubspec.yaml declares the asset
+      # directories they land in.
+      - name: Update external assets
+        run: melos run update-assets --no-select
+
+      # Errors fail; the repository's pre-existing infos and warnings do not.
+      # Tightening this needs a lint cleanup first: 28 infos and 3 warnings at
+      # the time of writing, the warnings being the asset directories that
+      # `melos run build-components` fills in.
+      - name: Analyze
+        run: melos exec --fail-fast -- "flutter analyze --no-fatal-infos --no-fatal-warnings"
+
+      # The example app's generated widget test drives a platform channel and
+      # cannot pass headless.
+      - name: Test
+        run: melos exec --fail-fast --dir-exists=test --ignore='*_example' -- "flutter test"
