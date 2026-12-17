@@ -5,10 +5,8 @@ name: CI
 # runs the same checks on every pull request and on main, with the same pins,
 # and publishes nothing: no artifacts, no cache, no token beyond checkout.
 #
-# The supply-chain checks build.yml relies on live here too. They used to be a
-# workflow of their own that only ran when a workflow, the lockfile, the
-# Dependabot config or a release script changed; there are three of them and
-# they take seconds, so they run with everything else:
+# The supply-chain checks build.yml relies on run here too, alongside the Dart
+# job:
 # - `lockfile`: actions.lock covers every `uses:` and each locked commit still
 #   verifies upstream (github/gh-actions-lock's verify-lockfile.yml).
 # - `zizmor`: static audit of the workflows and dependabot.yml.
