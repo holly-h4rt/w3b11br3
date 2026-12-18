@@ -20,7 +20,7 @@ dependencies:
   cryptography_flutter: ^2.3.4
   device_info_plus: ^13.3.0
   drift: ^2.35.3
-  drift_dev: ^2.35.2
+  drift_dev: ^2.36.0
   dynamic_color: ^2.1.0
   exceptions: ^0.6.1
   fading_scroll: ^0.9.4
