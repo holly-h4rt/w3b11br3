@@ -22,7 +22,7 @@ dependencies:
   hooks_riverpod: ^3.4.3
 
   # HTTP client for testing Tor connectivity
-  http: ^1.6.0
+  http: ^1.7.0
 
   # SOCKS5 proxy client for Tor
   socks5_proxy: ^2.1.2
