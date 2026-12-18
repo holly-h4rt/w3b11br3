@@ -118,7 +118,7 @@ dependencies:
     git:
       url: https://github.com/FaFre/uri-to-file.git
   url_launcher: ^6.3.3
-  uuid: ^4.6.0
+  uuid: ^4.7.0
   xxh3: ^1.2.0
 
 dev_dependencies:
